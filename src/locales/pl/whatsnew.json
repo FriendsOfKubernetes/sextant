@@ -2,6 +2,20 @@
   "title": "Co nowego w Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Rozumiem",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "Użycie węzła względem pojemności",
+      "text": "Użycie CPU i pamięci węzła dotyczy całej maszyny, łącznie z procesami poza Kubernetes, więc Sextant pokazuje je teraz względem pojemności węzła, tak jak kubectl top node --show-capacity. Węzeł z zajętą częścią zarezerwowaną nie pokazuje już 100%. Requests i limits nadal liczone są od części do przydzielenia."
+    },
+    "lastCluster": {
+      "title": "Wybierz, czy łączyć przy uruchomieniu",
+      "text": "Ustawienia → Okno → „Łącz z ostatnim klastrem przy uruchomieniu”. Po wyłączeniu Sextant zaczyna od listy klastrów i łączy się dopiero, gdy otworzysz klaster."
+    },
+    "sectionProblems": {
+      "title": "Problemy w każdej sekcji",
+      "text": "Każda sekcja paska bocznego, która liczy problemy — Gateway API i sekcje rozszerzeń — ma teraz pozycję „Problemy” z ich listą według namespace, każdy z linkiem do swojego obiektu."
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "Rodzaje, które możesz listować, ale nie obserwować",

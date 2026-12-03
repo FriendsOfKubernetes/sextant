@@ -2,6 +2,20 @@
   "title": "Novedades de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Entendido",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "Uso del nodo frente a su capacidad",
+      "text": "El uso de CPU y memoria de un nodo es el de toda la máquina, incluidos los procesos fuera de Kubernetes, así que Sextant ahora lo muestra frente a la capacidad del nodo, como kubectl top node --show-capacity. Un nodo con su parte reservada ocupada ya no marca 100 %. Los requests y limits siguen contando frente a lo asignable."
+    },
+    "lastCluster": {
+      "title": "Elegir si conectarse al iniciar",
+      "text": "Ajustes → Ventana → «Conectarse al último clúster al iniciar». Si lo desactiva, Sextant empieza con la lista de clústeres y solo se conecta cuando abre uno."
+    },
+    "sectionProblems": {
+      "title": "Problemas en cada sección",
+      "text": "Cada sección de la barra lateral que cuenta problemas, Gateway API y las secciones de las extensiones, tiene ahora una entrada «Problemas» que los lista por namespace, cada uno con un enlace a su objeto."
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "Tipos que puede listar pero no observar",

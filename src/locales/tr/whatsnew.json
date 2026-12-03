@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} sürümünde yenilikler",
   "version": "Sextant {{version}}",
   "close": "Anladım",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "Düğüm kullanımı kapasiteye göre",
+      "text": "Bir düğümün CPU ve bellek kullanımı, Kubernetes dışındaki süreçler dahil tüm makineye aittir; bu yüzden Sextant artık onu kubectl top node --show-capacity gibi düğümün kapasitesine göre gösterir. Ayrılmış kısmı meşgul bir düğüm artık %100 göstermez. Requests ve limits hâlâ ayrılabilir kısma göre sayılır."
+    },
+    "lastCluster": {
+      "title": "Başlangıçta bağlanıp bağlanmayacağını seçin",
+      "text": "Ayarlar → Pencere → “Başlangıçta son kümeye bağlan”. Kapatırsanız Sextant kümeler listesiyle başlar ve yalnızca bir küme açtığınızda bağlanır."
+    },
+    "sectionProblems": {
+      "title": "Her bölümde sorunlar",
+      "text": "Sorunları sayan her kenar çubuğu bölümünde — Gateway API ve uzantıların bölümleri — artık bunları namespace'e göre listeleyen bir “Sorunlar” girdisi var; her biri nesnesine bağlantıdır."
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "Listeleyebildiğiniz ama izleyemediğiniz türler",

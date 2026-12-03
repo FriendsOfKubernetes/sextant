@@ -2,6 +2,20 @@
   "title": "What's new in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Got it",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "Node usage against capacity",
+      "text": "A node's CPU and memory usage is the whole machine's, processes outside Kubernetes included, so Sextant now shows it against the node's capacity, as kubectl top node --show-capacity does. A node whose reserved part is busy no longer reads 100%. Requests and limits still count against allocatable."
+    },
+    "lastCluster": {
+      "title": "Choose whether to connect at start",
+      "text": "Settings → Window → “Connect to the last cluster at start”. Turn it off and Sextant starts with the list of clusters and connects only when you open one."
+    },
+    "sectionProblems": {
+      "title": "Problems in each section",
+      "text": "Every sidebar section that counts problems, Gateway API and the extensions' sections, now has a “Problems” entry listing them by namespace, each a link to its object."
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "Kinds you may list but not watch",

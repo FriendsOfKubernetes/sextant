@@ -2,6 +2,20 @@
   "title": "Nouveautés de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Compris",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "Utilisation d'un nœud selon sa capacité",
+      "text": "L'utilisation du CPU et de la mémoire d'un nœud est celle de toute la machine, processus hors de Kubernetes compris : Sextant l'affiche donc désormais par rapport à la capacité du nœud, comme kubectl top node --show-capacity. Un nœud dont la part réservée est occupée n'affiche plus 100 %. Les requests et limits restent comptées sur l'allouable."
+    },
+    "lastCluster": {
+      "title": "Se connecter ou non au démarrage",
+      "text": "Réglages → Fenêtre → « Se connecter au dernier cluster au démarrage ». Désactivé, Sextant démarre sur la liste des clusters et ne se connecte que lorsque vous en ouvrez un."
+    },
+    "sectionProblems": {
+      "title": "Problèmes dans chaque section",
+      "text": "Chaque section de la barre latérale qui compte des problèmes — Gateway API et les sections des extensions — a désormais une entrée « Problèmes » qui les liste par namespace, chacun avec un lien vers son objet."
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "Types que vous pouvez lister sans les surveiller",

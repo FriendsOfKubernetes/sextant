@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} の新機能",
   "version": "Sextant {{version}}",
   "close": "閉じる",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "ノードの使用量を容量に対して表示",
+      "text": "ノードの CPU とメモリの使用量は Kubernetes 外のプロセスも含むマシン全体のものなので、Sextant は kubectl top node --show-capacity と同じくノードの容量に対して表示するようになりました。予約部分が使われているノードが 100% と表示されることはもうありません。Requests と limits は引き続き割り当て可能量に対して数えます。"
+    },
+    "lastCluster": {
+      "title": "起動時に接続するかどうかを選択",
+      "text": "設定 → ウィンドウ →「起動時に前回のクラスターに接続する」。オフにすると、Sextant はクラスターの一覧から始め、クラスターを開いたときだけ接続します。"
+    },
+    "sectionProblems": {
+      "title": "各セクションの問題",
+      "text": "問題を数えるサイドバーの各セクション（Gateway API と拡張機能のセクション）に、namespace ごとに問題を一覧する「問題」項目が加わりました。各問題はそのオブジェクトへのリンクです。"
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "一覧はできても監視できない種類",

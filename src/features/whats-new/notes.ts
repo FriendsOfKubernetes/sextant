@@ -15,6 +15,11 @@ export interface ReleaseNotes {
 /** Newest first. */
 export const NOTES: readonly ReleaseNotes[] = [
   {
+    version: "0.30.7",
+    items: ["nodeCapacity", "lastCluster", "sectionProblems"],
+    extensions: [],
+  },
+  {
     version: "0.30.6",
     items: ["listedInstead"],
     extensions: [],

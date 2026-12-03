@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "节点使用量对比容量",
+      "text": "节点的 CPU 和内存使用量是整台机器的，包括 Kubernetes 之外的进程，因此 Sextant 现在像 kubectl top node --show-capacity 一样，按节点容量显示它。预留部分繁忙的节点不再显示 100%。Requests 和 limits 仍按可分配量计算。"
+    },
+    "lastCluster": {
+      "title": "选择启动时是否连接",
+      "text": "设置 → 窗口 → “启动时连接上次的集群”。关闭后，Sextant 启动时显示集群列表，只有在你打开某个集群时才连接。"
+    },
+    "sectionProblems": {
+      "title": "每个分区中的问题",
+      "text": "侧边栏中每个计数问题的分区（Gateway API 和各扩展的分区）现在都有一个“问题”条目，按命名空间列出问题，每个都链接到其对象。"
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "可以列出但不能监视的类型",

@@ -2,6 +2,20 @@
   "title": "Sextant {{version}}의 새로운 기능",
   "version": "Sextant {{version}}",
   "close": "확인",
+  "v0_30_7": {
+    "nodeCapacity": {
+      "title": "용량 대비 노드 사용량",
+      "text": "노드의 CPU와 메모리 사용량은 Kubernetes 밖의 프로세스를 포함한 머신 전체의 것이므로, Sextant는 이제 kubectl top node --show-capacity처럼 노드 용량 대비로 표시합니다. 예약된 부분이 바쁜 노드가 더 이상 100%로 표시되지 않습니다. Requests와 limits는 계속 할당 가능량 기준으로 셉니다."
+    },
+    "lastCluster": {
+      "title": "시작할 때 연결할지 선택",
+      "text": "설정 → 창 → “시작할 때 마지막 클러스터에 연결”. 끄면 Sextant가 클러스터 목록으로 시작하고 클러스터를 열 때만 연결합니다."
+    },
+    "sectionProblems": {
+      "title": "각 섹션의 문제",
+      "text": "문제를 세는 사이드바의 모든 섹션(Gateway API와 확장의 섹션)에 이제 namespace별로 문제를 나열하는 “문제” 항목이 있으며, 각 문제는 해당 객체로 연결됩니다."
+    }
+  },
   "v0_30_6": {
     "listedInstead": {
       "title": "목록은 볼 수 있지만 감시할 수 없는 종류",
