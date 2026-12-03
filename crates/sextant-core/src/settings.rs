@@ -499,6 +499,10 @@ pub struct AppSettings {
     /// Closing the main window only hides it while the tray icon exists; quitting is "Quit" in the tray menu.
     /// Written by the frontend (Settings -> Window); off by default, so closing the window quits the app.
     pub close_to_tray: bool,
+    /// Open the cluster of the last run (`window.last_cluster`) at start, connecting it (#426). Written by the
+    /// frontend (Settings -> Window); on by default, as before. Off, Sextant starts with the list of clusters and
+    /// connects only when the user opens one (a cluster the backend already holds, as after a reload, is opened).
+    pub connect_last_cluster: bool,
     /// The built-in MCP server.
     pub mcp: McpSettings,
     /// Image of the temporary privileged pod behind a shell on a node (`node_shell`); empty means the default
@@ -610,6 +614,7 @@ impl Default for AppSettings {
             appearance: AppearanceSettings::default(),
             check_for_updates: true,
             close_to_tray: false,
+            connect_last_cluster: true,
             mcp: McpSettings::default(),
             node_shell_image: crate::node_shell::DEFAULT_IMAGE.to_owned(),
             debug_image: crate::debug::DEFAULT_IMAGE.to_owned(),
@@ -1678,6 +1683,19 @@ mod tests {
 
         std::fs::write(&path, r#"{ "closeToTray": true }"#).unwrap();
         assert!(SettingsStore::open(path).get().close_to_tray);
+    }
+
+    #[test]
+    fn the_last_cluster_is_connected_at_start_unless_the_file_turns_it_off() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("settings.json");
+        std::fs::write(&path, r#"{ "theme": "dark" }"#).unwrap();
+        assert!(
+            SettingsStore::open(path.clone()).get().connect_last_cluster,
+            "a file from an older version keeps connecting the last cluster"
+        );
+        std::fs::write(&path, r#"{ "connectLastCluster": false }"#).unwrap();
+        assert!(!SettingsStore::open(path).get().connect_last_cluster);
     }
 
     #[test]

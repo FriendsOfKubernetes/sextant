@@ -34,7 +34,9 @@
     "title": "Fenster",
     "closeToTray": "Beim Schließen des Fensters bleibt Sextant im Infobereich",
     "closeToTrayHint": "Sextant läuft im Infobereich weiter: Verbindungen, Portweiterleitungen, Terminals und der MCP-Server bleiben offen. Das Symbol im Infobereich (unter macOS in der Menüleiste) zeigt das Fenster wieder an; „Sextant beenden“ im Menü des Symbols beendet die App.",
-    "noTray": "Es wurde kein Infobereich gefunden, daher beendet das Schließen des Fensters Sextant. Unter Linux benötigt der Infobereich die Bibliothek libayatana-appindicator und einen StatusNotifier-/AppIndicator-Host (unter GNOME die Erweiterung AppIndicator) oder, in einer X11-Sitzung, einen System-Tray."
+    "noTray": "Es wurde kein Infobereich gefunden, daher beendet das Schließen des Fensters Sextant. Unter Linux benötigt der Infobereich die Bibliothek libayatana-appindicator und einen StatusNotifier-/AppIndicator-Host (unter GNOME die Erweiterung AppIndicator) oder, in einer X11-Sitzung, einen System-Tray.",
+    "connectLastCluster": "Beim Start mit dem zuletzt geöffneten Cluster verbinden",
+    "connectLastClusterHint": "An: Sextant öffnet den Cluster, der zuletzt geöffnet war, und verbindet sich mit ihm. Aus: Es startet mit der Liste der Cluster und verbindet sich erst, wenn Sie einen öffnen."
   },
   "editor": {
     "title": "Editor",

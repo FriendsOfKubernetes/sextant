@@ -34,7 +34,9 @@
     "title": "Okno",
     "closeToTray": "Zamknięcie okna pozostawia Sextant w zasobniku",
     "closeToTrayHint": "Sextant nadal działa w zasobniku: połączenia, przekierowania portów, terminale i serwer MCP pozostają otwarte. Ikona w zasobniku (na pasku menu w macOS) ponownie pokazuje okno; polecenie „Zakończ Sextant” w menu ikony zamyka program.",
-    "noTray": "Nie znaleziono zasobnika systemowego, więc zamknięcie okna kończy działanie programu Sextant. W systemie Linux zasobnik wymaga biblioteki libayatana-appindicator i hosta StatusNotifier/AppIndicator (w GNOME — rozszerzenia AppIndicator) lub, w sesji X11, zasobnika systemowego."
+    "noTray": "Nie znaleziono zasobnika systemowego, więc zamknięcie okna kończy działanie programu Sextant. W systemie Linux zasobnik wymaga biblioteki libayatana-appindicator i hosta StatusNotifier/AppIndicator (w GNOME — rozszerzenia AppIndicator) lub, w sesji X11, zasobnika systemowego.",
+    "connectLastCluster": "Łącz z ostatnim klastrem przy uruchomieniu",
+    "connectLastClusterHint": "Włączone: Sextant otwiera klaster otwarty ostatnio i łączy się z nim. Wyłączone: zaczyna od listy klastrów i łączy się dopiero, gdy otworzysz klaster."
   },
   "editor": {
     "title": "Edytor",

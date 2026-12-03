@@ -34,7 +34,9 @@
     "title": "Pencere",
     "closeToTray": "Pencere kapatıldığında Sextant sistem tepsisinde kalsın",
     "closeToTrayHint": "Sextant sistem tepsisinde çalışmaya devam eder: bağlantılar, bağlantı noktası yönlendirmeleri, terminaller ve MCP sunucusu açık kalır. Tepsideki simgesi (macOS'ta menü çubuğundaki) pencereyi yeniden gösterir; simgenin menüsündeki “Sextant'tan çık” uygulamadan çıkar.",
-    "noTray": "Sistem tepsisi bulunamadı, bu yüzden pencereyi kapatmak Sextant'tan çıkar. Linux'ta tepsi için libayatana-appindicator kitaplığı ve bir StatusNotifier/AppIndicator ana bilgisayarı (GNOME'da AppIndicator uzantısı) ya da bir X11 oturumunda bir sistem tepsisi gerekir."
+    "noTray": "Sistem tepsisi bulunamadı, bu yüzden pencereyi kapatmak Sextant'tan çıkar. Linux'ta tepsi için libayatana-appindicator kitaplığı ve bir StatusNotifier/AppIndicator ana bilgisayarı (GNOME'da AppIndicator uzantısı) ya da bir X11 oturumunda bir sistem tepsisi gerekir.",
+    "connectLastCluster": "Başlangıçta son kümeye bağlan",
+    "connectLastClusterHint": "Açık: Sextant en son açık olan kümeyi açar ve ona bağlanır. Kapalı: Kümeler listesiyle başlar ve yalnızca bir küme açtığınızda bağlanır."
   },
   "editor": {
     "title": "Düzenleyici",

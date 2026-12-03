@@ -41,6 +41,7 @@ export function defaultAppSettings(): AppSettings {
     },
     checkForUpdates: true,
     closeToTray: false,
+    connectLastCluster: true,
     mcp: { enabled: false, port: 47391, extensionProblems: [], extensionTools: [] },
     nodeShellImage: "busybox:stable",
     debugImage: "busybox:stable",

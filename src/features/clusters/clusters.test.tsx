@@ -746,6 +746,22 @@ describe("restart", () => {
     expect(commands("cluster_connect").map((c) => c.args.clusterId)).toEqual(["bbbb"]);
   });
 
+  it("connects nothing at start when the last cluster is not to be connected (#426)", async () => {
+    setup([alpha, beta], {
+      backend: {
+        settings: {
+          connectLastCluster: false,
+          window: { sidebarWidth: 220, detailsWidths: {}, dockHeight: 300, dockOpen: false, lastCluster: "bbbb", width: null, height: null, maximized: false, railExpanded: false },
+        },
+      },
+    });
+    render(<AppShell />);
+    expect(await within(rail()).findByRole("button", { name: "kind-beta" })).toBeInTheDocument();
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    expect(useAppStore.getState().activeClusterId).toBeNull();
+    expect(commands("cluster_connect")).toEqual([]);
+  });
+
   it("saves the open section of a cluster as its last view", async () => {
     setup([alpha]);
     render(<AppShell />);

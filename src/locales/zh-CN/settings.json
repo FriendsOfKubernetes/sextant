@@ -34,7 +34,9 @@
     "title": "窗口",
     "closeToTray": "关闭窗口时将 Sextant 保留在托盘中",
     "closeToTrayHint": "Sextant 会在托盘中继续运行：连接、端口转发、终端和 MCP 服务器都保持打开。点击托盘（macOS 上为菜单栏）中的图标可再次显示窗口；在图标菜单中选择“退出 Sextant”即可退出。",
-    "noTray": "未找到系统托盘，因此关闭窗口会退出 Sextant。在 Linux 上，托盘需要 libayatana-appindicator 库和 StatusNotifier/AppIndicator 宿主（在 GNOME 上为 AppIndicator 扩展），或者在 X11 会话中需要系统托盘。"
+    "noTray": "未找到系统托盘，因此关闭窗口会退出 Sextant。在 Linux 上，托盘需要 libayatana-appindicator 库和 StatusNotifier/AppIndicator 宿主（在 GNOME 上为 AppIndicator 扩展），或者在 X11 会话中需要系统托盘。",
+    "connectLastCluster": "启动时连接上次的集群",
+    "connectLastClusterHint": "开启：Sextant 打开上次打开的集群并连接它。关闭：启动时显示集群列表，只有在你打开某个集群时才连接。"
   },
   "editor": {
     "title": "编辑器",

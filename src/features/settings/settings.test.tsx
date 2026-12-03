@@ -355,6 +355,17 @@ describe("Settings → Window", () => {
     expect(box).toBeChecked();
   });
 
+  it("connects the last cluster at start by default and saves turning it off (#426)", async () => {
+    setup();
+    renderPage();
+    const section = screen.getByRole("region", { name: "Window" });
+    const box = within(section).getByRole("checkbox", { name: "Connect to the last cluster at start" });
+    await waitFor(() => expect(box).toBeEnabled());
+    expect(box).toBeChecked();
+    fireEvent.click(box);
+    await waitFor(() => expect(backend.settings.connectLastCluster).toBe(false));
+  });
+
   it("shows a saved choice", async () => {
     setup({ settings: { closeToTray: true } });
     renderPage();

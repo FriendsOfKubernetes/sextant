@@ -34,7 +34,9 @@
     "title": "Window",
     "closeToTray": "Closing the window keeps Sextant in the tray",
     "closeToTrayHint": "Sextant keeps running in the tray: connections, port forwards, terminals and the MCP server stay open. Its icon in the tray (the menu bar on macOS) shows the window again; “Quit Sextant” in the icon’s menu quits.",
-    "noTray": "No system tray was found, so closing the window quits Sextant. On Linux the tray needs the libayatana-appindicator library and a StatusNotifier/AppIndicator host (on GNOME, the AppIndicator extension) or, in an X11 session, a system tray."
+    "noTray": "No system tray was found, so closing the window quits Sextant. On Linux the tray needs the libayatana-appindicator library and a StatusNotifier/AppIndicator host (on GNOME, the AppIndicator extension) or, in an X11 session, a system tray.",
+    "connectLastCluster": "Connect to the last cluster at start",
+    "connectLastClusterHint": "On: Sextant opens the cluster you had open last time and connects to it. Off: it starts with the list of clusters and connects only when you open one."
   },
   "editor": {
     "title": "Editor",

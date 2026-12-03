@@ -34,7 +34,9 @@
     "title": "Fenêtre",
     "closeToTray": "Fermer la fenêtre laisse Sextant dans la zone de notification",
     "closeToTrayHint": "Sextant continue de s'exécuter dans la zone de notification : les connexions, les redirections de port, les terminaux et le serveur MCP restent ouverts. Son icône dans la zone de notification (la barre des menus sous macOS) affiche de nouveau la fenêtre ; « Quitter Sextant » dans le menu de l'icône ferme l'application.",
-    "noTray": "Aucune zone de notification n'a été trouvée : fermer la fenêtre quitte donc Sextant. Sous Linux, la zone de notification nécessite la bibliothèque libayatana-appindicator et un hôte StatusNotifier/AppIndicator (sous GNOME, l'extension AppIndicator) ou, dans une session X11, une zone de notification système."
+    "noTray": "Aucune zone de notification n'a été trouvée : fermer la fenêtre quitte donc Sextant. Sous Linux, la zone de notification nécessite la bibliothèque libayatana-appindicator et un hôte StatusNotifier/AppIndicator (sous GNOME, l'extension AppIndicator) ou, dans une session X11, une zone de notification système.",
+    "connectLastCluster": "Se connecter au dernier cluster au démarrage",
+    "connectLastClusterHint": "Activé : Sextant ouvre le cluster ouvert la dernière fois et s'y connecte. Désactivé : il démarre sur la liste des clusters et ne se connecte que lorsque vous en ouvrez un."
   },
   "editor": {
     "title": "Éditeur",

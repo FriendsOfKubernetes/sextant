@@ -65,6 +65,12 @@ checkForUpdates: boolean,
  */
 closeToTray: boolean, 
 /**
+ * Open the cluster of the last run (`window.last_cluster`) at start, connecting it (#426). Written by the
+ * frontend (Settings -> Window); on by default, as before. Off, Sextant starts with the list of clusters and
+ * connects only when the user opens one (a cluster the backend already holds, as after a reload, is opened).
+ */
+connectLastCluster: boolean, 
+/**
  * The built-in MCP server.
  */
 mcp: McpSettings, 

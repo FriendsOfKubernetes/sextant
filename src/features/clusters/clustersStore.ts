@@ -88,7 +88,8 @@ let teardown: Unsubscribe[] = [];
 
 /**
  * Loads the clusters once, follows `cluster-state` events and reopens the last active cluster
- * (`settings.window.lastCluster`). Safe to call from every component that needs the list.
+ * (`settings.window.lastCluster`) unless `settings.connectLastCluster` is off. Safe to call from every component that
+ * needs the list.
  */
 export function initClusters(): Promise<void> {
   initialized ??= (async () => {
@@ -114,7 +115,9 @@ export function initClusters(): Promise<void> {
 
     const settings = await loadSettings().catch(() => null);
     const last = settings?.window.lastCluster;
-    if (last && useAppStore.getState().activeClusterId === null && clusters.some((c) => c.id === last)) {
+    // Off (#426): nothing is connected at start; a cluster the backend already holds (a reload) is still opened.
+    const connect = settings?.connectLastCluster !== false || (!!last && stateOf(last).state === "connected");
+    if (last && connect && useAppStore.getState().activeClusterId === null && clusters.some((c) => c.id === last)) {
       selectCluster(last);
     }
   })();

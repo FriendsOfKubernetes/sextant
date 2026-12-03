@@ -298,6 +298,18 @@ function WindowSection({ settings, save }: { settings: AppSettings | null; save:
       <p className="settings__hint">
         {trayAvailable === false ? t("settings:window.noTray") : t("settings:window.closeToTrayHint")}
       </p>
+      <label className="settings__choice">
+        <Checkbox
+          checked={settings?.connectLastCluster ?? true}
+          disabled={!settings}
+          onChange={(e) => {
+            const connectLastCluster = e.target.checked;
+            void save((s) => ({ ...s, connectLastCluster }));
+          }}
+        />
+        {t("settings:window.connectLastCluster")}
+      </label>
+      <p className="settings__hint">{t("settings:window.connectLastClusterHint")}</p>
     </Section>
   );
 }

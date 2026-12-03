@@ -34,7 +34,9 @@
     "title": "Janela",
     "closeToTray": "Fechar a janela mantém o Sextant na bandeja",
     "closeToTrayHint": "O Sextant continua em execução na bandeja: conexões, encaminhamentos de porta, terminais e o servidor MCP permanecem abertos. O ícone na bandeja (na barra de menus, no macOS) mostra a janela novamente; “Sair do Sextant” no menu do ícone encerra o aplicativo.",
-    "noTray": "Nenhuma bandeja do sistema foi encontrada, então fechar a janela encerra o Sextant. No Linux, a bandeja precisa da biblioteca libayatana-appindicator e de um host StatusNotifier/AppIndicator (no GNOME, a extensão AppIndicator) ou, em uma sessão X11, de uma bandeja do sistema."
+    "noTray": "Nenhuma bandeja do sistema foi encontrada, então fechar a janela encerra o Sextant. No Linux, a bandeja precisa da biblioteca libayatana-appindicator e de um host StatusNotifier/AppIndicator (no GNOME, a extensão AppIndicator) ou, em uma sessão X11, de uma bandeja do sistema.",
+    "connectLastCluster": "Conectar ao último cluster ao iniciar",
+    "connectLastClusterHint": "Ligado: o Sextant abre o cluster que estava aberto da última vez e se conecta a ele. Desligado: ele começa com a lista de clusters e só se conecta quando você abre um."
   },
   "editor": {
     "title": "Editor",
