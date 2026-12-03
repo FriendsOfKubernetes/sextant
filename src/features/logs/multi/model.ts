@@ -71,7 +71,7 @@ export function sourceKeyOf(namespace: string, pod: string, container: string): 
   return `${namespace}/${pod}/${container}`;
 }
 
-/** Every container of `pods`, by pod name and then in the pod's order (init, regular, ephemeral). */
+/** Every container of `pods`, by pod name and then in the pod's order (`containersOf`: main, other regular, init, ephemeral). */
 export function sourcesOf(pods: readonly KubeObject[]): LogSourceRef[] {
   const sorted = [...pods].sort((a, b) => (a.metadata?.name ?? "").localeCompare(b.metadata?.name ?? ""));
   return sorted.flatMap((pod) => {

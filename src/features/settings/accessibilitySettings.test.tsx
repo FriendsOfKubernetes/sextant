@@ -101,6 +101,7 @@ describe("Accessibility in Settings -> Appearance", () => {
       detailsSections: {},
       detailsWidthScope: "kind",
       detailsWidthSessionOnly: false,
+      detailsSorts: {},
       uiFont: { kind: "builtin" },
       monoFont: { kind: "system" },
       reduceMotion: "on",

@@ -38,7 +38,9 @@ pub mod observability;
 pub use observability::ObservabilityLinks;
 pub mod practices;
 pub mod rail;
-pub use appearance::{AppearanceSettings, FontChoice, FontKind, ReduceMotion};
+pub use appearance::{
+    AppearanceSettings, DetailsSort, DetailsSorts, FontChoice, FontKind, ReduceMotion,
+};
 pub use custom_columns::{ColumnSource, CustomColumn, CustomColumnSpec};
 pub use practices::PracticesSettings;
 pub mod filters;

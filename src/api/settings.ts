@@ -38,6 +38,7 @@ export function defaultAppSettings(): AppSettings {
       detailsSections: {},
       detailsWidthScope: "kind",
       detailsWidthSessionOnly: false,
+      detailsSorts: {},
     },
     checkForUpdates: true,
     closeToTray: false,

@@ -37,6 +37,47 @@ pub enum DetailsWidthScope {
     Global,
 }
 
+/// Tables of the details whose sort is kept, at most.
+pub const MAX_DETAILS_SORTS: usize = 64;
+/// Longest table or column id of a kept sort, in characters.
+pub const MAX_SORT_ID_CHARS: usize = 120;
+
+/// The column a small table of the details (a container's environment, a pod's volumes) is sorted by.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct DetailsSort {
+    pub column: String,
+    pub descending: bool,
+}
+
+/// Table id (`container.env`, `pod.volumes`) → its sort; a table without one keeps the object's own order.
+pub type DetailsSorts = std::collections::BTreeMap<String, DetailsSort>;
+
+pub(crate) fn read_details_sorts(value: Option<&serde_json::Value>) -> DetailsSorts {
+    let ok = |id: &str| !id.is_empty() && id.chars().count() <= MAX_SORT_ID_CHARS;
+    value
+        .and_then(serde_json::Value::as_object)
+        .into_iter()
+        .flatten()
+        .filter(|(table, _)| ok(table))
+        .filter_map(|(table, sort)| {
+            let column = sort.get("column")?.as_str()?;
+            let descending = sort.get("descending")?.as_bool()?;
+            ok(column).then(|| {
+                (
+                    table.clone(),
+                    DetailsSort {
+                        column: column.to_owned(),
+                        descending,
+                    },
+                )
+            })
+        })
+        .take(MAX_DETAILS_SORTS)
+        .collect()
+}
+
 pub type DetailsSections =
     std::collections::BTreeMap<String, std::collections::BTreeMap<String, bool>>;
 
@@ -133,6 +174,8 @@ pub struct AppearanceSettings {
     pub details_sections: DetailsSections,
     pub details_width_scope: DetailsWidthScope,
     pub details_width_session_only: bool,
+    /// The sorts of the details' small tables, kept for every object of their kind.
+    pub details_sorts: DetailsSorts,
 }
 
 impl Default for AppearanceSettings {
@@ -149,6 +192,7 @@ impl Default for AppearanceSettings {
             details_sections: DetailsSections::new(),
             details_width_scope: DetailsWidthScope::default(),
             details_width_session_only: false,
+            details_sorts: DetailsSorts::new(),
         }
     }
 }
@@ -239,6 +283,7 @@ pub(crate) mod appearance_field {
                 .get("detailsWidthSessionOnly")
                 .and_then(serde_json::Value::as_bool)
                 .unwrap_or(false),
+            details_sorts: read_details_sorts(value.get("detailsSorts")),
             ui_font: read_choice(value.get("uiFont")),
             mono_font: read_choice(value.get("monoFont")),
             reduce_motion: read_reduce_motion(value.get("reduceMotion")),
@@ -264,6 +309,50 @@ mod tests {
     use super::*;
     use crate::AppSettings;
     use serde_json::json;
+
+    #[test]
+    fn details_sorts_read_leniently() {
+        let settings: AppSettings = serde_json::from_value(json!({})).unwrap();
+        assert!(settings.appearance.details_sorts.is_empty());
+        let settings: AppSettings = serde_json::from_value(json!({"appearance": {"detailsSorts": {
+            "container.env": {"column": "name", "descending": true},
+            "pod.volumes": {"column": "type"},
+            "": {"column": "name", "descending": false},
+            "pod.other": {"column": 7, "descending": false},
+            "pod.long": {"column": "x".repeat(MAX_SORT_ID_CHARS + 1), "descending": false}
+        }}}))
+        .unwrap();
+        let sorts = &settings.appearance.details_sorts;
+        assert_eq!(sorts.len(), 1);
+        assert_eq!(
+            sorts["container.env"],
+            DetailsSort {
+                column: "name".into(),
+                descending: true
+            }
+        );
+        let back = serde_json::to_value(settings).unwrap();
+        assert_eq!(
+            back["appearance"]["detailsSorts"],
+            json!({"container.env": {"column": "name", "descending": true}})
+        );
+        for bad in [json!(null), json!(7), json!([]), json!("name")] {
+            let settings: AppSettings =
+                serde_json::from_value(json!({"appearance": {"detailsSorts": bad}})).unwrap();
+            assert!(settings.appearance.details_sorts.is_empty());
+        }
+        let many: serde_json::Map<String, serde_json::Value> = (0..MAX_DETAILS_SORTS + 10)
+            .map(|i| {
+                (
+                    format!("t{i}"),
+                    json!({"column": "name", "descending": false}),
+                )
+            })
+            .collect();
+        let settings: AppSettings =
+            serde_json::from_value(json!({"appearance": {"detailsSorts": many}})).unwrap();
+        assert_eq!(settings.appearance.details_sorts.len(), MAX_DETAILS_SORTS);
+    }
 
     #[test]
     fn details_width_defaults_are_persistent_and_kind_specific() {
@@ -345,7 +434,8 @@ mod tests {
                 "detailsSectionMemory": "global",
                 "detailsSections": {},
                 "detailsWidthScope": "kind",
-                "detailsWidthSessionOnly": false
+                "detailsWidthSessionOnly": false,
+                "detailsSorts": {}
             })
         );
     }
@@ -363,7 +453,8 @@ mod tests {
                 "detailsSectionMemory": "global",
                 "detailsSections": {},
                 "detailsWidthScope": "kind",
-                "detailsWidthSessionOnly": false
+                "detailsWidthSessionOnly": false,
+                "detailsSorts": {}
         });
         let settings: AppSettings =
             serde_json::from_value(json!({ "appearance": appearance })).unwrap();

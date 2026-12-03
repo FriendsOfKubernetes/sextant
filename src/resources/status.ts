@@ -55,7 +55,28 @@ export interface ContainerState {
   init: boolean;
 }
 
-/** State of every container (init containers first), as the "Containers" column shows them. */
+/** The annotation naming the container `kubectl logs`/`exec` pick by default. */
+export const DEFAULT_CONTAINER_ANNOTATION = "kubectl.kubernetes.io/default-container";
+
+/**
+ * The order a pod's (or a pod template's) containers are shown in, the same in the "Containers" column and the
+ * details' tabs: the main container first (the one `kubectl.kubernetes.io/default-container` names, else the first
+ * listed), then the other regular containers as listed, then the init containers as listed.
+ */
+export function containerOrder(podSpec: unknown, annotations: unknown): { name: string; init: boolean }[] {
+  const names = (field: string) => arr(get(podSpec, field)).map((c) => str(get(c, "name")) ?? "");
+  const regular = names("containers");
+  const preferred = str(get(annotations, DEFAULT_CONTAINER_ANNOTATION));
+  const main = preferred && regular.includes(preferred) ? preferred : regular[0];
+  const rest = regular.filter((name) => name !== main);
+  return [
+    ...(main !== undefined ? [{ name: main, init: false }] : []),
+    ...rest.map((name) => ({ name, init: false })),
+    ...names("initContainers").map((name) => ({ name, init: true })),
+  ];
+}
+
+/** State of every container, in {@link containerOrder}, as the "Containers" column shows them. */
 export function containerStates(pod: KubeObject): ContainerState[] {
   const describe = (status: unknown, init: boolean): ContainerState => {
     const state = record(get(status, "state"));
@@ -69,14 +90,21 @@ export function containerStates(pod: KubeObject): ContainerState[] {
   };
   const init = arr(get(pod, "status", "initContainerStatuses")).map((s) => describe(s, true));
   const main = arr(get(pod, "status", "containerStatuses")).map((s) => describe(s, false));
-  if (main.length > 0 || init.length > 0) return [...init, ...main];
+  const order = containerOrder(get(pod, "spec"), pod.metadata?.annotations);
+  if (main.length > 0 || init.length > 0) {
+    // The kubelet lists statuses by name, not as the spec does: put them in the shown order, any the spec does not
+    // name (an object read half-way) after them as they came.
+    const rank = new Map(order.map((c, i) => [`${c.init ? "i" : "c"}:${c.name}`, i]));
+    const rankOf = (c: ContainerState) => rank.get(`${c.init ? "i" : "c"}:${c.name}`) ?? order.length;
+    return [...main, ...init]
+      .map((c, i) => ({ c, i }))
+      .sort((a, b) => rankOf(a.c) - rankOf(b.c) || a.i - b.i)
+      .map(({ c }) => c);
+  }
   // No statuses yet (pending): the spec's containers, state unknown.
-  return arr(get(pod, "spec", "containers")).map((c) => ({
-    name: str(get(c, "name")) ?? "",
-    state: "unknown" as const,
-    ready: false,
-    init: false,
-  }));
+  return order
+    .filter((c) => !c.init)
+    .map((c) => ({ name: c.name, state: "unknown" as const, ready: false, init: false }));
 }
 
 export function podRestarts(pod: KubeObject): number {

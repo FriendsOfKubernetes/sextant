@@ -18,7 +18,6 @@ import {
   mapChips,
   muted,
   nsOf,
-  pre,
   statusText,
   strings,
   table,
@@ -26,9 +25,11 @@ import {
   tolerations,
   type FieldRow,
 } from "../ui";
+import { SortableTable } from "../sortTable";
+import { EnvTable } from "./env";
 import { HANDLER_LABELS, probeRows, SECONDS_FIELDS, showsProbes, type ProbeRow, type ProbeTiming } from "./probes";
 
-const { arr, get, num, podStatus, record, str } = status;
+const { arr, containerOrder, get, num, podStatus, record, str } = status;
 
 /** What tells one opened object from another: the container selection starts over when it changes. */
 export function objectKeyOf(clusterId: ClusterId, ref: ObjectRef): string {
@@ -82,6 +83,8 @@ export function PodDetails({
         initTitle={t("details:pod.initContainers")}
         initContainers={initContainers}
         initStatuses={initStatuses}
+        annotations={obj.metadata?.annotations}
+        clusterId={clusterId}
         namespace={ns}
         tools={(name, init, containerStatus) =>
           init ? null : (
@@ -102,23 +105,43 @@ export function PodDetails({
 /** Buttons shown in a container's header (pod details): its name, whether it is an init container, its status. */
 type ContainerToolsRender = (name: string, init: boolean, status: unknown) => ReactNode;
 
-/** Each volume with its source type and the object it points to (ConfigMap, Secret, PVC), linked. */
+/**
+ * Each volume with its source type and the object it points to (ConfigMap, Secret, PVC), linked; sortable by any
+ * column (`SortableTable`, the sort kept as `pod.volumes`).
+ */
 function Volumes({ volumes, namespace }: { volumes: unknown; namespace: string | null }) {
   const { t } = useTranslation();
-  const rows = arr(volumes).map((v) => {
+  const rows = arr(volumes).map((v, index) => {
     const name = str(get(v, "name")) ?? "";
     const source = Object.keys(record(v)).find((k) => k !== "name") ?? "";
+    let targetName: string | undefined;
     let target: ReactNode = null;
-    if (source === "configMap") target = link(KINDS.configMap, str(get(v, "configMap", "name")), namespace);
-    else if (source === "secret") target = link(KINDS.secret, str(get(v, "secret", "secretName")), namespace);
-    else if (source === "persistentVolumeClaim")
-      target = link(KINDS.pvc, str(get(v, "persistentVolumeClaim", "claimName")), namespace);
-    else if (source === "hostPath") target = str(get(v, "hostPath", "path"));
-    return [name, source, target];
+    if (source === "configMap") {
+      targetName = str(get(v, "configMap", "name"));
+      target = link(KINDS.configMap, targetName, namespace);
+    } else if (source === "secret") {
+      targetName = str(get(v, "secret", "secretName"));
+      target = link(KINDS.secret, targetName, namespace);
+    } else if (source === "persistentVolumeClaim") {
+      targetName = str(get(v, "persistentVolumeClaim", "claimName"));
+      target = link(KINDS.pvc, targetName, namespace);
+    } else if (source === "hostPath") {
+      targetName = str(get(v, "hostPath", "path"));
+      target = targetName;
+    }
+    return { key: index, cells: [name, source, target], values: [name, source, targetName ?? ""] };
   });
-  const content = table("pod.volumes", [t("details:columns.name"), t("details:columns.type"), t("details:columns.source")], rows);
-  if (!content) return null;
-  return <Block id="details:pod.volumes" title={t("details:pod.volumes")}>{content}</Block>;
+  if (rows.length === 0) return null;
+  const columns = [
+    { id: "name", header: t("details:columns.name") },
+    { id: "type", header: t("details:columns.type") },
+    { id: "source", header: t("details:columns.source") },
+  ];
+  return (
+    <Block id="details:pod.volumes" title={t("details:pod.volumes")}>
+      <SortableTable tableId="pod.volumes" columns={columns} rows={rows} />
+    </Block>
+  );
 }
 
 interface ContainerItem {
@@ -137,9 +160,10 @@ function itemsOf(containers: unknown, statuses: unknown, init: boolean): Contain
 }
 
 /**
- * The containers of a pod, or of a pod template (without statuses). Two or more (init containers included, they come
- * first) are tabs, one container at a time; one is shown as it is. The tab survives updates of the object `objectKey`
- * names; another object starts at the first container.
+ * The containers of a pod, or of a pod template (without statuses). Two or more (init containers included) are tabs in
+ * `containerOrder` — the main container first, the other regular ones, then the init containers, as the "Containers"
+ * column shows them —, one container at a time; one is shown as it is. The tab survives updates of the object
+ * `objectKey` names; another object starts at the main container.
  */
 export function ContainerList({
   objectKey,
@@ -149,6 +173,8 @@ export function ContainerList({
   initTitle,
   initContainers,
   initStatuses,
+  annotations,
+  clusterId,
   namespace,
   tools,
 }: {
@@ -159,6 +185,10 @@ export function ContainerList({
   initTitle: string;
   initContainers?: unknown;
   initStatuses?: unknown;
+  /** The pod's (or the template's) annotations: `kubectl.kubernetes.io/default-container` names the main container. */
+  annotations?: unknown;
+  /** Where a variable's Secret value is read from ("Show" in the environment). */
+  clusterId?: ClusterId;
   namespace: string | null;
   /** Buttons in each container's header (a pod's containers; not a template's). */
   tools?: ContainerToolsRender;
@@ -166,16 +196,21 @@ export function ContainerList({
   const init = itemsOf(initContainers, initStatuses, true);
   const regular = itemsOf(containers, statuses, false);
   if (init.length + regular.length === 0) return null;
-  if (init.length + regular.length > 1)
+  if (init.length + regular.length > 1) {
+    const order = containerOrder({ containers, initContainers }, annotations);
+    const rank = (item: ContainerItem) => order.findIndex((c) => c.init === item.init && c.name === item.name);
+    const items = [...regular, ...init].sort((a, b) => rank(a) - rank(b));
     return (
       <ContainerTabs
         key={objectKey}
         title={title}
-        items={[...init, ...regular]}
+        items={items}
+        clusterId={clusterId}
         namespace={namespace}
         tools={tools}
       />
     );
+  }
   const render = (items: ContainerItem[], blockTitle: string) =>
     items.length > 0 && (
       <Block id={items[0]!.init ? "initContainers" : "containers"} title={blockTitle}>
@@ -185,6 +220,7 @@ export function ContainerList({
             init={item.init}
             container={item.container}
             status={item.status}
+            clusterId={clusterId}
             namespace={namespace}
             tools={tools?.(item.name, item.init, item.status)}
           />
@@ -202,11 +238,13 @@ export function ContainerList({
 function ContainerTabs({
   title,
   items,
+  clusterId,
   namespace,
   tools,
 }: {
   title: string;
   items: ContainerItem[];
+  clusterId?: ClusterId;
   namespace: string | null;
   tools?: ContainerToolsRender;
 }) {
@@ -254,6 +292,7 @@ function ContainerTabs({
           init={selected.init}
           container={selected.container}
           status={selected.status}
+          clusterId={clusterId}
           namespace={namespace}
           tools={tools?.(selected.name, selected.init, selected.status)}
         />
@@ -287,32 +326,11 @@ function stateTone(state: string, reason?: string): Tone {
   return reason && /Err|BackOff|Crash/.test(reason) ? "danger" : "warning";
 }
 
-/** The value of an env variable, or where it comes from (a secret key is named, never read). */
-function envValue(env: unknown, t: TFunction): ReactNode {
-  const value = get(env, "value");
-  if (typeof value === "string") return pre(value);
-  const from = get(env, "valueFrom");
-  const ref = (field: string) => ({
-    name: str(get(from, field, "name")),
-    key: str(get(from, field, "key")),
-  });
-  if (get(from, "secretKeyRef")) return t("details:env.secretKey", ref("secretKeyRef"));
-  if (get(from, "configMapKeyRef")) return t("details:env.configMapKey", ref("configMapKeyRef"));
-  if (get(from, "fieldRef"))
-    return t("details:env.field", {
-      path: str(get(from, "fieldRef", "fieldPath")),
-    });
-  if (get(from, "resourceFieldRef"))
-    return t("details:env.resource", {
-      resource: str(get(from, "resourceFieldRef", "resource")),
-    });
-  return null;
-}
-
 function Container({
   init = false,
   container,
   status: st,
+  clusterId,
   namespace,
   tools,
 }: {
@@ -320,6 +338,7 @@ function Container({
   init?: boolean;
   container: unknown;
   status: unknown;
+  clusterId?: ClusterId;
   namespace: string | null;
   tools?: ReactNode;
 }) {
@@ -348,11 +367,8 @@ function Container({
     ["limits", chips(resources("limits"))],
   ];
 
-  const env = table(
-    "container.env",
-    [t("details:columns.name"), t("details:columns.value")],
-    arr(get(container, "env")).map((e) => [str(get(e, "name")), envValue(e, t)]),
-  );
+  const envVars = get(container, "env");
+  const env = arr(envVars).length > 0 ? <EnvTable env={envVars} clusterId={clusterId} namespace={namespace} /> : null;
   const envFrom = table(
     "container.envFrom",
     [t("details:columns.prefix"), t("details:columns.type"), t("details:columns.source")],

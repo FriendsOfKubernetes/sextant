@@ -2,11 +2,10 @@
 import type { ClusterId, KindRef, KubeObject } from "../../api";
 import { useAppStore } from "../../app/store";
 import { refOf } from "../../resources/refs";
+import { containerOrder, DEFAULT_CONTAINER_ANNOTATION } from "../../resources/status";
 import type { LogContainer, LogsPayload } from "./LogsTab";
 
 export const POD_KIND: KindRef = { group: "", version: "v1", kind: "Pod" };
-
-const DEFAULT_CONTAINER_ANNOTATION = "kubectl.kubernetes.io/default-container";
 
 interface ContainerSpec {
   name?: string;
@@ -16,12 +15,14 @@ function names(value: unknown): string[] {
   return Array.isArray(value) ? (value as ContainerSpec[]).flatMap((c) => (c.name ? [c.name] : [])) : [];
 }
 
-/** The containers of a pod object: init containers first, then the regular ones (ephemeral ones included). */
+/**
+ * The containers of a pod object in the order the pod's details and "Containers" column show them
+ * (`containerOrder`: the main container, the other regular ones, the init containers), then the ephemeral ones.
+ */
 export function containersOf(pod: KubeObject): LogContainer[] {
   const spec = (pod as { spec?: Record<string, unknown> }).spec ?? {};
   return [
-    ...names(spec.initContainers).map((name) => ({ name, init: true })),
-    ...names(spec.containers).map((name) => ({ name, init: false })),
+    ...containerOrder(spec, pod.metadata?.annotations).filter((c) => c.name !== ""),
     ...names(spec.ephemeralContainers).map((name) => ({ name, init: false })),
   ];
 }

@@ -459,10 +459,11 @@ describe("the Logs action", () => {
     expect(dock.tabs[0]?.payload).toEqual({
       clusterId: "c1",
       pod: { kind: POD, namespace: "demo", name: "web-1" },
+      // The main container (the default-container annotation's) first, init containers last, as in the pod's details.
       containers: [
-        { name: "setup", init: true },
-        { name: "app", init: false },
         { name: "sidecar", init: false },
+        { name: "app", init: false },
+        { name: "setup", init: true },
       ],
       container: "sidecar",
     });

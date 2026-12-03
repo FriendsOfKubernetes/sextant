@@ -1,11 +1,11 @@
 // ConfigMap (every key with its value) and Secret (keys only: the backend sends no values; "Show" reads one).
-import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api, toApiError, type ApiError, type ClusterId, type KubeObject } from "../../../api";
+import type { ClusterId, KubeObject } from "../../../api";
 import { Button } from "../../../components";
 import { status } from "../../../resources";
 import { Block, Fields, KINDS, link, muted, nsOf, pre, table, type FieldRow } from "../ui";
 import type { KindViewProps } from "./index";
+import { useSecretReveal } from "./secretReveal";
 
 const { get, record, str } = status;
 
@@ -60,12 +60,6 @@ export function SecretDetails({ obj, clusterId }: KindViewProps) {
   );
 }
 
-type ValueState =
-  | { phase: "hidden" }
-  | { phase: "loading" }
-  | { phase: "shown"; value: string }
-  | { phase: "failed"; error: ApiError };
-
 interface SecretValueProps {
   clusterId: ClusterId;
   namespace: string;
@@ -73,32 +67,10 @@ interface SecretValueProps {
   field: string;
 }
 
-/**
- * Hidden until "Show", which reads this one value from the backend (`secret_value`); "Hide" forgets it. The state
- * lives in the panel, so reopening the secret hides it again.
- */
+/** Hidden until "Show" (`useSecretReveal`): one value of this Secret. */
 function SecretValue({ clusterId, namespace, name, field }: SecretValueProps) {
   const { t } = useTranslation();
-  const [state, setState] = useState<ValueState>({ phase: "hidden" });
-  // A reply that arrives after "Hide" (or after a newer "Show") is dropped.
-  const request = useRef(0);
-
-  const toggle = () => {
-    const id = ++request.current;
-    if (state.phase !== "hidden") {
-      setState({ phase: "hidden" });
-      return;
-    }
-    setState({ phase: "loading" });
-    api.resources.secretValue(clusterId, namespace, name, field).then(
-      (value) => {
-        if (request.current === id) setState({ phase: "shown", value });
-      },
-      (err: unknown) => {
-        if (request.current === id) setState({ phase: "failed", error: toApiError(err) });
-      },
-    );
-  };
+  const { state, toggle } = useSecretReveal(clusterId, namespace, name, field);
 
   let content;
   if (state.phase === "hidden") content = muted(t("details:secret.hidden"));

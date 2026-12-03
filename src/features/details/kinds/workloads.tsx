@@ -38,6 +38,7 @@ function Template({ obj, clusterId, objectRef }: KindViewProps) {
   ];
   const containers = get(spec, "containers");
   const initContainers = get(spec, "initContainers");
+  const templateAnnotations = get(obj, "spec", "template", "metadata", "annotations");
   return (
     <>
       <Fields rows={rows} />
@@ -47,6 +48,8 @@ function Template({ obj, clusterId, objectRef }: KindViewProps) {
         containers={containers}
         initTitle={t("details:workload.templateInitContainers")}
         initContainers={initContainers}
+        annotations={templateAnnotations}
+        clusterId={clusterId}
         namespace={ns}
       />
     </>

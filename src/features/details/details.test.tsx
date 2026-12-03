@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { KubeObject, ObjectRef } from "../../api";
 import { resetAppStore, useAppStore } from "../../app/store";
 import { DetailsPanel } from "../../layout/details/DetailsPanel";
-import "../../resources";
+import { status } from "../../resources";
 import { registerAction, resetActions } from "../actions/registry";
 import deploymentJson from "./fixtures/deployment.json";
 import nodeJson from "./fixtures/node.json";
@@ -79,6 +79,111 @@ describe("details of a pod", () => {
     expect(within(fields).getByRole("button", { name: "Open Node sextant-test-control-plane" })).toBeInTheDocument();
     expect(within(fields).getByText("10.244.0.4")).toBeInTheDocument();
     expect(within(fields).getByText("Burstable")).toBeInTheDocument();
+  });
+
+  it("sorts the environment by name on a click of Name, one choice for every container, kept in the settings", async () => {
+    const obj = copy(pod);
+    const containers = (obj.spec as { containers: Record<string, unknown>[] }).containers;
+    containers[0]!.env = [
+      { name: "ZONE", value: "a" },
+      { name: "API_URL", value: "b" },
+      { name: "LOG_LEVEL", value: "c" },
+    ];
+    await openDetails(obj, POD_REF);
+    const env = () => within(section("fields")).getByRole("heading", { name: "Environment" }).closest(".dt-block") as HTMLElement;
+    const names = () => within(env()).getAllByRole("row").slice(1).map((row) => row.querySelector("td")?.textContent);
+    const header = () => within(env()).getByRole("columnheader", { name: "Name" });
+    expect(names()).toEqual(["ZONE", "API_URL", "LOG_LEVEL"]);
+    expect(header()).toHaveAttribute("aria-sort", "none");
+
+    fireEvent.click(within(env()).getByRole("button", { name: "Name" }));
+    await waitFor(() => expect(names()).toEqual(["API_URL", "LOG_LEVEL", "ZONE"]));
+    expect(header()).toHaveAttribute("aria-sort", "ascending");
+    expect(wb.backend.settings.appearance.detailsSorts["container.env"]).toEqual({ column: "name", descending: false });
+
+    fireEvent.click(within(env()).getByRole("button", { name: "Name" }));
+    await waitFor(() => expect(names()).toEqual(["ZONE", "LOG_LEVEL", "API_URL"]));
+    expect(header()).toHaveAttribute("aria-sort", "descending");
+
+    fireEvent.click(within(env()).getByRole("button", { name: "Name" }));
+    await waitFor(() => expect(names()).toEqual(["ZONE", "API_URL", "LOG_LEVEL"]));
+    expect(wb.backend.settings.appearance.detailsSorts["container.env"]).toBeUndefined();
+
+    // The values sort too; another column starts ascending.
+    fireEvent.click(within(env()).getByRole("button", { name: "Value" }));
+    await waitFor(() => expect(within(env()).getByRole("columnheader", { name: "Value" })).toHaveAttribute("aria-sort", "ascending"));
+    expect(names()).toEqual(["ZONE", "API_URL", "LOG_LEVEL"]);
+    fireEvent.click(within(env()).getByRole("button", { name: "Value" }));
+    await waitFor(() => expect(names()).toEqual(["LOG_LEVEL", "API_URL", "ZONE"]));
+  });
+
+  it("sorts the volumes by any of their columns", async () => {
+    const obj = copy(pod);
+    (obj.spec as { volumes: unknown[] }).volumes = [
+      { name: "data", persistentVolumeClaim: { claimName: "web-data" } },
+      { name: "config", configMap: { name: "web-config" } },
+      { name: "tls", secret: { secretName: "a-tls" } },
+    ];
+    await openDetails(obj, POD_REF);
+    const volumes = () => within(section("fields")).getByRole("heading", { name: "Volumes" }).closest(".dt-block") as HTMLElement;
+    const names = () => within(volumes()).getAllByRole("row").slice(1).map((row) => row.querySelector("td")?.textContent);
+    expect(names()).toEqual(["data", "config", "tls"]);
+
+    fireEvent.click(within(volumes()).getByRole("button", { name: "Name" }));
+    await waitFor(() => expect(names()).toEqual(["config", "data", "tls"]));
+    fireEvent.click(within(volumes()).getByRole("button", { name: "Type" }));
+    await waitFor(() => expect(names()).toEqual(["config", "data", "tls"]));
+    fireEvent.click(within(volumes()).getByRole("button", { name: "Type" }));
+    await waitFor(() => expect(names()).toEqual(["tls", "data", "config"]));
+    expect(within(volumes()).getByRole("columnheader", { name: "Type" })).toHaveAttribute("aria-sort", "descending");
+    fireEvent.click(within(volumes()).getByRole("button", { name: "Source" }));
+    await waitFor(() => expect(names()).toEqual(["tls", "data", "config"]));
+    expect(wb.backend.settings.appearance.detailsSorts["pod.volumes"]).toEqual({ column: "source", descending: false });
+    // The links still open their objects.
+    fireEvent.click(within(volumes()).getByRole("button", { name: "Open PersistentVolumeClaim web-data" }));
+    expect(useAppStore.getState().details?.name).toBe("web-data");
+  });
+
+  it("links a variable to its Secret or ConfigMap and shows a Secret key's value only on Show", async () => {
+    wb.backend.on("secret_value", () => "not-a-real-password");
+    const obj = copy(pod);
+    const containers = (obj.spec as { containers: Record<string, unknown>[] }).containers;
+    containers[0]!.env = [
+      { name: "DB_PASSWORD", valueFrom: { secretKeyRef: { name: "demo-secret", key: "password" } } },
+      { name: "MODE", valueFrom: { configMapKeyRef: { name: "demo-config", key: "mode" } } },
+    ];
+    await openDetails(obj, POD_REF);
+    const fields = within(section("fields"));
+    const valueCalls = () => wb.backend.calls.filter((c) => c.cmd === "secret_value").map((c) => c.args);
+    expect(fields.getByText("secret demo-secret / password")).toBeInTheDocument();
+    expect(document.querySelector(".details")!.textContent).not.toContain("not-a-real-password");
+    expect(valueCalls()).toEqual([]);
+
+    fireEvent.click(fields.getByRole("button", { name: "Show value of DB_PASSWORD" }));
+    expect(await fields.findByText("not-a-real-password")).toBeInTheDocument();
+    expect(valueCalls()).toEqual([{ clusterId: "c1", namespace: "sextant-demo", name: "demo-secret", key: "password" }]);
+    fireEvent.click(fields.getByRole("button", { name: "Hide value of DB_PASSWORD" }));
+    expect(document.querySelector(".details")!.textContent).not.toContain("not-a-real-password");
+
+    fireEvent.click(fields.getByRole("button", { name: "Open Secret demo-secret" }));
+    expect(useAppStore.getState().details).toEqual({
+      kind: { group: "", version: "v1", kind: "Secret" },
+      namespace: "sextant-demo",
+      name: "demo-secret",
+    });
+  });
+
+  it("links a ConfigMap key of the environment to the ConfigMap", async () => {
+    const obj = copy(pod);
+    const containers = (obj.spec as { containers: Record<string, unknown>[] }).containers;
+    containers[0]!.env = [{ name: "MODE", valueFrom: { configMapKeyRef: { name: "demo-config", key: "mode" } } }];
+    await openDetails(obj, POD_REF);
+    fireEvent.click(within(section("fields")).getByRole("button", { name: "Open ConfigMap demo-config" }));
+    expect(useAppStore.getState().details).toEqual({
+      kind: { group: "", version: "v1", kind: "ConfigMap" },
+      namespace: "sextant-demo",
+      name: "demo-config",
+    });
   });
 
   it("shows each probe's check and timing, defaults muted, and the time failing checks take", async () => {
@@ -196,19 +301,32 @@ describe("containers of a pod in tabs", () => {
   const shownContainers = () =>
     [...document.querySelectorAll<HTMLElement>("[data-container]")].map((el) => el.getAttribute("data-container"));
 
-  it("shows init containers first, marked, with state and restarts, and one container at a time", async () => {
+  it("shows the main container first, init containers last and marked, with state and restarts, one at a time", async () => {
     await openDetails(crowded(), POD_REF);
     expect(screen.getByRole("tablist", { name: "Containers" })).toBeInTheDocument();
-    expect(tabNames()).toEqual(["setup init terminated", "web running 2 restarts", "proxy waiting 5 restarts"]);
-    expect(screen.getByRole("tab", { name: /^setup/ })).toHaveAttribute("aria-selected", "true");
+    expect(tabNames()).toEqual(["web running 2 restarts", "proxy waiting 5 restarts", "setup init terminated"]);
+    expect(screen.getByRole("tab", { name: /^web/ })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: /^proxy/ })).toHaveAttribute("title", "waiting: CrashLoopBackOff");
+    expect(shownContainers()).toEqual(["web"]);
+    expect(within(containers().getByRole("tabpanel")).getByText("nginx:stable-alpine")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: /^setup/ }));
     expect(shownContainers()).toEqual(["setup"]);
     expect(within(containers().getByRole("tabpanel")).getByText("busybox:1.36")).toBeInTheDocument();
+    expect(screen.queryByText("nginx:stable-alpine")).toBeNull();
+  });
 
-    fireEvent.click(screen.getByRole("tab", { name: /^proxy/ }));
+  it("puts the container kubectl.kubernetes.io/default-container names first, in the tabs and the Containers column alike", async () => {
+    const obj = crowded();
+    obj.metadata!.annotations = { "kubectl.kubernetes.io/default-container": "proxy" };
+    // The kubelet lists statuses by name, not as the spec does.
+    (obj.status as { containerStatuses: unknown[] }).containerStatuses.reverse();
+    await openDetails(obj, POD_REF);
+    expect(tabNames()).toEqual(["proxy waiting 5 restarts", "web running 2 restarts", "setup init terminated"]);
     expect(shownContainers()).toEqual(["proxy"]);
-    expect(within(containers().getByRole("tabpanel")).getByText("envoy:v1.30")).toBeInTheDocument();
-    expect(screen.queryByText("busybox:1.36")).toBeNull();
+    expect(status.containerStates(obj).map((c) => c.name)).toEqual(["proxy", "web", "setup"]);
+    delete obj.metadata!.annotations;
+    expect(status.containerStates(obj).map((c) => c.name)).toEqual(["web", "proxy", "setup"]);
   });
 
   it("shows probes for containers and sidecars, not for plain init containers", async () => {
@@ -223,6 +341,7 @@ describe("containers of a pod in tabs", () => {
     await openDetails(obj, POD_REF);
     const panel = () => within(containers().getByRole("tabpanel"));
 
+    fireEvent.click(screen.getByRole("tab", { name: /^setup/ }));
     expect(shownContainers()).toEqual(["setup"]);
     expect(panel().queryByRole("heading", { name: "Probes" })).toBeNull();
     expect(panel().queryByText("No probes")).toBeNull();
@@ -238,28 +357,28 @@ describe("containers of a pod in tabs", () => {
   it("is operated from the keyboard: arrows, Home and End move the selection", async () => {
     await openDetails(crowded(), POD_REF);
     const selected = () => containers().getByRole("tab", { selected: true }).textContent;
-    screen.getByRole("tab", { name: /^setup/ }).focus();
+    screen.getByRole("tab", { name: /^web/ }).focus();
     fireEvent.keyDown(document.activeElement!, { key: "ArrowRight" });
-    expect(selected()).toMatch(/^web/);
-    expect(document.activeElement).toBe(screen.getByRole("tab", { name: /^web/ }));
+    expect(selected()).toMatch(/^proxy/);
+    expect(document.activeElement).toBe(screen.getByRole("tab", { name: /^proxy/ }));
     fireEvent.keyDown(document.activeElement!, { key: "End" });
-    expect(selected()).toMatch(/^proxy/);
-    expect(shownContainers()).toEqual(["proxy"]);
-    fireEvent.keyDown(document.activeElement!, { key: "Home" });
     expect(selected()).toMatch(/^setup/);
+    expect(shownContainers()).toEqual(["setup"]);
+    fireEvent.keyDown(document.activeElement!, { key: "Home" });
+    expect(selected()).toMatch(/^web/);
     fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
-    expect(selected()).toMatch(/^proxy/);
+    expect(selected()).toMatch(/^setup/);
   });
 
   it("keeps the selected container when the same pod is updated", async () => {
     const id = await openDetails(crowded(), POD_REF);
-    fireEvent.click(screen.getByRole("tab", { name: /^web/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /^proxy/ }));
     const updated = crowded();
-    (updated.status as { containerStatuses: { restartCount: number }[] }).containerStatuses[0]!.restartCount = 3;
+    (updated.status as { containerStatuses: { restartCount: number }[] }).containerStatuses[1]!.restartCount = 6;
     emitDelta(wb, id, [updated]);
-    expect(tabNames()[1]).toBe("web running 3 restarts");
-    expect(containers().getByRole("tab", { selected: true }).textContent).toMatch(/^web/);
-    expect(shownContainers()).toEqual(["web"]);
+    expect(tabNames()[1]).toBe("proxy waiting 6 restarts");
+    expect(containers().getByRole("tab", { selected: true }).textContent).toMatch(/^proxy/);
+    expect(shownContainers()).toEqual(["proxy"]);
   });
 
   it("falls back to the first container when the selected one is gone", async () => {
@@ -270,8 +389,8 @@ describe("containers of a pod in tabs", () => {
     (updated.status as { containerStatuses: unknown[] }).containerStatuses.pop();
     emitDelta(wb, id, [updated]);
     expect(tabNames()).toHaveLength(2);
-    expect(containers().getByRole("tab", { selected: true }).textContent).toMatch(/^setup/);
-    expect(shownContainers()).toEqual(["setup"]);
+    expect(containers().getByRole("tab", { selected: true }).textContent).toMatch(/^web/);
+    expect(shownContainers()).toEqual(["web"]);
   });
 
   it("starts at the first container again for another pod", async () => {
@@ -284,8 +403,8 @@ describe("containers of a pod in tabs", () => {
     emitSnapshot(wb, await watchOf(wb, "Pod", (s) => s.fieldSelector === `metadata.name=${OTHER_REF.name}`), [
       crowded(OTHER_REF.name),
     ]);
-    await waitFor(() => expect(containers().getByRole("tab", { selected: true }).textContent).toMatch(/^setup/));
-    expect(shownContainers()).toEqual(["setup"]);
+    await waitFor(() => expect(containers().getByRole("tab", { selected: true }).textContent).toMatch(/^web/));
+    expect(shownContainers()).toEqual(["web"]);
   });
 
   it("shows a pod with a single container as before, without tabs", async () => {
@@ -314,8 +433,8 @@ describe("containers of a pod in tabs", () => {
       name: "nginx",
     });
     expect(screen.getByRole("tablist", { name: "Containers" })).toBeInTheDocument();
-    expect(tabNames()).toEqual(["migrate init", "nginx", "metrics"]);
-    expect(shownContainers()).toEqual(["migrate"]);
+    expect(tabNames()).toEqual(["nginx", "metrics", "migrate init"]);
+    expect(shownContainers()).toEqual(["nginx"]);
     fireEvent.click(screen.getByRole("tab", { name: "metrics" }));
     expect(within(containers().getByRole("tabpanel")).getByText("exporter:2")).toBeInTheDocument();
   });
