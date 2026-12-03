@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} の新機能",
   "version": "Sextant {{version}}",
   "close": "閉じる",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "環境変数とボリュームの並べ替え",
+      "text": "コンテナーの「環境変数」や Pod の「ボリューム」で列見出しをクリックすると、その列で並べ替えられます。昇順、降順、そしてオブジェクト本来の順序に戻ります。この選択はすべての Pod に適用されます。"
+    },
+    "envSecrets": {
+      "title": "環境変数から Secret の値を表示",
+      "text": "Secret のキーから取る変数は、その Secret へのリンクになり、横の目のボタンで値をその場で表示できます。値はクリックしたときにだけ読み取られます。ConfigMap のキーから取る変数は ConfigMap へのリンクになります。"
+    },
+    "containerOrder": {
+      "title": "コンテナーの並び順を統一",
+      "text": "Pod のメインコンテナーが「コンテナー」列、詳細のタブ、ログのいずれでも先頭になりました。kubectl.kubernetes.io/default-container が指すコンテナー、なければ最初のコンテナーです。その後に他のコンテナー、最後に init コンテナーが続きます。"
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "ノードの使用量を容量に対して表示",

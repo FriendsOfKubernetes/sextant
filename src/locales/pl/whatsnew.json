@@ -2,6 +2,20 @@
   "title": "Co nowego w Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Rozumiem",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "Sortowanie środowiska i woluminów",
+      "text": "Kliknij nagłówek kolumny w „Środowisko” kontenera lub w „Woluminy” poda, aby sortować według niej: rosnąco, malejąco, a potem znów w kolejności obiektu. Wybór obowiązuje dla każdego poda."
+    },
+    "envSecrets": {
+      "title": "Wartości Secret prosto ze środowiska",
+      "text": "Zmienna z klucza Secret prowadzi teraz do tego Secret, a przycisk z okiem obok pokazuje wartość od razu na miejscu; jest odczytywana dopiero po kliknięciu. Zmienna z klucza ConfigMap prowadzi do ConfigMap."
+    },
+    "containerOrder": {
+      "title": "Jedna kolejność kontenerów",
+      "text": "Główny kontener poda jest teraz pierwszy w kolumnie „Kontenery”, na kartach szczegółów i w logach: ten wskazany przez kubectl.kubernetes.io/default-container, a bez niego pierwszy. Dalej idą pozostałe kontenery, potem kontenery init."
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "Użycie węzła względem pojemności",

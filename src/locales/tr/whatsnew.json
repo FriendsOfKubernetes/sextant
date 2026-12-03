@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} sürümünde yenilikler",
   "version": "Sextant {{version}}",
   "close": "Anladım",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "Ortamı ve birimleri sıralama",
+      "text": "Bir kapsayıcının “Ortam” veya bir pod'un “Birimler” tablosunda bir sütun başlığına tıklayarak o sütuna göre sıralayın: artan, azalan, ardından yine nesnenin kendi sırası. Seçim her pod için korunur."
+    },
+    "envSecrets": {
+      "title": "Secret değerleri doğrudan ortamdan",
+      "text": "Bir Secret anahtarından gelen değişken artık o Secret'a bağlantı verir, yanındaki göz düğmesi de değeri orada gösterir; değer yalnızca tıklayınca okunur. Bir ConfigMap anahtarından gelen değişken ConfigMap'e bağlantı verir."
+    },
+    "containerOrder": {
+      "title": "Kapsayıcıların tek bir sırası",
+      "text": "Bir pod'un ana kapsayıcısı artık “Kapsayıcılar” sütununda, ayrıntı sekmelerinde ve günlüklerde aynı şekilde ilk sıradadır: kubectl.kubernetes.io/default-container'ın adlandırdığı, yoksa ilki. Ardından diğer kapsayıcılar, sonra init kapsayıcıları gelir."
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "Düğüm kullanımı kapasiteye göre",

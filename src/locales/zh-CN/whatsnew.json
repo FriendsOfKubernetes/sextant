@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "对环境变量和卷排序",
+      "text": "点击容器“环境变量”或 Pod“卷”中的列标题即可按该列排序：升序、降序，然后恢复对象自身的顺序。该选择对所有 Pod 生效。"
+    },
+    "envSecrets": {
+      "title": "直接从环境变量查看 Secret 的值",
+      "text": "来自 Secret 键的变量现在链接到该 Secret，旁边的眼睛按钮可就地显示其值，只有点击时才会读取。来自 ConfigMap 键的变量链接到该 ConfigMap。"
+    },
+    "containerOrder": {
+      "title": "统一的容器顺序",
+      "text": "Pod 的主容器现在在“容器”列、详情标签页和日志中都排在首位：即 kubectl.kubernetes.io/default-container 指定的容器，否则为第一个。其后是其他容器，最后是 init 容器。"
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "节点使用量对比容量",

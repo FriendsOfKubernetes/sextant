@@ -2,6 +2,20 @@
   "title": "Sextant {{version}}의 새로운 기능",
   "version": "Sextant {{version}}",
   "close": "확인",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "환경 변수와 볼륨 정렬",
+      "text": "컨테이너의 “환경 변수”나 Pod의 “볼륨”에서 열 머리글을 클릭하면 그 열로 정렬됩니다. 오름차순, 내림차순, 그리고 다시 객체 자체의 순서입니다. 선택은 모든 Pod에 유지됩니다."
+    },
+    "envSecrets": {
+      "title": "환경 변수에서 바로 Secret 값 보기",
+      "text": "Secret 키에서 가져온 변수는 이제 해당 Secret으로 연결되며, 옆의 눈 버튼으로 값을 그 자리에서 볼 수 있습니다. 값은 클릭할 때만 읽습니다. ConfigMap 키에서 가져온 변수는 ConfigMap으로 연결됩니다."
+    },
+    "containerOrder": {
+      "title": "하나의 컨테이너 순서",
+      "text": "Pod의 기본 컨테이너가 이제 “컨테이너” 열, 세부 정보 탭, 로그에서 모두 맨 앞에 옵니다. kubectl.kubernetes.io/default-container가 지정한 컨테이너, 없으면 첫 번째 컨테이너입니다. 그 뒤로 다른 컨테이너, 마지막으로 init 컨테이너가 옵니다."
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "용량 대비 노드 사용량",

@@ -2,6 +2,20 @@
   "title": "Novedades de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Entendido",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "Ordenar el entorno y los volúmenes",
+      "text": "Haga clic en el encabezado de una columna de «Entorno» de un contenedor o de «Volúmenes» de un pod para ordenar por ella: ascendente, descendente y de nuevo en el orden del objeto. La elección se mantiene para todos los pods."
+    },
+    "envSecrets": {
+      "title": "Valores de Secret desde el entorno",
+      "text": "Una variable tomada de una clave de Secret ahora enlaza a ese Secret, y el botón del ojo a su lado muestra el valor ahí mismo; solo se lee al hacer clic. Una variable de una clave de ConfigMap enlaza a la ConfigMap."
+    },
+    "containerOrder": {
+      "title": "Un solo orden de contenedores",
+      "text": "El contenedor principal de un pod aparece ahora primero en la columna «Contenedores», en las pestañas de detalles y en los registros: el que nombra kubectl.kubernetes.io/default-container o, si no, el primero. Le siguen los demás contenedores y después los contenedores de inicialización."
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "Uso del nodo frente a su capacidad",

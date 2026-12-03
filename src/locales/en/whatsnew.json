@@ -2,6 +2,20 @@
   "title": "What's new in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Got it",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "Sort the environment and volumes",
+      "text": "Click a column header of a container's Environment or a pod's Volumes to sort by it: ascending, descending, then back to the order the object lists them in. The choice is kept for every pod."
+    },
+    "envSecrets": {
+      "title": "Secret values right from the environment",
+      "text": "A variable taken from a Secret key now links to that Secret, and the eye button next to it shows the value right there, read only when you click. A variable from a ConfigMap key links to the ConfigMap."
+    },
+    "containerOrder": {
+      "title": "One order of containers",
+      "text": "A pod's main container comes first in the Containers column, the details' tabs and the logs alike: the one kubectl.kubernetes.io/default-container names, else the first listed. The other containers follow, then the init containers."
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "Node usage against capacity",

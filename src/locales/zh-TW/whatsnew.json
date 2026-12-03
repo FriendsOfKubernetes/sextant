@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_8": {
+    "sortTables": {
+      "title": "排序環境變數與磁碟區",
+      "text": "點選容器「環境變數」或 Pod「磁碟區」中的欄標題即可依該欄排序：遞增、遞減，然後回到物件本身的順序。此選擇對所有 Pod 都適用。"
+    },
+    "envSecrets": {
+      "title": "直接從環境變數檢視 Secret 的值",
+      "text": "來自 Secret 鍵的變數現在會連結到該 Secret，旁邊的眼睛按鈕可就地顯示其值，只有點選時才會讀取。來自 ConfigMap 鍵的變數會連結到該 ConfigMap。"
+    },
+    "containerOrder": {
+      "title": "一致的容器順序",
+      "text": "Pod 的主要容器現在在「容器」欄、詳細資料分頁與日誌中都排在第一：即 kubectl.kubernetes.io/default-container 指定的容器，否則為第一個。其後是其他容器，最後是 init 容器。"
+    }
+  },
   "v0_30_7": {
     "nodeCapacity": {
       "title": "節點使用量對比容量",
