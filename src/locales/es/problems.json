@@ -1,6 +1,7 @@
 {
   "sidebar": "Problemas",
   "title": "Problemas del clúster",
+  "sectionTitle": "Problemas: {{title}}",
   "badge_one": "{{count}} problema requiere atención",
   "badge_many": "{{count}} de problemas requieren atención",
   "badge_other": "{{count}} problemas requieren atención",

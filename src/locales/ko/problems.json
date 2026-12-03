@@ -1,6 +1,7 @@
 {
   "sidebar": "문제",
   "title": "클러스터 문제",
+  "sectionTitle": "문제: {{title}}",
   "badge_other": "확인이 필요한 문제 {{count}}개",
   "onlyNewSince": "{{time}} 이후 새 문제만",
   "markSeen": "모두 확인함으로 표시",

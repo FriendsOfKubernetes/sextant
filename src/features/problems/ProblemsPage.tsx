@@ -156,7 +156,7 @@ export function ProblemsPage({ clusterId }: PageProps) {
   );
 }
 
-function ProblemRow({ problem }: { problem: Problem }) {
+export function ProblemRow({ problem }: { problem: Problem }) {
   const { t } = useTranslation();
   const openDetails = useAppStore((s) => s.openDetails);
   const { object } = problem;

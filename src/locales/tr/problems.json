@@ -1,6 +1,7 @@
 {
   "sidebar": "Sorunlar",
   "title": "Küme sorunları",
+  "sectionTitle": "Sorunlar: {{title}}",
   "badge_one": "{{count}} sorun ilgi bekliyor",
   "badge_other": "{{count}} sorun ilgi bekliyor",
   "onlyNewSince": "Yalnızca {{time}} sonrası yeni olanlar",

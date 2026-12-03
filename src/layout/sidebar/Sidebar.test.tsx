@@ -140,6 +140,27 @@ describe("discovered sections", () => {
   });
 });
 
+describe("a section's Problems", () => {
+  it("shows only beside another entry of its section, last in it", async () => {
+    const Page = () => null;
+    registerPage({ id: "t-snap-problems", section: "volumeSnapshots", order: 100_000, labelKey: "SnapProblems", companion: true, Component: Page });
+    registerPage({ id: "t-own-problems", section: "nothingElseHere", order: 100_000, labelKey: "LonelyProblems", companion: true, Component: Page });
+    try {
+      render(<Sidebar clusterId="c1" />);
+      await waitFor(() => expect(sections()).toContain("Volume Snapshots"));
+      // A section with nothing but its Problems is not drawn.
+      expect(sections()).not.toContain("nothingElseHere");
+      fireEvent.click(screen.getByRole("button", { name: /Volume Snapshots/ }));
+      const section = screen.getByRole("button", { name: /Volume Snapshots/ }).closest("li")!;
+      const entries = within(section).getAllByRole("button").map((b) => b.textContent);
+      expect(entries.at(-1)).toBe("SnapProblems");
+    } finally {
+      unregisterPage("t-snap-problems");
+      unregisterPage("t-own-problems");
+    }
+  });
+});
+
 describe("an extension's section of its own", () => {
   it("lists kinds of Kubernetes' own groups Sextant does not describe, as Dynamic Resource Allocation's", async () => {
     kinds = [...kinds!, served("resource.k8s.io", "v1", "ResourceClaim"), served("resource.k8s.io", "v1", "DeviceTaintRule")];

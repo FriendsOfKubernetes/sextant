@@ -1,6 +1,7 @@
 {
   "sidebar": "問題",
   "title": "叢集問題",
+  "sectionTitle": "問題：{{title}}",
   "badge_other": "{{count}} 個問題需要注意",
   "onlyNewSince": "僅顯示 {{time}} 以來的新問題",
   "markSeen": "全部標示為已檢視",

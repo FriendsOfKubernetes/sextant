@@ -338,11 +338,19 @@ function buildSections(kinds: ReturnType<typeof useClusterKinds>["kinds"], _regi
   // serves one of the section's kinds.
   const served = new Set(bySection.keys());
   const placedSectionIds = placedSections();
-  for (const page of getPages()) {
+  const pages = getPages();
+  for (const page of pages) {
+    if (page.companion) continue;
     const discovered = DISCOVERED_SECTIONS.has(page.section as SidebarSection) || placedSectionIds.has(page.section);
     if (discovered && !served.has(page.section)) continue;
     add(page.section, { id: page.id, order: page.order, labelKey: page.labelKey, label: page.label, icon: page.icon });
     if (page.sectionTitle && !titles.has(page.section)) titles.set(page.section, page.sectionTitle);
+  }
+  // A section's "Problems" only beside another entry of its section.
+  for (const page of pages) {
+    if (page.companion && bySection.has(page.section)) {
+      add(page.section, { id: page.id, order: page.order, labelKey: page.labelKey, label: page.label, icon: page.icon });
+    }
   }
 
   const groups = new Map<string, Entry[]>();

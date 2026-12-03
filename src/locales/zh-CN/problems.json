@@ -1,6 +1,7 @@
 {
   "sidebar": "问题",
   "title": "集群问题",
+  "sectionTitle": "问题：{{title}}",
   "badge_other": "{{count}} 个问题需要关注",
   "onlyNewSince": "仅显示 {{time}} 以来的新问题",
   "markSeen": "全部标记为已查看",

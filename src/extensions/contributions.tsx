@@ -15,6 +15,7 @@ import { Dialog, isIconName, type IconName } from "../components";
 import { openActionDialog, registerAction, reportActionFailure, type ActionContext } from "../features/actions/registry";
 import { registerClusterMenuItem } from "../features/clusters/menuItems";
 import { categoryOfExtension, detectExtension, registerExtensionProblems } from "../features/problems/extensionCategories";
+import { registerSectionProblems } from "../features/problems/SectionProblems";
 import { NamespaceFilter } from "../features/namespaces";
 import { useExtensionSectionCount } from "../features/problems/hooks";
 import { sourcesOf } from "../features/problems/store";
@@ -205,8 +206,21 @@ function contribute(info: ExtensionInfo & { entryUrl: string }): (() => void)[] 
 
   // Counters on the extension's own sections (ADR-0143): the problems of its own rules, counted by the window. Never on
   // a section of Sextant's, nor on one another extension already counts.
+  // Each such section also gets "Problems", listing what its counter counts; an extension with rules and no counter
+  // gets it in its own first section.
+  const problemsTitle = () => contributes.problemsTitle ?? info.name;
+  const sectionProblems = (section: string, rules: readonly string[]) =>
+    registerSectionProblems({
+      id: contributionKey(extensionId, `problems-${section}`),
+      section,
+      categories: allCategories,
+      rules,
+      title: problemsTitle,
+    });
+  const isOwn = (section: string) => !(SIDEBAR_SECTIONS as readonly string[]).includes(section);
+  let listsProblems = false;
   for (const badge of contributes.sectionBadges) {
-    if ((SIDEBAR_SECTIONS as readonly string[]).includes(badge.section) || getSectionBadge(badge.section)) continue;
+    if (!isOwn(badge.section) || getSectionBadge(badge.section)) continue;
     const rules = badge.rules;
     const forms = badge.label;
     const count = badge.count ?? "objects";
@@ -217,6 +231,18 @@ function contribute(info: ExtensionInfo & { entryUrl: string }): (() => void)[] 
         ...(forms ? { label: (count: number) => pluralLabel(forms, count) } : {}),
       }),
     );
+    if (allCategories.length > 0) {
+      removers.push(sectionProblems(badge.section, rules));
+      listsProblems = true;
+    }
+  }
+  if (!listsProblems && allCategories.length > 0) {
+    const own = [
+      ...contributes.sections.map((s) => s.section),
+      ...contributes.kinds.map((k) => k.section),
+      ...contributes.pages.map((p) => p.section),
+    ].find(isOwn);
+    if (own) removers.push(sectionProblems(own, []));
   }
 
   for (const page of contributes.pages) {

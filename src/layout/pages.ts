@@ -25,6 +25,11 @@ export interface PageDef {
   label?: string;
   /** Icon left of the label in the sidebar; without one the sidebar draws `DEFAULT_ENTRY_ICON`. */
   icon?: IconName;
+  /**
+   * Shown only while its section has another entry: a section's "Problems" (`registerSectionProblems`) never brings up
+   * a section that would be hidden without it.
+   */
+  companion?: boolean;
   Component: ComponentType<PageProps>;
 }
 

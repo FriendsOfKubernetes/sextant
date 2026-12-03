@@ -42,3 +42,19 @@ under the category `ext:<id>`.
   the same rules as its problems, so the two never disagree.
 - The counter can say only what the rules say. A count that needs other objects waits for rules across objects (#332).
 - Agents do not get extension problems (ADR-0137; #333 decides whether they will). The counter changes nothing there.
+
+## Amendment (0.30.7): "Problems" in the section
+
+The counter said how many problems a section had, but not which. The user asked that every module and section with
+problems list them in the sidebar too.
+
+- **A section with a counter gets a "Problems" entry.** It is last in the section (`registerSectionProblems` in
+  `src/features/problems/SectionProblems.tsx`, order 100 000). The page lists what the counter counts: the extension's
+  categories (opt-in ones only while on) and, when the badge names rule groups, only those. The problems are listed by
+  namespace as the problems screen lists them (`ProblemRow`), following the namespace filter.
+  - Gateway API's section lists the category `gateway`.
+  - An extension with problem rules and no counter of its own gets the entry in its first own section: the first of
+    `contributes.sections`, then its kinds' sections, then its pages' sections.
+- **The entry never brings up a section by itself.** It is a companion page (`PageDef.companion`), drawn only while
+  its section has another entry. A tool the cluster does not run keeps its section hidden.
+- A counter skipped on a section of Sextant's, or on one another extension already counts, gets no "Problems" either.

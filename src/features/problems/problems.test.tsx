@@ -14,6 +14,7 @@ import "./index";
 import { NODE, POD, resolve } from "./model";
 import { useProblemCount } from "./hooks";
 import { ProblemsPage } from "./ProblemsPage";
+import { registerSectionProblems } from "./SectionProblems";
 import { LINGER_MS, resetProblemSources } from "./store";
 import { resetProblemsUi } from "./ui";
 
@@ -144,6 +145,40 @@ describe("the problems screen", () => {
 function Badge({ clusterId }: { clusterId: string }) {
   return <output aria-label="badge">{useProblemCount(clusterId)}</output>;
 }
+
+describe("a section's Problems", () => {
+  it("lists its categories' problems by namespace, each a link, and only the rule groups it names", async () => {
+    const remove = registerSectionProblems({ id: "t-section-problems", section: "tools", categories: ["pods", "nodes"], title: () => "Tools" });
+    try {
+      const page = getPages("tools").find((p) => p.id === "t-section-problems")!;
+      expect(page).toMatchObject({ labelKey: "problems:sidebar", companion: true });
+      const view = render(<page.Component clusterId="c1" />);
+      emitSnapshot(wb, await watchOf(wb, "Pod"), [crashing("web", "shop")]);
+      emitSnapshot(wb, await watchOf(wb, "Node"), [notReady]);
+      expect(await screen.findByRole("heading", { name: "Problems: Tools" })).toBeInTheDocument();
+      const shop = await screen.findByRole("region", { name: "shop" });
+      fireEvent.click(within(shop).getByRole("button", { name: "Open Pod web" }));
+      expect(useAppStore.getState().details).toEqual({ kind: POD, namespace: "shop", name: "web" });
+      expect(screen.getByRole("region", { name: "Cluster-wide" })).toHaveTextContent("node-1");
+      expect(screen.getByRole("status")).toHaveTextContent("2 problems");
+      view.unmount();
+    } finally {
+      remove();
+    }
+    expect(getPages("tools").find((p) => p.id === "t-section-problems")).toBeUndefined();
+
+    // A counter of some rule groups only: the others' problems are not listed.
+    const narrow = registerSectionProblems({ id: "t-narrow", section: "tools", categories: ["pods"], rules: ["no-such-group"], title: () => "Tools" });
+    try {
+      const page = getPages("tools").find((p) => p.id === "t-narrow")!;
+      render(<page.Component clusterId="c1" />);
+      emitSnapshot(wb, await watchOf(wb, "Pod"), [crashing("web", "shop")]);
+      expect(await screen.findByText("No problems found.")).toBeInTheDocument();
+    } finally {
+      narrow();
+    }
+  });
+});
 
 describe("the badge", () => {
   it("counts the problems that need attention, not a pending pod", async () => {

@@ -1331,8 +1331,34 @@ describe("contributions of an extension", () => {
     );
     expect(getSectionBadge("widgets")).toMatchObject({ tone: "danger", labelKey: "extensions:host.sectionBadge" });
     expect(getSectionBadge("workloads")).toBeUndefined();
+    // What the counter counts is listed in "Problems" of the section, only beside its other entries.
+    expect(getPage("ext:demo.widgets:problems-widgets")).toMatchObject({ section: "widgets", labelKey: "problems:sidebar", companion: true });
+    expect(getPage("ext:demo.widgets:problems-workloads")).toBeUndefined();
     unregisterExtension("demo.widgets");
     expect(getSectionBadge("widgets")).toBeUndefined();
+    expect(getPage("ext:demo.widgets:problems-widgets")).toBeUndefined();
+  });
+
+  it("list the problems of an extension without a counter in its own first section", () => {
+    const rule = {
+      id: "broken",
+      title: "Broken widget",
+      kind: { group: "demo.sextant.dev", kind: "Widget" },
+      when: { type: "exists" as const, path: ".status.error" },
+      graceMinutes: 0,
+      notify: true,
+      toldThroughOwner: false,
+      message: "broken",
+    };
+    registerExtension(info({ manifest: { ...manifest, sextantApi: 2, contributes: { ...manifest.contributes, problems: [rule] } } }));
+    // The board page's section.
+    const own = "widgets";
+    expect(getPage(`ext:demo.widgets:problems-${own}`)).toMatchObject({ section: own, companion: true });
+    unregisterExtension("demo.widgets");
+    // Without rules there is nothing to list.
+    registerExtension(info());
+    expect(getPage(`ext:demo.widgets:problems-${own}`)).toBeUndefined();
+    unregisterExtension("demo.widgets");
   });
 
   it("are all removed by unregisterExtension and registered only for active extensions", () => {

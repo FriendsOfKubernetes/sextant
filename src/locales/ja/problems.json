@@ -1,6 +1,7 @@
 {
   "sidebar": "問題",
   "title": "クラスターの問題",
+  "sectionTitle": "問題: {{title}}",
   "badge_other": "対応が必要な問題が {{count}} 件あります",
   "onlyNewSince": "{{time}} 以降の新しい問題のみ",
   "markSeen": "すべて確認済みにする",
