@@ -22,6 +22,8 @@
     "limits": "Limites",
     "usage": "Uso",
     "allocatable": "Alocável",
+    "capacity": "Capacidade",
+    "usageNote": "O uso é do nó inteiro, incluindo processos fora do Kubernetes; sua porcentagem é sobre a capacidade.",
     "share": "{{value}} ({{percent}}%)",
     "shareBelowOne": "{{value}} (<1%)",
     "partial": "{{value}} {{note}}",

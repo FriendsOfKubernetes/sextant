@@ -15,6 +15,7 @@ import {
   formatCpu,
   MetricsUnavailable,
   nodeAllocatable,
+  nodeCapacity,
   nothingAvailable,
   percentKey,
   percentOf,
@@ -244,7 +245,10 @@ function StateList({
   );
 }
 
-/** CPU and memory of all nodes against their allocatable capacity. */
+/**
+ * CPU and memory of all nodes against their capacity: a node's usage is the whole machine's, processes outside
+ * Kubernetes included (#427). What the nodes give pods (allocatable) is said under it.
+ */
 function UsageCard({ clusterId, nodes }: { clusterId: ClusterId; nodes: KubeObject[] }) {
   const { t } = useTranslation();
   const metricsStatus = useMetricsStatus(clusterId);
@@ -262,10 +266,15 @@ function UsageCard({ clusterId, nodes }: { clusterId: ClusterId; nodes: KubeObje
     }
     let cpuTotal = 0;
     let memoryTotal = 0;
+    let cpuAllocatable = 0;
+    let memoryAllocatable = 0;
     for (const node of nodes) {
+      const capacity = nodeCapacity(node);
+      cpuTotal += capacity.cpu ?? 0;
+      memoryTotal += capacity.memory ?? 0;
       const alloc = nodeAllocatable(node);
-      cpuTotal += alloc.cpu ?? 0;
-      memoryTotal += alloc.memory ?? 0;
+      cpuAllocatable += alloc.cpu ?? 0;
+      memoryAllocatable += alloc.memory ?? 0;
     }
     const row = (title: string, used: number, total: number, format: (v: number) => string) => {
       const percent = percentOf(used, total);
@@ -284,6 +293,11 @@ function UsageCard({ clusterId, nodes }: { clusterId: ClusterId; nodes: KubeObje
       <>
         {row(t("metrics:overview.cpu"), cpu, cpuTotal, formatCpu)}
         {row(t("metrics:overview.memory"), memory, memoryTotal, formatBytes)}
+        {cpuAllocatable > 0 && memoryAllocatable > 0 && (
+          <p className="ov__sub">
+            {t("metrics:overview.usageNote", { cpu: formatCpu(cpuAllocatable), memory: formatBytes(memoryAllocatable) })}
+          </p>
+        )}
       </>
     );
   }

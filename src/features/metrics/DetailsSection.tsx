@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import type { ChartTarget, ClusterId, KindRef, KubeObject, MetricsStatus, ObjectRef, PodUsage } from "../../api";
 import type { DetailsSectionProps } from "../../layout/details/registry";
 import { formatList, formatParts } from "../../i18n";
-import { nodeAllocatable } from "./columns";
+import { nodeCapacity } from "./columns";
 import {
   ChartGrid,
   MetricsUnavailable,
@@ -258,7 +258,7 @@ function NodeCurrent({ clusterId, node, status }: { clusterId: ClusterId; node: 
   if (usageUnavailable({ data: status, error: null, loading: false }, usage) || usage.loading) return null;
   const value = usage.data?.get(node.metadata?.name ?? "")?.usage;
   if (!value) return null;
-  const alloc = nodeAllocatable(node);
+  const capacity = nodeCapacity(node);
   const row = (used: number, total: number | undefined, format: (v: number) => string) => {
     const percent = percentOf(used, total);
     const text = total === undefined ? format(used) : t("metrics:usedOf", { used: format(used), total: format(total) });
@@ -272,9 +272,9 @@ function NodeCurrent({ clusterId, node, status }: { clusterId: ClusterId; node: 
   return (
     <dl className="mx-current">
       <dt>{t("metrics:columns.cpu")}</dt>
-      <dd>{row(value.cpuMillicores, alloc.cpu, formatCpu)}</dd>
+      <dd>{row(value.cpuMillicores, capacity.cpu, formatCpu)}</dd>
       <dt>{t("metrics:columns.memory")}</dt>
-      <dd>{row(value.memoryBytes, alloc.memory, formatBytes)}</dd>
+      <dd>{row(value.memoryBytes, capacity.memory, formatBytes)}</dd>
     </dl>
   );
 }

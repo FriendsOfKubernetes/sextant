@@ -23,7 +23,7 @@ registerClusterSettingsSection({
 });
 
 export { Chart, type ChartProps } from "./Chart";
-export { nodeAllocatable } from "./columns";
+export { nodeAllocatable, nodeCapacity } from "./columns";
 export {
   ChartGrid,
   MetricsUnavailable,

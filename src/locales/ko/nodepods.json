@@ -22,6 +22,8 @@
     "limits": "제한",
     "usage": "사용량",
     "allocatable": "할당 가능",
+    "capacity": "용량",
+    "usageNote": "사용량은 Kubernetes 밖의 프로세스를 포함한 노드 전체의 것이며, 그 비율은 용량 기준입니다.",
     "share": "{{value}} ({{percent}}%)",
     "shareBelowOne": "{{value}} (<1%)",
     "partial": "{{value}} {{note}}",

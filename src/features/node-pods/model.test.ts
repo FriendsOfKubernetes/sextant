@@ -5,7 +5,7 @@ import { allocatedResources, isTerminated, namespacesOf, nodePodsSpec } from "./
 
 const node: KubeObject = {
   metadata: { name: "n1" },
-  status: { allocatable: { cpu: "4", memory: "8Gi", pods: "110" } },
+  status: { capacity: { cpu: "6", memory: "12Gi", pods: "110" }, allocatable: { cpu: "4", memory: "8Gi", pods: "110" } },
 };
 
 type Res = { requests?: Record<string, string>; limits?: Record<string, string> };
@@ -33,8 +33,8 @@ describe("allocated resources", () => {
       pod("failed", [{ requests: { cpu: "3" } }], "Failed"),
     ];
     const a = allocatedResources(node, pods, { cpuMillicores: 1200, memoryBytes: 3 * GI });
-    expect(a.cpu).toEqual({ allocatable: 4000, requests: 1000, limits: 2000, podsWithoutLimit: 0, usage: 1200 });
-    expect(a.memory).toEqual({ allocatable: 8 * GI, requests: GI + 256 * MI, limits: 3 * GI, podsWithoutLimit: 0, usage: 3 * GI });
+    expect(a.cpu).toEqual({ allocatable: 4000, capacity: 6000, requests: 1000, limits: 2000, podsWithoutLimit: 0, usage: 1200 });
+    expect(a.memory).toEqual({ allocatable: 8 * GI, capacity: 12 * GI, requests: GI + 256 * MI, limits: 3 * GI, podsWithoutLimit: 0, usage: 3 * GI });
     expect(a.pods).toEqual({ count: 2, allocatable: 110 });
   });
 

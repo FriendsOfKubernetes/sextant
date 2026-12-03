@@ -85,11 +85,25 @@ function PodUsageCell({ clusterId, pod, metric }: { clusterId: ClusterId; pod: K
   return <span className="mx-value">{metric === "cpu" ? formatCpu(value.cpuMillicores) : formatBytes(value.memoryBytes)}</span>;
 }
 
-/** Allocatable CPU (millicores) and memory (bytes) of a node. */
+/** Allocatable CPU (millicores) and memory (bytes) of a node: what its pods may be given (requests, scheduling). */
 export function nodeAllocatable(node: KubeObject): { cpu?: number; memory?: number } {
-  const alloc = status.get(node, "status", "allocatable");
-  const cpu = parseQuantity(status.get(alloc, "cpu"));
-  return { cpu: cpu === undefined ? undefined : cpu * 1000, memory: parseQuantity(status.get(alloc, "memory")) };
+  return nodeAmounts(node, "allocatable");
+}
+
+/**
+ * CPU (millicores) and memory (bytes) of the whole node. A node's usage (metrics-server's NodeMetrics, the kubelet's
+ * node summary) is the whole machine's, processes outside Kubernetes included, so its share is of the capacity, as
+ * `kubectl top node --show-capacity` shows it: against allocatable, a node whose reserved part is busy shows more than
+ * 100% (#427).
+ */
+export function nodeCapacity(node: KubeObject): { cpu?: number; memory?: number } {
+  return nodeAmounts(node, "capacity");
+}
+
+function nodeAmounts(node: KubeObject, field: "allocatable" | "capacity"): { cpu?: number; memory?: number } {
+  const amounts = status.get(node, "status", field);
+  const cpu = parseQuantity(status.get(amounts, "cpu"));
+  return { cpu: cpu === undefined ? undefined : cpu * 1000, memory: parseQuantity(status.get(amounts, "memory")) };
 }
 
 function NodeUsageCell({ clusterId, node, metric }: { clusterId: ClusterId; node: KubeObject; metric: Metric }) {
@@ -99,9 +113,9 @@ function NodeUsageCell({ clusterId, node, metric }: { clusterId: ClusterId; node
   if (usageUnavailable(metricsStatus, usage)) return <UnavailableCell clusterId={clusterId} />;
   const value = usage.data?.get(node.metadata?.name ?? "")?.usage;
   if (!value) return null;
-  const alloc = nodeAllocatable(node);
+  const capacity = nodeCapacity(node);
   const used = metric === "cpu" ? value.cpuMillicores : value.memoryBytes;
-  const total = metric === "cpu" ? alloc.cpu : alloc.memory;
+  const total = metric === "cpu" ? capacity.cpu : capacity.memory;
   const format = metric === "cpu" ? formatCpu : formatBytes;
   const percent = percentOf(used, total);
   const absolute = total === undefined ? format(used) : t("metrics:usedOf", { used: format(used), total: format(total) });

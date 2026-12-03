@@ -22,6 +22,8 @@
     "limits": "Sınırlar",
     "usage": "Kullanım",
     "allocatable": "Ayrılabilir",
+    "capacity": "Kapasite",
+    "usageNote": "Kullanım, Kubernetes dışındaki süreçler dahil tüm düğüme aittir; payı kapasiteye göre hesaplanır.",
     "share": "{{value}} (%{{percent}})",
     "shareBelowOne": "{{value}} (<%1)",
     "partial": "{{value}} {{note}}",

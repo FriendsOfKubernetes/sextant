@@ -27,7 +27,7 @@ const node: KubeObject = {
   apiVersion: "v1",
   kind: "Node",
   metadata: { name: "n1", uid: "node-uid" },
-  status: { allocatable: { cpu: "4", memory: "8Gi", pods: "110" } },
+  status: { capacity: { cpu: "6", memory: "12Gi", pods: "110" }, allocatable: { cpu: "4", memory: "8Gi", pods: "110" } },
 };
 
 function pod(i: number, phase: string, resources: object, namespace = `ns-${i % 2}`): KubeObject {
@@ -158,7 +158,10 @@ describe("Resources tab", () => {
     // Limits: only pod-1 sets one on every container; the others are told apart.
     expect(within(block).getByText("1000m (25%)")).toBeInTheDocument();
     expect(within(block).getByText("4000m")).toBeInTheDocument();
-    await waitFor(() => expect(within(block).getByText("900m (23%)")).toBeInTheDocument());
+    // The node's usage is the whole machine's, so its share is of the capacity (#427).
+    await waitFor(() => expect(within(block).getByText("900m (15%)")).toBeInTheDocument());
+    expect(within(block).getByText("6000m")).toBeInTheDocument();
+    expect(within(block).getByText(/processes outside Kubernetes included; its share is of the capacity/)).toBeInTheDocument();
     expect(within(block).getByText("Pods: 62 of 110 allowed")).toBeInTheDocument();
     expect(within(block).getByText("61 pods have no limit on every container: the limits above are at least these sums.")).toBeInTheDocument();
 

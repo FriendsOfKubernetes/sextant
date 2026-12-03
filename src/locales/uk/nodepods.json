@@ -22,6 +22,8 @@
     "limits": "Ліміти",
     "usage": "Використання",
     "allocatable": "Доступно",
+    "capacity": "Ємність",
+    "usageNote": "Використання — усього вузла, разом із процесами поза Kubernetes; його частка рахується від ємності.",
     "share": "{{value}} ({{percent}}%)",
     "shareBelowOne": "{{value}} (<1%)",
     "partial": "{{value}} {{note}}",

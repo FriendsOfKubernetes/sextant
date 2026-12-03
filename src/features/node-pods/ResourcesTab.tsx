@@ -89,8 +89,10 @@ function resourceRow(
     label,
     withShare(r.requests, r.allocatable, format, t),
     withShare(r.limits, r.allocatable, format, t),
-    r.usage === undefined ? t("metrics:na") : withShare(r.usage, r.allocatable, format, t),
+    // The node's usage is the whole machine's (processes outside Kubernetes too): its share is of the capacity.
+    r.usage === undefined ? t("metrics:na") : withShare(r.usage, r.capacity, format, t),
     r.allocatable === undefined ? "" : format(r.allocatable),
+    r.capacity === undefined ? "" : format(r.capacity),
   ];
 }
 
@@ -112,9 +114,11 @@ function AllocatedBlock({ allocated }: { allocated: ReturnType<typeof allocatedR
           t("nodepods:resources.limits"),
           t("nodepods:resources.usage"),
           t("nodepods:resources.allocatable"),
+          t("nodepods:resources.capacity"),
         ],
         rows,
       )}
+      <p className="np-note">{t("nodepods:resources.usageNote")}</p>
       <p className="np-note">
         {allocatable === undefined
           ? t("nodepods:resources.podCount", { count })

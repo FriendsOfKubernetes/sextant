@@ -31,3 +31,13 @@ Charts of the details (pod, Deployment/StatefulSet/DaemonSet, node) came only fr
 ## Amendment (0.25.1): the cluster overview samples too
 
 The user asked for the overview's charts without Prometheus as well, with the warning kept but shorter. Without a Prometheus-compatible source and with metrics-server as the source of current values, the overview's "Last hour" draws CPU and memory as every node's usage summed (`targetUsage` of `{type: "cluster"}`), sampled from the node poll its usage card already holds — no new request. Every metrics-server chart says only "Since opened · metrics-server, no history" with a link to the cluster settings, in place of the long "Charts of the last hour need a Prometheus-compatible source" (still shown when metrics-server is not there either). A node metrics-server has no value for counts as nothing in the sum. Tests: `src/features/overview/overview.test.tsx` (with axe), `src/features/metrics/history.test.ts`.
+
+## Amendment (0.30.7): a node's usage is shown against its capacity (#427)
+
+metrics-server's NodeMetrics is the kubelet's summary of the whole node, processes outside Kubernetes included. Shown
+against allocatable, a k3s node given 20 GiB of 64 GiB read 100% (clamped) while 32 GiB went to other processes.
+- **A node's usage is now compared with `status.capacity` (`nodeCapacity`).** That is what
+  `kubectl top node --show-capacity` shows. It covers the node columns, a node's details, the cluster overview, the
+  fleet card and the node's "Resources" tab (which gains a "Capacity" column and says so).
+- **Requests and limits stay against allocatable**, as `kubectl describe node` and the scheduler count them.
+- **The overview says what the nodes give pods** (the allocatable sums) under the usage.

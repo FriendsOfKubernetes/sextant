@@ -3,7 +3,7 @@
 // the tables.
 import type { KindRef, KubeObject } from "../../api";
 import { status } from "../../resources";
-import { nodeAllocatable } from "../metrics/columns";
+import { nodeCapacity } from "../metrics/columns";
 import { isActive, type Problem, type ProblemCategory } from "../problems/model";
 
 const { arr, get, num, str } = status;
@@ -24,7 +24,7 @@ export interface NodeRow {
   ready: boolean;
   /** The kubelet version (`status.nodeInfo.kubeletVersion`). */
   version?: string;
-  /** Allocatable CPU (millicores) and memory (bytes). */
+  /** CPU (millicores) and memory (bytes) of the whole node, against which its usage is shown (#427). */
   cpu?: number;
   memory?: number;
 }
@@ -61,8 +61,13 @@ export function nodeRow(node: KubeObject): NodeRow {
   const ready = arr(get(node, "status", "conditions")).some(
     (c) => get(c, "type") === "Ready" && get(c, "status") === "True",
   );
-  const alloc = nodeAllocatable(node);
-  return { ready, version: str(get(node, "status", "nodeInfo", "kubeletVersion")), cpu: alloc.cpu, memory: alloc.memory };
+  const capacity = nodeCapacity(node);
+  return {
+    ready,
+    version: str(get(node, "status", "nodeInfo", "kubeletVersion")),
+    cpu: capacity.cpu,
+    memory: capacity.memory,
+  };
 }
 
 export function podRow(pod: KubeObject): PodRow {

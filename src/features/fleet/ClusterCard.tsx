@@ -1,5 +1,5 @@
 // The health card of one cluster in the overview: its connection (Connect / Reconnect only on a click, the error
-// inline), and once connected the nodes' version, ready nodes, CPU and memory against allocatable capacity, problems
+// inline), and once connected the nodes' version, ready nodes, CPU and memory against the nodes' capacity, problems
 // by category (the problems screen's rules and shared watches) and the state of Gateway API and of the tools active
 // extensions judge (Flux, Argo CD, …; their problem rules, ADR-0162) when the cluster serves them.
 import { useMemo, type ReactNode } from "react";

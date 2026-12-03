@@ -4,7 +4,7 @@
 // `spec.containers`, a limit counts only when every container sets one), so the limit sum covers the pods with a whole
 // limit and says how many have none — `kubectl` adds partial limits instead, which reads like a ceiling it is not.
 import type { KubeObject, PodUsage, Usage, WatchSpec } from "../../api";
-import { nodeAllocatable, parseQuantity } from "../metrics";
+import { nodeAllocatable, nodeCapacity, parseQuantity } from "../metrics";
 import { podResourceAmounts } from "../metrics/requests";
 
 export const POD = { group: "", version: "v1", kind: "Pod" };
@@ -24,6 +24,8 @@ export function isTerminated(pod: KubeObject): boolean {
 /** One resource of a node: the sums of its pods, its allocatable and its usage. CPU in millicores, memory in bytes. */
 export interface AllocatedResource {
   allocatable?: number;
+  /** The whole node's, against which its usage is told (#427). */
+  capacity?: number;
   requests: number;
   /** The sum of the pods' whole limits (`podsWithoutLimit` pods are not in it). */
   limits: number;
@@ -43,10 +45,19 @@ export interface Allocated {
 /** "Allocated resources" of `node` from `pods` (its pods; the terminated ones are left out) and its `usage`. */
 export function allocatedResources(node: KubeObject | null, pods: Iterable<KubeObject>, usage?: Usage): Allocated {
   const alloc = node ? nodeAllocatable(node) : {};
+  const capacity = node ? nodeCapacity(node) : {};
   const podsAllocatable = node ? parseQuantity((node.status as { allocatable?: Record<string, unknown> } | undefined)?.allocatable?.pods) : undefined;
-  const cpu: AllocatedResource = { allocatable: alloc.cpu, requests: 0, limits: 0, podsWithoutLimit: 0, usage: usage?.cpuMillicores };
+  const cpu: AllocatedResource = {
+    allocatable: alloc.cpu,
+    capacity: capacity.cpu,
+    requests: 0,
+    limits: 0,
+    podsWithoutLimit: 0,
+    usage: usage?.cpuMillicores,
+  };
   const memory: AllocatedResource = {
     allocatable: alloc.memory,
+    capacity: capacity.memory,
     requests: 0,
     limits: 0,
     podsWithoutLimit: 0,

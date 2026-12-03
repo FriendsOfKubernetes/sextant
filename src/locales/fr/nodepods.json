@@ -22,6 +22,8 @@
     "limits": "Limites",
     "usage": "Utilisation",
     "allocatable": "Allouable",
+    "capacity": "Capacité",
+    "usageNote": "L'utilisation est celle du nœud entier, processus hors de Kubernetes compris ; sa part est calculée sur la capacité.",
     "share": "{{value}} ({{percent}} %)",
     "shareBelowOne": "{{value}} (<1 %)",
     "partial": "{{value}} {{note}}",

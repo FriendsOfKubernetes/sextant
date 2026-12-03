@@ -22,6 +22,8 @@
     "limits": "限制",
     "usage": "使用量",
     "allocatable": "可配置",
+    "capacity": "容量",
+    "usageNote": "使用量是整個節點的，包括 Kubernetes 之外的程序；其占比按容量計算。",
     "share": "{{value}}（{{percent}}%）",
     "shareBelowOne": "{{value}}（<1%）",
     "partial": "{{value}} {{note}}",

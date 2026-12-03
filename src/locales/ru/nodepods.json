@@ -22,6 +22,8 @@
     "limits": "Лимиты",
     "usage": "Использование",
     "allocatable": "Доступно",
+    "capacity": "Ёмкость",
+    "usageNote": "Использование — всего узла, включая процессы вне Kubernetes; его доля считается от ёмкости.",
     "share": "{{value}} ({{percent}}%)",
     "shareBelowOne": "{{value}} (<1%)",
     "partial": "{{value}} {{note}}",

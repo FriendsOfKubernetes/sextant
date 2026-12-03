@@ -54,6 +54,7 @@ function node(name: string, ready: boolean, version = "v1.31.2"): KubeObject {
     status: {
       conditions: [{ type: "Ready", status: ready ? "True" : "False" }],
       nodeInfo: { kubeletVersion: version },
+      capacity: { cpu: "4", memory: "8Gi" },
       allocatable: { cpu: "2", memory: "4Gi" },
     },
   };
@@ -425,7 +426,8 @@ describe("the overview of several clusters", () => {
 describe("rows", () => {
   it("summarize nodes with their versions, lowest first", () => {
     const summary = summarizeNodes([node("a", true, "v1.31.10"), node("b", true, "v1.31.9"), node("c", false)].map(nodeRow));
-    expect(summary).toMatchObject({ total: 3, ready: 2, versions: ["v1.31.2", "v1.31.9", "v1.31.10"], cpu: 6000 });
+    // The nodes' capacity, not their allocatable: their usage is the whole machine's (#427).
+    expect(summary).toMatchObject({ total: 3, ready: 2, versions: ["v1.31.2", "v1.31.9", "v1.31.10"], cpu: 12000 });
   });
 
   it("keep a pod's status, readiness and restarts", () => {

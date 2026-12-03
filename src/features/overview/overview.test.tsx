@@ -180,16 +180,38 @@ describe("Cluster overview", () => {
     expect(wb.specs.get(await watchOf(wb, "Node"))?.namespaces).toBeNull();
   });
 
-  it("shows cluster CPU and memory against allocatable capacity", async () => {
+  it("shows cluster CPU and memory against the nodes' capacity", async () => {
     serveMetrics(status(), [{ name: "sextant-test-control-plane", usage: { cpuMillicores: 4000, memoryBytes: 7 * 1024 ** 3 } }]);
     render(<MainView clusterId="c1" />);
     await snapshot("Node", [node]);
     const usage = screen.getByRole("region", { name: "Usage" });
-    expect(await within(usage).findByText("4000m of 16000m allocatable")).toBeInTheDocument();
+    expect(await within(usage).findByText("4000m of 16000m capacity")).toBeInTheDocument();
     expect(within(usage).getByText("25%")).toBeInTheDocument();
-    expect(within(usage).getByText("7.00GiB of 27.3GiB allocatable")).toBeInTheDocument();
+    expect(within(usage).getByText("7.00GiB of 27.3GiB capacity")).toBeInTheDocument();
+    expect(within(usage).getByText(/Allocatable to pods: 16000m CPU, 27\.3GiB memory\./)).toBeInTheDocument();
     // No Prometheus: no charts are asked for.
     expect(wb.backend.calls.filter((c) => c.cmd === "metrics_charts")).toHaveLength(0);
+  });
+
+  it("tells a node busy outside Kubernetes against its capacity, not its smaller allocatable (#427)", async () => {
+    // k3s given 20 GiB of 64 GiB, with 32 GiB used by processes outside Kubernetes: against allocatable it read 100%.
+    const k3s = {
+      ...node,
+      status: {
+        ...(node.status as object),
+        capacity: { cpu: "8", memory: "64Gi", pods: "110" },
+        allocatable: { cpu: "4", memory: "20Gi", pods: "110" },
+      },
+    } as KubeObject;
+    serveMetrics(status(), [
+      { name: "sextant-test-control-plane", usage: { cpuMillicores: 2287, memoryBytes: 34431 * 1024 ** 2 } },
+    ]);
+    render(<MainView clusterId="c1" />);
+    await snapshot("Node", [k3s]);
+    const usage = screen.getByRole("region", { name: "Usage" });
+    expect(await within(usage).findByText("29%")).toBeInTheDocument();
+    expect(within(usage).getByText("53%")).toBeInTheDocument();
+    expect(within(usage).getByText(/Allocatable to pods: 4000m CPU, 20\.0GiB memory\./)).toBeInTheDocument();
   });
 
   it("without Prometheus draws the cluster's CPU and memory from metrics-server since opened, with a short note", async () => {
