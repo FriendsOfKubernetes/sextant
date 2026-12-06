@@ -210,6 +210,38 @@
     "reloadBeforeSave": "此文本来自一个不含值的 Secret；保存它会清除这些值。请先在编辑器中重新加载该 Secret，再进行保存。",
     "annotationHidden": "已隐藏（可能包含机密数据）"
   },
+  "dataEdit": {
+    "label": "正在编辑数据",
+    "edit": "编辑数据",
+    "empty": "没有键。",
+    "immutable": "不可变：其数据无法更改。",
+    "changedSince": "开始编辑后此对象已发生变化，因此保存会失败。请取消并重新编辑以查看当前数据。",
+    "addKey": "添加键",
+    "save": "保存",
+    "saving": "正在保存…",
+    "conflict": "开始编辑后此对象已被修改。请取消并重新编辑以查看当前数据。",
+    "added": "已添加：{{keys}}",
+    "changed": "已更改：{{keys}}",
+    "removed": "已删除：{{keys}}",
+    "confirmSecret": "保存对 Secret {{name}} 的更改？",
+    "confirmConfigMap": "保存对 ConfigMap {{name}} 的更改？",
+    "willRemove": "将被删除",
+    "restore": "保留 {{key}}",
+    "valueOf": "{{key}} 的值",
+    "newKey": "新键",
+    "unreadable": "无法作为文本更改（{{message}}）；保持原样。",
+    "changeValue": "更改值",
+    "keyName": "键名",
+    "keyPlaceholder": "键",
+    "remove": "删除 {{key}}",
+    "keyProblem": {
+      "empty": "请输入键。",
+      "tooLong": "最多 253 个字符。",
+      "characters": "只能包含字母、数字、“-”、“_”和“.”。",
+      "dots": "不能是“.”或“..”，也不能以“..”开头。",
+      "duplicate": "此键已存在。"
+    }
+  },
   "node": {
     "resources": "资源",
     "schedulable": "可调度",

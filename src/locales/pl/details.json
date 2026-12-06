@@ -216,6 +216,38 @@
     "reloadBeforeSave": "Ten tekst pochodzi z obiektu Secret wyświetlonego bez wartości; zapisanie go usunęłoby je. Przed zapisaniem wczytaj ponownie Secret w edytorze.",
     "annotationHidden": "ukryte (może zawierać dane poufne)"
   },
+  "dataEdit": {
+    "label": "Edycja danych",
+    "edit": "Edytuj dane",
+    "empty": "Brak kluczy.",
+    "immutable": "Niezmienny: jego danych nie można zmienić.",
+    "changedSince": "Obiekt zmienił się od początku edycji, więc zapis się nie uda. Anuluj i edytuj ponownie, aby zobaczyć aktualne dane.",
+    "addKey": "Dodaj klucz",
+    "save": "Zapisz",
+    "saving": "Zapisywanie…",
+    "conflict": "Obiekt zmieniono od początku edycji. Anuluj i edytuj ponownie, aby zobaczyć aktualne dane.",
+    "added": "Dodane: {{keys}}",
+    "changed": "Zmienione: {{keys}}",
+    "removed": "Usunięte: {{keys}}",
+    "confirmSecret": "Zapisać zmiany w Secret {{name}}?",
+    "confirmConfigMap": "Zapisać zmiany w ConfigMap {{name}}?",
+    "willRemove": "Zostanie usunięty",
+    "restore": "Zachowaj {{key}}",
+    "valueOf": "Wartość {{key}}",
+    "newKey": "nowy klucz",
+    "unreadable": "Nie można zmienić jako tekstu ({{message}}); pozostaje bez zmian.",
+    "changeValue": "Zmień wartość",
+    "keyName": "Nazwa klucza",
+    "keyPlaceholder": "klucz",
+    "remove": "Usuń {{key}}",
+    "keyProblem": {
+      "empty": "Wpisz klucz.",
+      "tooLong": "Najwyżej 253 znaki.",
+      "characters": "Tylko litery, cyfry, „-”, „_” i „.”.",
+      "dots": "Nie może być „.” ani „..” ani zaczynać się od „..”.",
+      "duplicate": "Taki klucz już istnieje."
+    }
+  },
   "node": {
     "resources": "Zasoby",
     "schedulable": "Planowanie dozwolone",

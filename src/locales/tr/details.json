@@ -212,6 +212,38 @@
     "reloadBeforeSave": "Bu metin değerleri olmadan gösterilen bir Secret'tan geliyor; kaydetmek değerleri siler. Kaydetmeden önce Secret'ı düzenleyicide yeniden yükleyin.",
     "annotationHidden": "gizli (gizli veri içerebilir)"
   },
+  "dataEdit": {
+    "label": "Veri düzenleme",
+    "edit": "Verileri düzenle",
+    "empty": "Anahtar yok.",
+    "immutable": "Değiştirilemez: verileri değiştirilemez.",
+    "changedSince": "Düzenlemeye başladığınızdan beri nesne değişti, bu yüzden kaydetme başarısız olacak. Güncel verileri görmek için iptal edip yeniden düzenleyin.",
+    "addKey": "Anahtar ekle",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "conflict": "Düzenlemeye başladığınızdan beri nesne değiştirildi. Güncel verileri görmek için iptal edip yeniden düzenleyin.",
+    "added": "Eklenen: {{keys}}",
+    "changed": "Değişen: {{keys}}",
+    "removed": "Kaldırılan: {{keys}}",
+    "confirmSecret": "Secret {{name}} değişiklikleri kaydedilsin mi?",
+    "confirmConfigMap": "ConfigMap {{name}} değişiklikleri kaydedilsin mi?",
+    "willRemove": "Kaldırılacak",
+    "restore": "{{key}} kalsın",
+    "valueOf": "{{key}} değeri",
+    "newKey": "yeni anahtar",
+    "unreadable": "Metin olarak değiştirilemez ({{message}}); olduğu gibi kalır.",
+    "changeValue": "Değeri değiştir",
+    "keyName": "Anahtar adı",
+    "keyPlaceholder": "anahtar",
+    "remove": "{{key}} kaldır",
+    "keyProblem": {
+      "empty": "Bir anahtar girin.",
+      "tooLong": "En fazla 253 karakter.",
+      "characters": "Yalnızca harf, rakam, \"-\", \"_\" ve \".\".",
+      "dots": "\".\" veya \"..\" olamaz ve \"..\" ile başlayamaz.",
+      "duplicate": "Bu anahtar zaten var."
+    }
+  },
   "node": {
     "resources": "Kaynaklar",
     "schedulable": "Zamanlanabilir",

@@ -212,6 +212,38 @@
     "reloadBeforeSave": "This text comes from a Secret shown without its values; saving it would erase them. Reload the secret in the editor before saving.",
     "annotationHidden": "hidden (may contain secret data)"
   },
+  "dataEdit": {
+    "label": "Editing data",
+    "edit": "Edit data",
+    "empty": "No keys.",
+    "immutable": "Immutable: its data cannot be changed.",
+    "changedSince": "This object has changed since you began editing, so saving will fail. Cancel and edit again to see the current data.",
+    "addKey": "Add key",
+    "save": "Save",
+    "saving": "Saving…",
+    "conflict": "This object was changed since you began editing. Cancel and edit again to see the current data.",
+    "added": "Added: {{keys}}",
+    "changed": "Changed: {{keys}}",
+    "removed": "Removed: {{keys}}",
+    "confirmSecret": "Save the changes to Secret {{name}}?",
+    "confirmConfigMap": "Save the changes to ConfigMap {{name}}?",
+    "willRemove": "Will be removed",
+    "restore": "Keep {{key}}",
+    "valueOf": "Value of {{key}}",
+    "newKey": "new key",
+    "unreadable": "Cannot be changed as text ({{message}}); it stays as stored.",
+    "changeValue": "Change value",
+    "keyName": "Key name",
+    "keyPlaceholder": "key",
+    "remove": "Remove {{key}}",
+    "keyProblem": {
+      "empty": "Enter a key.",
+      "tooLong": "At most 253 characters.",
+      "characters": "Only letters, digits, “-”, “_” and “.”.",
+      "dots": "Cannot be “.” or “..” or start with “..”.",
+      "duplicate": "This key is already there."
+    }
+  },
   "node": {
     "resources": "Resources",
     "schedulable": "Schedulable",

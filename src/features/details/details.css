@@ -301,3 +301,93 @@
   gap: 6px;
   flex-wrap: wrap;
 }
+
+/* A ConfigMap's or Secret's data as a form (`DataEditor`). */
+.dt-data-edit__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dt-data-edit__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.dt-data-edit__row--removed .dt-data-edit__key {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.dt-data-edit__key {
+  display: grid;
+  gap: 4px;
+  padding-top: 4px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.dt-data-edit__key-input {
+  width: 100%;
+  font-family: var(--font-mono);
+}
+
+.dt-data-edit__problem {
+  color: var(--color-danger);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+}
+
+.dt-data-edit__value {
+  min-width: 0;
+}
+
+/* Text alone in the value cell sits on the key's line; a text field or the "Change value" button starts at the top,
+   level with the row's remove button. */
+.dt-data-edit__value > .dt-muted {
+  display: inline-block;
+  padding-top: 4px;
+}
+
+.dt-data-edit__text {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.dt-data-edit__hidden {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-data-edit__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dt-data-edit__spacer {
+  flex: 1;
+}
+
+.dt-data-edit__note {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+}
+
+.dt-data-edit__error {
+  margin-top: 8px;
+}
+
+.dt-data-edit__summary {
+  margin: 0;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}

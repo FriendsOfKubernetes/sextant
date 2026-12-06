@@ -210,6 +210,38 @@
     "reloadBeforeSave": "このテキストは値を隠した状態で表示された Secret のものです。保存すると値が消去されます。保存する前にエディターで Secret を再読み込みしてください。",
     "annotationHidden": "非表示 (秘密のデータを含む可能性があります)"
   },
+  "dataEdit": {
+    "label": "データを編集中",
+    "edit": "データを編集",
+    "empty": "キーはありません。",
+    "immutable": "イミュータブル: データは変更できません。",
+    "changedSince": "編集を始めてからこのオブジェクトが変更されたため、保存は失敗します。キャンセルして編集し直すと現在のデータが表示されます。",
+    "addKey": "キーを追加",
+    "save": "保存",
+    "saving": "保存中…",
+    "conflict": "編集を始めてからこのオブジェクトが変更されました。キャンセルして編集し直すと現在のデータが表示されます。",
+    "added": "追加: {{keys}}",
+    "changed": "変更: {{keys}}",
+    "removed": "削除: {{keys}}",
+    "confirmSecret": "Secret {{name}} への変更を保存しますか?",
+    "confirmConfigMap": "ConfigMap {{name}} への変更を保存しますか?",
+    "willRemove": "削除されます",
+    "restore": "{{key}} を残す",
+    "valueOf": "{{key}} の値",
+    "newKey": "新しいキー",
+    "unreadable": "テキストとして変更できません ({{message}})。そのまま残ります。",
+    "changeValue": "値を変更",
+    "keyName": "キー名",
+    "keyPlaceholder": "キー",
+    "remove": "{{key}} を削除",
+    "keyProblem": {
+      "empty": "キーを入力してください。",
+      "tooLong": "253 文字以内にしてください。",
+      "characters": "英字、数字、「-」、「_」、「.」のみ使えます。",
+      "dots": "「.」や「..」にはできず、「..」で始めることもできません。",
+      "duplicate": "このキーは既にあります。"
+    }
+  },
   "node": {
     "resources": "リソース",
     "schedulable": "スケジュール可能",

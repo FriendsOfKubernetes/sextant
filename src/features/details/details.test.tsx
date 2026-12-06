@@ -675,6 +675,132 @@ describe("secrets", () => {
   });
 });
 
+describe("editing data", () => {
+  const SECRET_REF: ObjectRef = { kind: { group: "", version: "v1", kind: "Secret" }, namespace: "sextant-demo", name: "demo-secret" };
+  const CONFIG_MAP_REF: ObjectRef = { kind: { group: "", version: "v1", kind: "ConfigMap" }, namespace: "sextant-demo", name: "demo-config" };
+  const configMap: KubeObject = {
+    apiVersion: "v1",
+    kind: "ConfigMap",
+    metadata: { name: "demo-config", namespace: "sextant-demo", uid: "cm-uid", resourceVersion: "900" },
+    data: { "app.conf": "port=8080\nmode=prod", LEVEL: "info" },
+    binaryData: { logo: "AAEC" },
+  };
+  const patches = () => wb.backend.calls.filter((c) => c.cmd === "resource_patch").map((c) => c.args);
+  const fields = () => within(section("fields"));
+
+  beforeEach(() => {
+    wb.backend.on("secret_value", (args) => ({ password: "not-a-real-password", username: "demo" })[args.key as string]);
+    wb.backend.on("resource_patch", () => ({}));
+  });
+
+  it("changes a Secret through a form: a value is read only for the key changed, and only the changes are sent", async () => {
+    await openDetails(secret, SECRET_REF);
+    fireEvent.click(fields().getByRole("button", { name: "Edit data" }));
+    const form = screen.getByRole("group", { name: "Editing data" });
+    // Nothing is read until a value is asked for.
+    expect(wb.backend.calls.filter((c) => c.cmd === "secret_value")).toEqual([]);
+    expect(within(form).getByRole("button", { name: "Save" })).toBeDisabled();
+
+    fireEvent.click(within(form).getAllByRole("button", { name: "Change value" })[0]!);
+    const password = await within(form).findByRole("textbox", { name: "Value of password" });
+    expect(password).toHaveValue("not-a-real-password");
+    expect(wb.backend.calls.filter((c) => c.cmd === "secret_value").map((c) => c.args.key)).toEqual(["password"]);
+    fireEvent.change(password, { target: { value: "пароль-2" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Remove username" }));
+    expect(within(form).getByText("Will be removed")).toBeInTheDocument();
+    fireEvent.click(within(form).getByRole("button", { name: "Add key" }));
+    fireEvent.change(within(form).getByRole("textbox", { name: "Key name" }), { target: { value: "token" } });
+    fireEvent.change(within(form).getByRole("textbox", { name: "Value of token" }), { target: { value: "abc" } });
+
+    fireEvent.click(within(form).getByRole("button", { name: "Save" }));
+    const dialog = await screen.findByRole("dialog", { name: "Save the changes to Secret sextant-demo/demo-secret?" });
+    expect(within(dialog).getByText("Added: token")).toBeInTheDocument();
+    expect(within(dialog).getByText("Changed: password")).toBeInTheDocument();
+    expect(within(dialog).getByText("Removed: username")).toBeInTheDocument();
+    // The confirmation names keys, never values.
+    expect(dialog.textContent).not.toContain("abc");
+    expect(patches()).toEqual([]);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+
+    await waitFor(() => expect(patches()).toHaveLength(1));
+    expect(patches()[0]).toEqual({
+      clusterId: "c1",
+      ref: SECRET_REF,
+      patchType: "merge",
+      patch: {
+        metadata: { resourceVersion: "574" },
+        data: { password: btoa(String.fromCharCode(...new TextEncoder().encode("пароль-2"))), username: null, token: btoa("abc") },
+      },
+    });
+    await waitFor(() => expect(screen.queryByRole("group", { name: "Editing data" })).toBeNull());
+  });
+
+  it("edits a ConfigMap's values in place and refuses a key that is taken or malformed", async () => {
+    await openDetails(configMap, CONFIG_MAP_REF);
+    fireEvent.click(fields().getByRole("button", { name: "Edit data" }));
+    const form = screen.getByRole("group", { name: "Editing data" });
+    const conf = within(form).getByRole("textbox", { name: "Value of app.conf" });
+    expect(conf).toHaveValue("port=8080\nmode=prod");
+    fireEvent.change(conf, { target: { value: "port=9090\nmode=prod" } });
+
+    fireEvent.click(within(form).getByRole("button", { name: "Add key" }));
+    const key = within(form).getByRole("textbox", { name: "Key name" });
+    fireEvent.change(key, { target: { value: "LEVEL" } });
+    expect(within(form).getByText("This key is already there.")).toBeInTheDocument();
+    expect(key).toHaveAttribute("aria-invalid", "true");
+    expect(within(form).getByRole("button", { name: "Save" })).toBeDisabled();
+    // A binaryData key is taken too.
+    fireEvent.change(key, { target: { value: "logo" } });
+    expect(within(form).getByText("This key is already there.")).toBeInTheDocument();
+    fireEvent.change(key, { target: { value: "bad key" } });
+    expect(within(form).getByText("Only letters, digits, “-”, “_” and “.”.")).toBeInTheDocument();
+    // A new key removed before saving is simply dropped.
+    fireEvent.click(within(form).getByRole("button", { name: "Remove bad key" }));
+
+    fireEvent.click(within(form).getByRole("button", { name: "Save" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("Changed: app.conf")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(patches()).toHaveLength(1));
+    expect(patches()[0]!.patch).toEqual({ metadata: { resourceVersion: "900" }, data: { "app.conf": "port=9090\nmode=prod" } });
+  });
+
+  it("tells a conflict apart and keeps the form", async () => {
+    wb.backend.on("resource_patch", () => {
+      throw { code: "conflict", message: "the object has been modified" };
+    });
+    await openDetails(configMap, CONFIG_MAP_REF);
+    fireEvent.click(fields().getByRole("button", { name: "Edit data" }));
+    const form = screen.getByRole("group", { name: "Editing data" });
+    fireEvent.change(within(form).getByRole("textbox", { name: "Value of LEVEL" }), { target: { value: "debug" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Save" }));
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Save" }));
+    expect(await within(form).findByText(/This object was changed since you began editing/)).toBeInTheDocument();
+    expect(within(form).getByRole("textbox", { name: "Value of LEVEL" })).toHaveValue("debug");
+  });
+
+  it("offers no Edit on an immutable object and says why", async () => {
+    await openDetails({ ...configMap, immutable: true } as KubeObject, CONFIG_MAP_REF);
+    expect(fields().queryByRole("button", { name: "Edit data" })).toBeNull();
+    expect(fields().getByText("Immutable: its data cannot be changed.")).toBeInTheDocument();
+  });
+
+  it("lets keys be added to an object without data", async () => {
+    const empty = { ...configMap, data: undefined, binaryData: undefined } as KubeObject;
+    await openDetails(empty, CONFIG_MAP_REF);
+    expect(fields().getByText("No keys.")).toBeInTheDocument();
+    fireEvent.click(fields().getByRole("button", { name: "Edit data" }));
+    expect(screen.getByRole("group", { name: "Editing data" })).toBeInTheDocument();
+  });
+
+  it("has no axe violations while editing", async () => {
+    await openDetails(configMap, CONFIG_MAP_REF);
+    fireEvent.click(fields().getByRole("button", { name: "Edit data" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add key" }));
+    expect(await axeViolations(section("fields"))).toEqual([]);
+  });
+});
+
 describe("actions", () => {
   it("offers the registered actions of the kind in the ActionBar", async () => {
     let ran: string[] = [];

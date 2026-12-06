@@ -214,6 +214,38 @@
     "reloadBeforeSave": "Questo testo proviene da un Secret mostrato senza i suoi valori; salvarlo li cancellerebbe. Ricarica il secret nell'editor prima di salvare.",
     "annotationHidden": "nascosta (potrebbe contenere dati segreti)"
   },
+  "dataEdit": {
+    "label": "Modifica dei dati",
+    "edit": "Modifica dati",
+    "empty": "Nessuna chiave.",
+    "immutable": "Immutabile: i suoi dati non possono essere modificati.",
+    "changedSince": "L'oggetto è cambiato da quando hai iniziato a modificarlo, quindi il salvataggio non riuscirà. Annulla e modifica di nuovo per vedere i dati attuali.",
+    "addKey": "Aggiungi chiave",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "conflict": "L'oggetto è stato modificato da quando hai iniziato. Annulla e modifica di nuovo per vedere i dati attuali.",
+    "added": "Aggiunte: {{keys}}",
+    "changed": "Modificate: {{keys}}",
+    "removed": "Rimosse: {{keys}}",
+    "confirmSecret": "Salvare le modifiche al Secret {{name}}?",
+    "confirmConfigMap": "Salvare le modifiche alla ConfigMap {{name}}?",
+    "willRemove": "Verrà rimossa",
+    "restore": "Mantieni {{key}}",
+    "valueOf": "Valore di {{key}}",
+    "newKey": "nuova chiave",
+    "unreadable": "Non modificabile come testo ({{message}}); resta com'è.",
+    "changeValue": "Modifica valore",
+    "keyName": "Nome della chiave",
+    "keyPlaceholder": "chiave",
+    "remove": "Rimuovi {{key}}",
+    "keyProblem": {
+      "empty": "Inserisci una chiave.",
+      "tooLong": "Al massimo 253 caratteri.",
+      "characters": "Solo lettere, cifre, «-», «_» e «.».",
+      "dots": "Non può essere «.» o «..» né iniziare con «..».",
+      "duplicate": "Questa chiave esiste già."
+    }
+  },
   "node": {
     "resources": "Risorse",
     "schedulable": "Pianificabile",

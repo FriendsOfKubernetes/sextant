@@ -1,15 +1,22 @@
-// ConfigMap (every key with its value) and Secret (keys only: the backend sends no values; "Show" reads one).
+// ConfigMap (every key with its value) and Secret (keys only: the backend sends no values; "Show" reads one). "Edit"
+// on the Data block turns it into a form of keys and values (`DataEditor`), not offered on an immutable object.
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { ClusterId, KubeObject } from "../../../api";
+import type { ClusterId } from "../../../api";
 import { Button } from "../../../components";
 import { status } from "../../../resources";
 import { Block, Fields, KINDS, link, muted, nsOf, pre, table, type FieldRow } from "../ui";
+import { DataEditor } from "./dataEditor";
+import type { DataKind } from "./dataEdit";
 import type { KindViewProps } from "./index";
 import { useSecretReveal } from "./secretReveal";
 
 const { get, record, str } = status;
 
-export function ConfigMapDetails({ obj }: { obj: KubeObject }) {
+const CONFIG_MAP: DataKind = "configMap";
+const SECRET: DataKind = "secret";
+
+export function ConfigMapDetails({ obj, clusterId, objectRef }: KindViewProps) {
   const { t } = useTranslation();
   const data = table(
     "configMap.data",
@@ -26,13 +33,13 @@ export function ConfigMapDetails({ obj }: { obj: KubeObject }) {
   );
   return (
     <>
-      {data && <Block id="details:configMap.data" title={t("details:configMap.data")}>{data}</Block>}
+      <DataBlock kind={CONFIG_MAP} obj={obj} clusterId={clusterId} objectRef={objectRef} view={data} />
       {binary && <Block id="details:configMap.binaryData" title={t("details:configMap.binaryData")}>{binary}</Block>}
     </>
   );
 }
 
-export function SecretDetails({ obj, clusterId }: KindViewProps) {
+export function SecretDetails({ obj, clusterId, objectRef }: KindViewProps) {
   const { t } = useTranslation();
   const annotations = record(obj.metadata?.annotations);
   const namespace = obj.metadata?.namespace ?? "";
@@ -55,8 +62,43 @@ export function SecretDetails({ obj, clusterId }: KindViewProps) {
   return (
     <>
       <Fields rows={rows} />
-      {data && <Block id="details:secret.data" title={t("details:secret.data")}>{data}</Block>}
+      <DataBlock kind={SECRET} obj={obj} clusterId={clusterId} objectRef={objectRef} view={data} />
     </>
+  );
+}
+
+/**
+ * The "Data" block: `view` (the keys as shown), or the form while editing. "Edit" is offered unless the object is
+ * immutable; without keys the block still shows, so keys can be added.
+ */
+function DataBlock({ kind, obj, clusterId, objectRef, view }: KindViewProps & { kind: DataKind; view: ReactNode }) {
+  const { t } = useTranslation();
+  const [editing, setEditing] = useState(false);
+  const immutable = get(obj, "immutable") === true;
+  const title = t(kind === "secret" ? "details:secret.data" : "details:configMap.data");
+  const id = kind === "secret" ? "details:secret.data" : "details:configMap.data";
+  if (!view && immutable) return null;
+  const actions =
+    editing || immutable ? undefined : (
+      <Button size="compact" icon="edit" onClick={() => setEditing(true)}>
+        {t("details:dataEdit.edit")}
+      </Button>
+    );
+  let body: ReactNode;
+  if (editing) {
+    body = <DataEditor kind={kind} obj={obj} clusterId={clusterId} objectRef={objectRef} onClose={() => setEditing(false)} />;
+  } else {
+    body = (
+      <>
+        {view ?? muted(t("details:dataEdit.empty"))}
+        {immutable && <p className="dt-data-edit__note">{t("details:dataEdit.immutable")}</p>}
+      </>
+    );
+  }
+  return (
+    <Block id={id} title={title} actions={actions}>
+      {body}
+    </Block>
   );
 }
 

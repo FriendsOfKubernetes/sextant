@@ -214,6 +214,38 @@
     "reloadBeforeSave": "Ce texte provient d'un Secret affiché sans ses valeurs ; l'enregistrer les effacerait. Rechargez le secret dans l'éditeur avant d'enregistrer.",
     "annotationHidden": "masquée (peut contenir des données secrètes)"
   },
+  "dataEdit": {
+    "label": "Modification des données",
+    "edit": "Modifier les données",
+    "empty": "Aucune clé.",
+    "immutable": "Immuable : ses données ne peuvent pas être modifiées.",
+    "changedSince": "L'objet a changé depuis le début de la modification ; l'enregistrement échouera. Annulez et modifiez à nouveau pour voir les données actuelles.",
+    "addKey": "Ajouter une clé",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "conflict": "L'objet a été modifié depuis le début de la modification. Annulez et modifiez à nouveau pour voir les données actuelles.",
+    "added": "Ajoutées : {{keys}}",
+    "changed": "Modifiées : {{keys}}",
+    "removed": "Supprimées : {{keys}}",
+    "confirmSecret": "Enregistrer les modifications du Secret {{name}} ?",
+    "confirmConfigMap": "Enregistrer les modifications de la ConfigMap {{name}} ?",
+    "willRemove": "Sera supprimée",
+    "restore": "Garder {{key}}",
+    "valueOf": "Valeur de {{key}}",
+    "newKey": "nouvelle clé",
+    "unreadable": "Impossible de la modifier comme texte ({{message}}) ; elle reste telle quelle.",
+    "changeValue": "Modifier la valeur",
+    "keyName": "Nom de la clé",
+    "keyPlaceholder": "clé",
+    "remove": "Supprimer {{key}}",
+    "keyProblem": {
+      "empty": "Saisissez une clé.",
+      "tooLong": "253 caractères au plus.",
+      "characters": "Uniquement des lettres, des chiffres, « - », « _ » et « . ».",
+      "dots": "Ne peut pas être « . » ou « .. » ni commencer par « .. ».",
+      "duplicate": "Cette clé existe déjà."
+    }
+  },
   "node": {
     "resources": "Ressources",
     "schedulable": "Planifiable",

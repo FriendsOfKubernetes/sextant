@@ -212,6 +212,38 @@
     "reloadBeforeSave": "Dieser Text stammt aus einem Secret, das ohne seine Werte angezeigt wird; beim Speichern würden sie gelöscht. Laden Sie das Secret im Editor neu, bevor Sie speichern.",
     "annotationHidden": "verborgen (kann geheime Daten enthalten)"
   },
+  "dataEdit": {
+    "label": "Daten werden bearbeitet",
+    "edit": "Daten bearbeiten",
+    "empty": "Keine Schlüssel.",
+    "immutable": "Unveränderlich: Die Daten können nicht geändert werden.",
+    "changedSince": "Das Objekt hat sich seit Beginn der Bearbeitung geändert, Speichern wird fehlschlagen. Brechen Sie ab und bearbeiten Sie erneut, um die aktuellen Daten zu sehen.",
+    "addKey": "Schlüssel hinzufügen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "conflict": "Das Objekt wurde seit Beginn der Bearbeitung geändert. Brechen Sie ab und bearbeiten Sie erneut, um die aktuellen Daten zu sehen.",
+    "added": "Hinzugefügt: {{keys}}",
+    "changed": "Geändert: {{keys}}",
+    "removed": "Entfernt: {{keys}}",
+    "confirmSecret": "Änderungen am Secret {{name}} speichern?",
+    "confirmConfigMap": "Änderungen an der ConfigMap {{name}} speichern?",
+    "willRemove": "Wird entfernt",
+    "restore": "{{key}} behalten",
+    "valueOf": "Wert von {{key}}",
+    "newKey": "neuer Schlüssel",
+    "unreadable": "Kann nicht als Text geändert werden ({{message}}); bleibt wie gespeichert.",
+    "changeValue": "Wert ändern",
+    "keyName": "Schlüsselname",
+    "keyPlaceholder": "Schlüssel",
+    "remove": "{{key}} entfernen",
+    "keyProblem": {
+      "empty": "Geben Sie einen Schlüssel ein.",
+      "tooLong": "Höchstens 253 Zeichen.",
+      "characters": "Nur Buchstaben, Ziffern, „-“, „_“ und „.“.",
+      "dots": "Darf nicht „.“ oder „..“ sein oder mit „..“ beginnen.",
+      "duplicate": "Dieser Schlüssel ist bereits vorhanden."
+    }
+  },
   "node": {
     "resources": "Ressourcen",
     "schedulable": "Einplanbar",

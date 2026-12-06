@@ -210,6 +210,38 @@
     "reloadBeforeSave": "此文字來自不含值的 Secret；儲存它會清除這些值。請先在編輯器中重新載入該 Secret，再進行儲存。",
     "annotationHidden": "已隱藏（可能包含機密資料）"
   },
+  "dataEdit": {
+    "label": "正在編輯資料",
+    "edit": "編輯資料",
+    "empty": "沒有鍵。",
+    "immutable": "不可變：其資料無法變更。",
+    "changedSince": "開始編輯後此物件已變更，因此儲存會失敗。請取消並重新編輯以查看目前資料。",
+    "addKey": "新增鍵",
+    "save": "儲存",
+    "saving": "正在儲存…",
+    "conflict": "開始編輯後此物件已被修改。請取消並重新編輯以查看目前資料。",
+    "added": "已新增：{{keys}}",
+    "changed": "已變更：{{keys}}",
+    "removed": "已移除：{{keys}}",
+    "confirmSecret": "儲存對 Secret {{name}} 的變更？",
+    "confirmConfigMap": "儲存對 ConfigMap {{name}} 的變更？",
+    "willRemove": "將被移除",
+    "restore": "保留 {{key}}",
+    "valueOf": "{{key}} 的值",
+    "newKey": "新鍵",
+    "unreadable": "無法以文字變更（{{message}}）；維持原樣。",
+    "changeValue": "變更值",
+    "keyName": "鍵名",
+    "keyPlaceholder": "鍵",
+    "remove": "移除 {{key}}",
+    "keyProblem": {
+      "empty": "請輸入鍵。",
+      "tooLong": "最多 253 個字元。",
+      "characters": "只能包含字母、數字、「-」、「_」和「.」。",
+      "dots": "不能是「.」或「..」，也不能以「..」開頭。",
+      "duplicate": "此鍵已存在。"
+    }
+  },
   "node": {
     "resources": "資源",
     "schedulable": "可排程",

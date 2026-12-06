@@ -214,6 +214,38 @@
     "reloadBeforeSave": "Este texto procede de un Secret mostrado sin sus valores; guardarlo los borraría. Vuelva a cargar el Secret en el editor antes de guardar.",
     "annotationHidden": "oculta (puede contener datos secretos)"
   },
+  "dataEdit": {
+    "label": "Edición de datos",
+    "edit": "Editar datos",
+    "empty": "Sin claves.",
+    "immutable": "Inmutable: sus datos no se pueden cambiar.",
+    "changedSince": "El objeto ha cambiado desde que empezó a editarlo, así que no se podrá guardar. Cancele y edite de nuevo para ver los datos actuales.",
+    "addKey": "Añadir clave",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "conflict": "El objeto se modificó desde que empezó a editarlo. Cancele y edite de nuevo para ver los datos actuales.",
+    "added": "Añadidas: {{keys}}",
+    "changed": "Cambiadas: {{keys}}",
+    "removed": "Eliminadas: {{keys}}",
+    "confirmSecret": "¿Guardar los cambios en el Secret {{name}}?",
+    "confirmConfigMap": "¿Guardar los cambios en el ConfigMap {{name}}?",
+    "willRemove": "Se eliminará",
+    "restore": "Conservar {{key}}",
+    "valueOf": "Valor de {{key}}",
+    "newKey": "clave nueva",
+    "unreadable": "No se puede cambiar como texto ({{message}}); se queda como está.",
+    "changeValue": "Cambiar valor",
+    "keyName": "Nombre de la clave",
+    "keyPlaceholder": "clave",
+    "remove": "Eliminar {{key}}",
+    "keyProblem": {
+      "empty": "Escriba una clave.",
+      "tooLong": "Como máximo 253 caracteres.",
+      "characters": "Solo letras, dígitos, «-», «_» y «.».",
+      "dots": "No puede ser «.» ni «..» ni empezar por «..».",
+      "duplicate": "Esta clave ya existe."
+    }
+  },
   "node": {
     "resources": "Recursos",
     "schedulable": "Programable",
