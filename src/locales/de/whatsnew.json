@@ -2,6 +2,12 @@
   "title": "Neu in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Verstanden",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "ConfigMaps und Secrets als Formular bearbeiten",
+      "text": "„Daten bearbeiten“ im Block „Daten“ einer ConfigMap oder eines Secrets zeigt jeden Schlüssel mit seinem Wert in einem Textfeld: Werte ändern, Schlüssel hinzufügen und entfernen, ohne YAML. Der Wert eines Secrets wird erst gelesen, wenn Sie bei seinem Schlüssel auf „Wert ändern“ klicken. Gespeichert werden nur die geänderten Schlüssel, und wurde das Objekt seit dem Öffnen des Formulars geändert, sagt Sextant das, statt es zu überschreiben."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Umgebung und Volumes sortieren",

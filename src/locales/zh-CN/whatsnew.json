@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "以表单编辑 ConfigMap 和 Secret",
+      "text": "ConfigMap 或 Secret 的“数据”区块中的“编辑数据”会把每个键及其值显示在文本框中：无需 YAML 即可修改值、添加和删除键。Secret 的值只有在您点击该键的“更改值”时才会读取。只保存改动的键；如果在打开表单后有人改动了该对象，Sextant 会提示，而不会覆盖。"
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "对环境变量和卷排序",

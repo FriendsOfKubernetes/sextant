@@ -2,6 +2,12 @@
   "title": "Novedades de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Entendido",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "Editar ConfigMaps y Secrets en un formulario",
+      "text": "«Editar datos» en el bloque «Datos» de un ConfigMap o un Secret muestra cada clave con su valor en un campo de texto: cambie valores, añada y quite claves, sin YAML. El valor de un Secret solo se lee cuando hace clic en «Cambiar valor» de su clave. Solo se guardan las claves cambiadas, y si alguien cambió el objeto después de abrir el formulario, Sextant lo indica en lugar de sobrescribirlo."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Ordenar el entorno y los volúmenes",

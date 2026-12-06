@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "以表單編輯 ConfigMap 與 Secret",
+      "text": "ConfigMap 或 Secret 的「資料」區塊中的「編輯資料」會將每個鍵及其值顯示在文字欄位中：不需 YAML 即可變更值、新增與移除鍵。Secret 的值只有在您按下該鍵的「變更值」時才會讀取。只會儲存變更的鍵；若在開啟表單後有人變更了該物件，Sextant 會告知，而不會覆寫。"
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "排序環境變數與磁碟區",

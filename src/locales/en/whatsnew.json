@@ -2,6 +2,12 @@
   "title": "What's new in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Got it",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "Edit ConfigMaps and Secrets as a form",
+      "text": "\"Edit data\" in the Data block of a ConfigMap or Secret shows each key with its value in a text field: change values, add and remove keys, without YAML. A Secret's value is read only when you click \"Change value\" on its key. Only the changed keys are saved, and if someone changed the object since you opened the form, Sextant says so instead of overwriting it."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Sort the environment and volumes",

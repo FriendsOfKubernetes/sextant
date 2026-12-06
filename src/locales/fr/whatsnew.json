@@ -2,6 +2,12 @@
   "title": "Nouveautés de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Compris",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "Modifier les ConfigMaps et les Secrets dans un formulaire",
+      "text": "« Modifier les données » dans le bloc « Données » d'une ConfigMap ou d'un Secret affiche chaque clé avec sa valeur dans un champ de texte : modifiez les valeurs, ajoutez et supprimez des clés, sans YAML. La valeur d'un Secret n'est lue que lorsque vous cliquez sur « Modifier la valeur » de sa clé. Seules les clés modifiées sont enregistrées, et si quelqu'un a modifié l'objet depuis l'ouverture du formulaire, Sextant le signale au lieu de l'écraser."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Trier l'environnement et les volumes",

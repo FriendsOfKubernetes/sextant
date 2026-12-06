@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} sürümünde yenilikler",
   "version": "Sextant {{version}}",
   "close": "Anladım",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "ConfigMap ve Secret'ları form olarak düzenleyin",
+      "text": "Bir ConfigMap veya Secret'ın \"Veriler\" bloğundaki \"Verileri düzenle\", her anahtarı değeriyle bir metin alanında gösterir: YAML olmadan değerleri değiştirin, anahtar ekleyin ve kaldırın. Bir Secret'ın değeri yalnızca anahtarındaki \"Değeri değiştir\"e tıkladığınızda okunur. Yalnızca değişen anahtarlar kaydedilir; form açıldıktan sonra biri nesneyi değiştirdiyse Sextant üzerine yazmak yerine bunu söyler."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Ortamı ve birimleri sıralama",

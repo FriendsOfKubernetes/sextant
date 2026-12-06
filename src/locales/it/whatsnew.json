@@ -2,6 +2,12 @@
   "title": "Novità di Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Ho capito",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "Modificare ConfigMap e Secret con un modulo",
+      "text": "«Modifica dati» nel blocco «Dati» di una ConfigMap o di un Secret mostra ogni chiave con il suo valore in un campo di testo: cambia i valori, aggiungi e rimuovi chiavi, senza YAML. Il valore di un Secret viene letto solo quando fai clic su «Modifica valore» della sua chiave. Vengono salvate solo le chiavi cambiate e, se qualcuno ha modificato l'oggetto dopo l'apertura del modulo, Sextant lo segnala invece di sovrascriverlo."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Ordinare ambiente e volumi",

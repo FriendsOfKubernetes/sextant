@@ -2,6 +2,12 @@
   "title": "Co nowego w Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Rozumiem",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "Edycja ConfigMap i Secretów w formularzu",
+      "text": "„Edytuj dane” w bloku „Dane” ConfigMap lub Secretu pokazuje każdy klucz z wartością w polu tekstowym: zmieniaj wartości, dodawaj i usuwaj klucze bez YAML. Wartość Secretu jest odczytywana dopiero po kliknięciu „Zmień wartość” przy jego kluczu. Zapisywane są tylko zmienione klucze, a jeśli ktoś zmienił obiekt po otwarciu formularza, Sextant o tym powie, zamiast go nadpisać."
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "Sortowanie środowiska i woluminów",

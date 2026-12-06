@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} の新機能",
   "version": "Sextant {{version}}",
   "close": "閉じる",
+  "v0_30_9": {
+    "dataEditor": {
+      "title": "ConfigMap と Secret をフォームで編集",
+      "text": "ConfigMap または Secret の「データ」ブロックにある「データを編集」で、各キーと値がテキスト欄に表示されます。YAML を使わずに値を変更し、キーを追加・削除できます。Secret の値は、そのキーの「値を変更」をクリックしたときにだけ読み込まれます。保存されるのは変更したキーだけで、フォームを開いた後に誰かがオブジェクトを変更していた場合、Sextant は上書きせずにそのことを伝えます。"
+    }
+  },
   "v0_30_8": {
     "sortTables": {
       "title": "環境変数とボリュームの並べ替え",
