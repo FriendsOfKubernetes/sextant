@@ -21,6 +21,7 @@ pub mod exec_mode;
 pub mod expiry;
 pub mod folders;
 pub(crate) mod mask;
+pub mod oidc;
 pub mod validate;
 pub mod view;
 

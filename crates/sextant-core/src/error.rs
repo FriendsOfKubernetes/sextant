@@ -189,6 +189,10 @@ pub fn kube_error(err: kube::Error, plugin: Option<&str>) -> CoreError {
     if let Some(auth) = find_auth_error(&err) {
         return auth_error(auth, plugin);
     }
+    // A token the `oidc` auth provider could not refresh (`kubeconfig::oidc`): its text is meant for the user.
+    if let Some(oidc) = find_cause::<crate::kubeconfig::oidc::OidcError>(&err) {
+        return CoreError::new(ErrorCode::Unauthorized, oidc.to_string());
+    }
     let code = match &err {
         // A change answered with 504 ([`crate::cluster::CHANGE_TIMED_OUT`]) timed out; the server is not unreachable.
         E::Api(status) if status.message == crate::cluster::CHANGE_TIMED_OUT => ErrorCode::Timeout,
@@ -222,6 +226,18 @@ fn with_causes(err: &dyn std::error::Error) -> String {
         source = cause.source();
     }
     message
+}
+
+/// The first cause of `err` of type `T`.
+fn find_cause<T: std::error::Error + 'static>(err: &kube::Error) -> Option<&T> {
+    let mut source = std::error::Error::source(err);
+    while let Some(cause) = source {
+        if let Some(found) = cause.downcast_ref::<T>() {
+            return Some(found);
+        }
+        source = cause.source();
+    }
+    None
 }
 
 /// The auth error inside `err`, whether kube returns it directly or wrapped in a service error.

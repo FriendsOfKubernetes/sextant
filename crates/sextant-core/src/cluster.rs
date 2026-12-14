@@ -392,6 +392,8 @@ pub(crate) async fn open_checked_client(
 ) -> CoreResult<(kube::Client, Option<ServerBinding>)> {
     // As client-go without a terminal: no plugin is run interactively (#288).
     crate::kubeconfig::exec_mode::without_terminal(&mut kubeconfig)?;
+    // An `oidc` auth provider is refreshed by Sextant, as kubectl refreshes it, not sent as a fixed token (#429).
+    let oidc = crate::kubeconfig::oidc::take_provider(&mut kubeconfig)?;
     // Read from the very text the client is built from.
     let binding = ServerBinding::of(&kubeconfig).ok();
     // The exec plugin's command as the kubeconfig writes it goes into error messages, so a path that does not exist
@@ -414,7 +416,7 @@ pub(crate) async fn open_checked_client(
     // kube's own retry (`server_retry`: 15 repeats, any `Retry-After`) is replaced by [`RetryPolicy`].
     config.default_retry = false;
 
-    let client = retrying_client(config).map_err(|err| {
+    let client = retrying_client(config, oidc).map_err(|err| {
         let core = exec_plugin_error(err, plugin.as_deref(), &secrets);
         if core.code == ErrorCode::AuthPlugin {
             core
@@ -480,11 +482,18 @@ impl Drop for DiscoveryWaiter<'_> {
     }
 }
 
-/// A client for `config` that repeats requests as [`RetryPolicy`] says. The retry layer needs a cloneable inner
-/// service, hence the buffer in front of kube's own stack.
-fn retrying_client(config: kube::Config) -> Result<kube::Client, kube::Error> {
+/// A client for `config` that repeats requests as [`RetryPolicy`] says, with the token of `oidc` on each attempt when
+/// the user signs in through the `oidc` auth provider. The retry and OIDC layers need a cloneable inner service, hence
+/// the buffer in front of kube's own stack.
+fn retrying_client(
+    config: kube::Config,
+    oidc: Option<std::sync::Arc<crate::kubeconfig::oidc::OidcAuth>>,
+) -> Result<kube::Client, kube::Error> {
     let builder = kube::client::ClientBuilder::try_from(config)?
         .with_layer(&tower::buffer::BufferLayer::new(1024))
+        .with_layer(&tower::util::option_layer(
+            oidc.map(crate::kubeconfig::oidc::OidcLayer),
+        ))
         .with_layer(&tower::retry::RetryLayer::new(RetryPolicy::default()));
     Ok(builder.build())
 }

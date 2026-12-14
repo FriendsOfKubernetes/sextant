@@ -28,14 +28,19 @@ base64.workspace = true
 tempfile.workspace = true
 sha2.workspace = true
 # The connection's own retry policy (`cluster::RetryPolicy`) plugs into kube's client stack; same versions as kube-client.
-tower = { version = "0.5.3", default-features = false, features = ["retry", "buffer"] }
+tower = { version = "0.5.3", default-features = false, features = ["retry", "buffer", "util"] }
 http = "1.5"
 # Argo CD API client (`argocd.rs`) over a local port forward: the HTTP/TLS stack kube already brings, ring only.
 hyper = { version = "1.12", default-features = false, features = ["client", "http1"] }
-hyper-util = { version = "0.1.21", default-features = false, features = ["tokio", "client-legacy"] }
+hyper-util = { version = "0.1.21", default-features = false, features = ["tokio", "client-legacy", "client-proxy"] }
 http-body-util = "0.1.5"
 rustls = { version = "0.23.45", default-features = false, features = ["ring", "std", "tls12"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["tls12"] }
+# A kubeconfig's `oidc` auth provider refreshed as kubectl does (`kubeconfig::oidc`, ADR-0175): HTTPS to the identity
+# provider with its own CA or the system's roots, through the environment's proxy. The versions kube already brings.
+hyper-rustls = { version = "0.27.10", default-features = false, features = ["http1", "ring", "tls12"] }
+rustls-platform-verifier = "0.7.1"
+form_urlencoded = "1.2.2"
 # Extension packages (`extensions::package`): reading `.zip` / `.sextant-ext` archives. Deflate through flate2 with the
 # zlib-rs backend the build already has; no other compression methods, no encryption.
 zip = { version = "4.6.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }

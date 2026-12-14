@@ -715,6 +715,8 @@ async fn eviction_client(mgr: &ClusterManager, cluster: &ClusterId) -> CoreResul
         registry.kubeconfig_for(cluster)?
     };
     crate::kubeconfig::exec_mode::without_terminal(&mut kubeconfig)?;
+    // As the connection's client: the `oidc` provider's token refreshed, not sent as a fixed token (#429).
+    let oidc = crate::kubeconfig::oidc::take_provider(&mut kubeconfig)?;
     let options = kube::config::KubeConfigOptions {
         context: kubeconfig.current_context.clone(),
         ..Default::default()
@@ -722,7 +724,12 @@ async fn eviction_client(mgr: &ClusterManager, cluster: &ClusterId) -> CoreResul
     let mut config = kube::Config::from_custom_kubeconfig(kubeconfig, &options).await?;
     config.default_retry = false;
     config.connect_timeout = Some(CONNECT_TIMEOUT);
-    Ok(kube::Client::try_from(config)?)
+    let builder = kube::client::ClientBuilder::try_from(config)?
+        .with_layer(&tower::buffer::BufferLayer::new(64))
+        .with_layer(&tower::util::option_layer(
+            oidc.map(crate::kubeconfig::oidc::OidcLayer),
+        ));
+    Ok(builder.build())
 }
 
 /// One object of a YAML text, as [`parse_documents`] reads it: its JSON, kind, name and namespace as written.
