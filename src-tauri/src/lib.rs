@@ -470,6 +470,9 @@ pub fn run() {
                 std::env::consts::OS,
                 std::env::consts::ARCH
             );
+            if let Some(note) = webkit::start_note() {
+                sextant_core::applog!("{note}");
+            }
             // Temporary kubeconfigs of a Sextant that crashed or was killed: no session owns them now.
             sextant_core::kubeconfig::remove_stale_temp_kubeconfigs(&std::env::temp_dir());
             let paths = app.path();

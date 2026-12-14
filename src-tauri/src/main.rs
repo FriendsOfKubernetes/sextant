@@ -10,8 +10,10 @@ fn main() -> ExitCode {
     if std::env::args_os().nth(1).is_some_and(|arg| arg == "mcp") {
         return sextant_lib::mcp_proxy::run();
     }
-    // Still before any thread: an empty window on NVIDIA drivers older than 495 (#278).
-    sextant_lib::webkit::disable_dmabuf_on_old_nvidia();
+    // Still before any thread: WebKit's DMA-BUF renderer off on NVIDIA (an empty window before 495, #278; a
+    // descriptor leak that froze the window, #428), and room for descriptors the web process inherits (ADR-0174).
+    sextant_lib::webkit::disable_dmabuf_on_nvidia();
+    sextant_lib::webkit::raise_open_file_limit();
     // Still before any thread: exec auth plugins without a console window on Windows (#288).
     sextant_core::kubeconfig::exec_mode::hide_plugin_consoles();
     sextant_lib::run();
