@@ -2,6 +2,12 @@
   "title": "Novità di Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Ho capito",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "L'accesso OIDC rinnova il suo token",
+      "text": "Un kubeconfig che accede tramite il provider di autenticazione oidc (Keycloak e altri) smetteva di funzionare alla scadenza del suo id-token. Ora Sextant ottiene un nuovo id-token con il refresh-token, come kubectl, anche per i client senza segreto e per i provider di identità con una propria autorità di certificazione."
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "Niente più finestra bloccata su NVIDIA",

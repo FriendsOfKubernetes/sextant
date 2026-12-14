@@ -2,6 +2,12 @@
   "title": "Sextant {{version}}의 새로운 기능",
   "version": "Sextant {{version}}",
   "close": "확인",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "OIDC 로그인이 토큰을 갱신합니다",
+      "text": "oidc 인증 공급자(Keycloak 등)로 로그인하는 kubeconfig는 id-token이 만료되면 더 이상 작동하지 않았습니다. 이제 Sextant는 kubectl처럼 refresh-token으로 새 id-token을 받으며, 시크릿이 없는 클라이언트와 자체 인증 기관을 쓰는 ID 공급자도 지원합니다."
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "NVIDIA에서 창이 더 이상 멈추지 않습니다",

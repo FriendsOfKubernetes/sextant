@@ -2,6 +2,12 @@
   "title": "What's new in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Got it",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "OIDC sign-in renews its token",
+      "text": "A kubeconfig that signs in through the oidc auth provider (Keycloak and others) stopped working once its id-token expired. Sextant now gets a new id-token with the refresh-token, as kubectl does, also for clients without a secret and for identity providers with their own certificate authority."
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "No more frozen window on NVIDIA",

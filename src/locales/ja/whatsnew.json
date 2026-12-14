@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} の新機能",
   "version": "Sextant {{version}}",
   "close": "閉じる",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "OIDC サインインがトークンを更新します",
+      "text": "oidc 認証プロバイダー（Keycloak など）でサインインする kubeconfig は、id-token の期限が切れると使えなくなっていました。Sextant は kubectl と同じように refresh-token で新しい id-token を取得するようになりました。シークレットのないクライアントや、独自の認証局を使う ID プロバイダーにも対応します。"
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "NVIDIA でウィンドウが固まらなくなりました",

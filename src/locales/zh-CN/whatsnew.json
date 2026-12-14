@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "OIDC 登录会续期令牌",
+      "text": "通过 oidc 认证提供方（Keycloak 等）登录的 kubeconfig，在 id-token 过期后便无法使用。现在 Sextant 会像 kubectl 一样用 refresh-token 获取新的 id-token，也适用于没有密钥的客户端和使用自有证书颁发机构的身份提供方。"
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "NVIDIA 上窗口不再卡死",

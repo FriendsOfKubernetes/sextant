@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "OIDC 登入會更新權杖",
+      "text": "透過 oidc 驗證提供者（Keycloak 等）登入的 kubeconfig，在 id-token 到期後便無法使用。現在 Sextant 會像 kubectl 一樣以 refresh-token 取得新的 id-token，也適用於沒有密鑰的用戶端與使用自有憑證授權單位的身分提供者。"
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "NVIDIA 上視窗不再當住",

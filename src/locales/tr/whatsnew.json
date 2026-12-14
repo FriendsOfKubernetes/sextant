@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} sürümünde yenilikler",
   "version": "Sextant {{version}}",
   "close": "Anladım",
+  "v0_30_11": {
+    "oidcRefresh": {
+      "title": "OIDC oturumu belirtecini yeniliyor",
+      "text": "oidc kimlik doğrulama sağlayıcısıyla (Keycloak ve diğerleri) oturum açan bir kubeconfig, id-token süresi dolunca çalışmayı bırakıyordu. Sextant artık kubectl gibi refresh-token ile yeni bir id-token alıyor; gizli anahtarı olmayan istemciler ve kendi sertifika yetkilisi olan kimlik sağlayıcıları için de."
+    }
+  },
   "v0_30_10": {
     "nvidiaFreeze": {
       "title": "NVIDIA'da donan pencere artık yok",
