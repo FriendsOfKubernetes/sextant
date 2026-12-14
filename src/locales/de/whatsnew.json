@@ -2,6 +2,12 @@
   "title": "Neu in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Verstanden",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "Kein eingefrorenes Fenster mehr auf NVIDIA",
+      "text": "Unter Linux mit einem NVIDIA-Treiber konnte das Fenster nach einigen Minuten bis einer Stunde nicht mehr reagieren: Der DMA-BUF-Renderer von WebKit hielt Dateideskriptoren offen, bis keine mehr übrig waren. Sextant schaltet diesen Renderer auf NVIDIA jetzt aus und erlaubt sich mehr offene Dateien. Um den Renderer eingeschaltet zu lassen, starten Sie Sextant mit WEBKIT_DISABLE_DMABUF_RENDERER=0."
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "ConfigMaps und Secrets als Formular bearbeiten",

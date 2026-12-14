@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} sürümünde yenilikler",
   "version": "Sextant {{version}}",
   "close": "Anladım",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "NVIDIA'da donan pencere artık yok",
+      "text": "NVIDIA sürücülü Linux'ta pencere birkaç dakika ile bir saat arasında yanıt vermez hale gelebiliyordu: WebKit'in DMA-BUF işleyicisi dosya tanımlayıcılarını tükenene kadar açık tutuyordu. Sextant artık NVIDIA'da bu işleyiciyi kapatıyor ve kendine daha fazla açık dosya izni veriyor. İşleyiciyi açık tutmak için Sextant'ı WEBKIT_DISABLE_DMABUF_RENDERER=0 ile başlatın."
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "ConfigMap ve Secret'ları form olarak düzenleyin",

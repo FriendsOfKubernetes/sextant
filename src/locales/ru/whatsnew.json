@@ -2,6 +2,12 @@
   "title": "Что нового в Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Понятно",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "Окно больше не зависает на NVIDIA",
+      "text": "В Linux с драйвером NVIDIA окно могло перестать отвечать через несколько минут или час: DMA-BUF-рендерер WebKit не закрывал файловые дескрипторы, пока они не кончались. Теперь Sextant выключает этот рендерер на NVIDIA и разрешает себе больше открытых файлов. Чтобы оставить рендерер включённым, запускайте Sextant с WEBKIT_DISABLE_DMABUF_RENDERER=0."
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "ConfigMap и Secret редактируются формой",

@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "NVIDIA 上窗口不再卡死",
+      "text": "在使用 NVIDIA 驱动的 Linux 上，窗口可能在几分钟到一小时后失去响应：WebKit 的 DMA-BUF 渲染器不断占用文件描述符，直到耗尽。现在 Sextant 会在 NVIDIA 上关闭该渲染器，并允许自己打开更多文件。如需保留该渲染器，请使用 WEBKIT_DISABLE_DMABUF_RENDERER=0 启动 Sextant。"
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "以表单编辑 ConfigMap 和 Secret",

@@ -2,6 +2,12 @@
   "title": "Co nowego w Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Rozumiem",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "Koniec z zawieszonym oknem na NVIDIA",
+      "text": "W Linuksie ze sterownikiem NVIDIA okno mogło przestać odpowiadać po kilku minutach lub godzinie: renderer DMA-BUF WebKita trzymał otwarte deskryptory plików, aż się skończyły. Teraz Sextant wyłącza ten renderer na NVIDIA i pozwala sobie na więcej otwartych plików. Aby zostawić renderer włączony, uruchamiaj Sextant z WEBKIT_DISABLE_DMABUF_RENDERER=0."
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "Edycja ConfigMap i Secretów w formularzu",

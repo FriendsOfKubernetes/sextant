@@ -2,6 +2,12 @@
   "title": "Novidades do Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Entendi",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "Chega de janela congelada na NVIDIA",
+      "text": "No Linux com driver NVIDIA, a janela podia parar de responder depois de alguns minutos a uma hora: o renderizador DMA-BUF do WebKit mantinha descritores de arquivo abertos até se esgotarem. Agora o Sextant desativa esse renderizador na NVIDIA e se permite mais arquivos abertos. Para mantê-lo ativado, inicie o Sextant com WEBKIT_DISABLE_DMABUF_RENDERER=0."
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "Editar ConfigMaps e Secrets em um formulário",

@@ -2,6 +2,12 @@
   "title": "Novità di Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Ho capito",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "Niente più finestra bloccata su NVIDIA",
+      "text": "Su Linux con un driver NVIDIA la finestra poteva smettere di rispondere dopo qualche minuto o un'ora: il renderer DMA-BUF di WebKit teneva aperti i descrittori di file fino a esaurirli. Ora Sextant disattiva quel renderer su NVIDIA e si concede più file aperti. Per lasciarlo attivo, avvia Sextant con WEBKIT_DISABLE_DMABUF_RENDERER=0."
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "Modificare ConfigMap e Secret con un modulo",

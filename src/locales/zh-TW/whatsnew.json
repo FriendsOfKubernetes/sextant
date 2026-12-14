@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "NVIDIA 上視窗不再當住",
+      "text": "在使用 NVIDIA 驅動程式的 Linux 上，視窗可能在幾分鐘到一小時後停止回應：WebKit 的 DMA-BUF 轉譯器持續佔用檔案描述元，直到用盡。現在 Sextant 會在 NVIDIA 上關閉該轉譯器，並允許自己開啟更多檔案。若要保留該轉譯器，請以 WEBKIT_DISABLE_DMABUF_RENDERER=0 啟動 Sextant。"
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "以表單編輯 ConfigMap 與 Secret",

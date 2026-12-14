@@ -2,6 +2,12 @@
   "title": "Sextant {{version}} の新機能",
   "version": "Sextant {{version}}",
   "close": "閉じる",
+  "v0_30_10": {
+    "nvidiaFreeze": {
+      "title": "NVIDIA でウィンドウが固まらなくなりました",
+      "text": "NVIDIA ドライバーの Linux では、数分から 1 時間ほどでウィンドウが応答しなくなることがありました。WebKit の DMA-BUF レンダラーがファイル記述子を使い切るまで開いたままにしていたためです。Sextant は NVIDIA ではこのレンダラーをオフにし、開けるファイル数も増やします。レンダラーを有効のままにするには、WEBKIT_DISABLE_DMABUF_RENDERER=0 を付けて Sextant を起動してください。"
+    }
+  },
   "v0_30_9": {
     "dataEditor": {
       "title": "ConfigMap と Secret をフォームで編集",
