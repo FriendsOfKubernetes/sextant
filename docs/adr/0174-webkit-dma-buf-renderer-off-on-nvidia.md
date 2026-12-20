@@ -20,8 +20,7 @@ descriptors for over an hour and never froze.
 Sextant's code did not cause it: between 0.30.7 and 0.30.8 nothing in the dependencies or in the rendering of the
 first view changed, and on WebKitGTK 2.50.4 with NVIDIA 580.178 (an RTX 3080, the web process on the NVIDIA card)
 0.30.7 and 0.30.8 both held 33 descriptors with no `sync_file` at all, resizes included. So the leak is most likely
-WebKitGTK 2.52's on NVIDIA; why 0.30.7 ran for two days on the reporter's machine is not known (the count at start
-varies).
+WebKitGTK 2.52's on NVIDIA (confirmed later, see the amendment).
 
 ## Decision
 
@@ -44,3 +43,12 @@ grow, only later).
   whose window is drawn by the integrated GPU it is turned off too, since the module is loaded. A user who wants it on
   starts Sextant with `WEBKIT_DISABLE_DMABUF_RENDERER=0`.
 - A descriptor leak of WebKit's or a driver's on any GPU takes 64 times longer to freeze the window.
+
+## Amendment (0.30.11, confirmed by the reporter)
+
+On the reporter's machine (WebKitGTK 2.52.6, NVIDIA 580.196, X11) 0.30.6 and 0.30.7 leak alike: 82 `sync_file`
+descriptors once the window opened, 947 after one resize, and the window froze right after it. Their earlier runs
+stayed under 1024 only because the window was barely redrawn. The leak is WebKitGTK 2.52's on NVIDIA and does not
+depend on Sextant's version. 0.30.11 (with this decision) logged both changes, ran its web process with
+`WEBKIT_DISABLE_DMABUF_RENDERER=1` and a soft limit of 65 536, held 39 descriptors and no `sync_file`, and did not
+freeze.
