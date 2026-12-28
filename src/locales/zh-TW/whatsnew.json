@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "連接埠轉送會自動還原",
+      "text": "連接埠轉送現在會隨叢集一起儲存，連線到叢集時會在同一個本機連接埠重新啟動，重新啟動 Sextant 後也是如此。若只想在這次使用，請取消勾選「連線到此叢集時還原」。中斷有連接埠轉送的叢集時，Sextant 會先詢問並列出將關閉的轉送。"
+    },
+    "dataFields": {
+      "title": "ConfigMap 與 Secret 的值更容易閱讀與複製",
+      "text": "ConfigMap 或 Secret 的每個鍵都有自己的整列欄位，按鈕會依儲存的原樣複製完整的值。複製 Secret 的值時不會將其顯示出來。"
+    },
+    "oneEnvironment": {
+      "title": "所有環境變數集中在一張表格",
+      "text": "「環境變數來源」已移除：容器從 ConfigMap 或 Secret 取得的每個變數現在都是「環境變數」中的一列，並附有類型與來源物件的連結。ConfigMap 的值會直接顯示，Secret 的值則在按下眼睛圖示後顯示。"
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "OIDC 登入會更新權杖",

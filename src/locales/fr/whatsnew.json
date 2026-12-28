@@ -2,6 +2,20 @@
   "title": "Nouveautés de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Compris",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Des redirections de port qui reviennent",
+      "text": "Une redirection de port est désormais enregistrée avec son cluster et redémarre sur le même port local à la connexion, y compris après un redémarrage de Sextant. Pour n'en démarrer une que cette fois, décochez « Restaurer à la connexion à ce cluster ». Avant de se déconnecter d'un cluster qui a des redirections ouvertes, Sextant demande confirmation et liste celles qui seront fermées."
+    },
+    "dataFields": {
+      "title": "Des valeurs de ConfigMap et de Secret faciles à lire et à copier",
+      "text": "Chaque clé d'une ConfigMap ou d'un Secret a son propre champ sur toute la largeur, et un bouton copie la valeur entière, exactement telle qu'elle est stockée. La valeur d'un Secret est copiée sans être affichée."
+    },
+    "oneEnvironment": {
+      "title": "Tout l'environnement dans un seul tableau",
+      "text": "« Environnement depuis » disparaît : chaque variable qu'un conteneur prend dans une ConfigMap ou un Secret est désormais une ligne d'« Environnement », avec le type et un lien vers l'objet d'où elle vient. Les valeurs des ConfigMaps sont visibles tout de suite, celles des Secrets d'un clic sur l'œil."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "La connexion OIDC renouvelle son jeton",

@@ -2,6 +2,20 @@
   "title": "What's new in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Got it",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Port forwards that come back",
+      "text": "A port forward is now saved with its cluster and starts again on the same local port when the cluster connects, also after Sextant restarts. Clear \"Restore when this cluster connects\" to start one just for now. Disconnecting a cluster with open port forwards asks first and lists the ones that will close."
+    },
+    "dataFields": {
+      "title": "ConfigMap and Secret values you can read and copy",
+      "text": "Each key of a ConfigMap or Secret has its own field across the whole width, and a button copies the entire value exactly as stored. A Secret's value is copied without being shown."
+    },
+    "oneEnvironment": {
+      "title": "The whole environment in one table",
+      "text": "\"Environment from\" is gone: every variable a container takes from a ConfigMap or Secret is now a row of Environment, with the type and a link to the object it comes from. ConfigMap values are shown at once, Secret values when you click the eye."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "OIDC sign-in renews its token",

@@ -2,6 +2,20 @@
   "title": "Novidades do Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Entendi",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Encaminhamentos de porta que voltam",
+      "text": "Um encaminhamento de porta agora é salvo com o cluster e iniciado novamente na mesma porta local ao conectar, inclusive após reiniciar o Sextant. Para iniciar um só desta vez, desmarque \"Restaurar ao conectar a este cluster\". Antes de desconectar um cluster com encaminhamentos abertos, o Sextant pergunta e lista os que serão fechados."
+    },
+    "dataFields": {
+      "title": "Valores de ConfigMaps e Secrets fáceis de ler e copiar",
+      "text": "Cada chave de um ConfigMap ou Secret tem seu próprio campo em toda a largura, e um botão copia o valor inteiro, exatamente como está armazenado. O valor de um Secret é copiado sem ser exibido."
+    },
+    "oneEnvironment": {
+      "title": "Todo o ambiente em uma tabela",
+      "text": "\"Ambiente de\" deixou de existir: cada variável que um contêiner obtém de um ConfigMap ou Secret agora é uma linha de \"Ambiente\", com o tipo e um link para o objeto de origem. Os valores de ConfigMaps aparecem na hora; os de Secrets, ao clicar no olho."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "O login OIDC renova seu token",

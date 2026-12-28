@@ -2,6 +2,20 @@
   "title": "Novedades de Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Entendido",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Reenvíos de puertos que vuelven",
+      "text": "Un reenvío de puerto ahora se guarda con su clúster y se inicia de nuevo en el mismo puerto local al conectar, también tras reiniciar Sextant. Para iniciarlo solo esta vez, desmarque «Restaurar al conectar con este clúster». Antes de desconectar un clúster con reenvíos abiertos, Sextant pregunta y enumera los que se cerrarán."
+    },
+    "dataFields": {
+      "title": "Valores de ConfigMaps y Secrets fáciles de leer y copiar",
+      "text": "Cada clave de un ConfigMap o un Secret tiene su propio campo a todo el ancho, y un botón copia el valor completo, exactamente como está guardado. El valor de un Secret se copia sin mostrarse."
+    },
+    "oneEnvironment": {
+      "title": "Todo el entorno en una tabla",
+      "text": "«Entorno desde» desaparece: cada variable que un contenedor toma de un ConfigMap o un Secret es ahora una fila de «Entorno», con el tipo y un enlace al objeto del que procede. Los valores de ConfigMaps se ven al momento; los de Secrets, al hacer clic en el ojo."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "El inicio de sesión OIDC renueva su token",

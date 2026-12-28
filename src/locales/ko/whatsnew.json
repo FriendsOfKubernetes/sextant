@@ -2,6 +2,20 @@
   "title": "Sextant {{version}}의 새로운 기능",
   "version": "Sextant {{version}}",
   "close": "확인",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "다시 돌아오는 포트 포워딩",
+      "text": "이제 포트 포워딩이 클러스터와 함께 저장되어, 클러스터에 연결하면 같은 로컬 포트에서 다시 시작됩니다. Sextant를 다시 시작한 뒤에도 마찬가지입니다. 이번에만 시작하려면 \"이 클러스터에 연결할 때 복원\"을 끄세요. 열린 포트 포워딩이 있는 클러스터의 연결을 끊을 때는 먼저 묻고 닫힐 항목을 나열합니다."
+    },
+    "dataFields": {
+      "title": "읽고 복사하기 쉬운 ConfigMap과 Secret 값",
+      "text": "ConfigMap이나 Secret의 각 키가 전체 너비의 필드로 표시되고, 버튼으로 값 전체를 저장된 그대로 복사합니다. Secret의 값은 화면에 표시하지 않고 복사됩니다."
+    },
+    "oneEnvironment": {
+      "title": "모든 환경 변수를 한 표에",
+      "text": "\"환경 변수 원본\"이 없어졌습니다. 컨테이너가 ConfigMap이나 Secret에서 가져오는 모든 변수가 이제 \"환경 변수\"의 행이 되며, 유형과 원본 객체 링크가 함께 표시됩니다. ConfigMap 값은 바로, Secret 값은 눈 아이콘을 클릭하면 보입니다."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "OIDC 로그인이 토큰을 갱신합니다",

@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} sürümünde yenilikler",
   "version": "Sextant {{version}}",
   "close": "Anladım",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Geri gelen bağlantı noktası yönlendirmeleri",
+      "text": "Bir bağlantı noktası yönlendirmesi artık kümesiyle birlikte kaydedilir ve kümeye bağlanınca aynı yerel bağlantı noktasında yeniden başlar, Sextant yeniden açıldığında da. Yalnızca bu seferlik başlatmak için \"Bu kümeye bağlanınca geri yükle\" işaretini kaldırın. Açık yönlendirmeleri olan bir kümenin bağlantısını keserken Sextant önce sorar ve kapanacakları listeler."
+    },
+    "dataFields": {
+      "title": "Okuması ve kopyalaması kolay ConfigMap ve Secret değerleri",
+      "text": "Bir ConfigMap veya Secret'ın her anahtarının tam genişlikte kendi alanı vardır ve bir düğme değerin tamamını saklandığı gibi kopyalar. Bir Secret'ın değeri gösterilmeden kopyalanır."
+    },
+    "oneEnvironment": {
+      "title": "Tüm ortam tek tabloda",
+      "text": "\"Ortam kaynağı\" kaldırıldı: bir kapsayıcının ConfigMap veya Secret'tan aldığı her değişken artık türü ve geldiği nesnenin bağlantısıyla \"Ortam\" tablosunda bir satırdır. ConfigMap değerleri hemen, Secret değerleri göz simgesine tıklayınca görünür."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "OIDC oturumu belirtecini yeniliyor",

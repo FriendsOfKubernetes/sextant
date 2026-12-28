@@ -2,6 +2,20 @@
   "title": "Sextant {{version}} 的新功能",
   "version": "Sextant {{version}}",
   "close": "知道了",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "端口转发会自动恢复",
+      "text": "端口转发现在随集群一起保存，连接到集群时会在同一本地端口上重新启动，重启 Sextant 后也是如此。若只想本次使用，请取消勾选“连接到此集群时恢复”。断开存在端口转发的集群时，Sextant 会先询问并列出将关闭的转发。"
+    },
+    "dataFields": {
+      "title": "ConfigMap 和 Secret 的值更易阅读和复制",
+      "text": "ConfigMap 或 Secret 的每个键都有自己的整行字段，按钮可按存储的原样复制完整的值。复制 Secret 的值时不会将其显示出来。"
+    },
+    "oneEnvironment": {
+      "title": "所有环境变量集中在一张表中",
+      "text": "“环境变量来源”已移除：容器从 ConfigMap 或 Secret 获取的每个变量现在都是“环境变量”中的一行，并带有类型和来源对象的链接。ConfigMap 的值直接显示，Secret 的值在点击眼睛图标后显示。"
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "OIDC 登录会续期令牌",

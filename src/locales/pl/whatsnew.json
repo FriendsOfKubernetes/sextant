@@ -2,6 +2,20 @@
   "title": "Co nowego w Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Rozumiem",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Przekierowania portów wracają",
+      "text": "Przekierowanie portu jest teraz zapisywane razem z klastrem i uruchamia się ponownie na tym samym porcie lokalnym po połączeniu z klastrem, także po restarcie Sextant. Aby uruchomić je tylko na teraz, odznacz „Przywracaj po połączeniu z tym klastrem”. Przed rozłączeniem klastra z otwartymi przekierowaniami Sextant najpierw zapyta i wymieni te, które zostaną zamknięte."
+    },
+    "dataFields": {
+      "title": "Wartości ConfigMap i Secretów łatwe do czytania i kopiowania",
+      "text": "Każdy klucz ConfigMap lub Secretu ma własne pole na całą szerokość, a przycisk kopiuje całą wartość dokładnie tak, jak jest zapisana. Wartość Secretu jest kopiowana bez pokazywania."
+    },
+    "oneEnvironment": {
+      "title": "Całe środowisko w jednej tabeli",
+      "text": "Nie ma już „Środowisko z”: każda zmienna, którą kontener bierze z ConfigMap lub Secretu, jest teraz wierszem w „Środowisko”, z typem i linkiem do obiektu, z którego pochodzi. Wartości ConfigMap widać od razu, wartości Secretu po kliknięciu oka."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "Logowanie OIDC odnawia token",

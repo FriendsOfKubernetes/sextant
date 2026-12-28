@@ -2,6 +2,20 @@
   "title": "Neu in Sextant {{version}}",
   "version": "Sextant {{version}}",
   "close": "Verstanden",
+  "v0_31_0": {
+    "savedForwards": {
+      "title": "Portweiterleitungen, die wiederkommen",
+      "text": "Eine Portweiterleitung wird jetzt mit ihrem Cluster gespeichert und beim Verbinden auf demselben lokalen Port wieder gestartet, auch nach einem Neustart von Sextant. Soll sie nur jetzt laufen, entfernen Sie das Häkchen bei „Beim Verbinden mit diesem Cluster wiederherstellen“. Vor dem Trennen eines Clusters mit offenen Portweiterleitungen fragt Sextant nach und nennt die, die geschlossen werden."
+    },
+    "dataFields": {
+      "title": "Werte von ConfigMaps und Secrets gut lesen und kopieren",
+      "text": "Jeder Schlüssel einer ConfigMap oder eines Secrets hat ein eigenes Feld über die ganze Breite, und eine Schaltfläche kopiert den ganzen Wert genau so, wie er gespeichert ist. Der Wert eines Secrets wird kopiert, ohne angezeigt zu werden."
+    },
+    "oneEnvironment": {
+      "title": "Die ganze Umgebung in einer Tabelle",
+      "text": "„Umgebung aus“ gibt es nicht mehr: Jede Variable, die ein Container aus einer ConfigMap oder einem Secret nimmt, ist jetzt eine Zeile in „Umgebung“, mit dem Typ und einem Link zum Objekt, aus dem sie stammt. Werte aus ConfigMaps sind sofort sichtbar, Werte aus Secrets nach einem Klick auf das Auge."
+    }
+  },
   "v0_30_11": {
     "oidcRefresh": {
       "title": "OIDC-Anmeldung erneuert ihr Token",

@@ -15,6 +15,11 @@ export interface ReleaseNotes {
 /** Newest first. */
 export const NOTES: readonly ReleaseNotes[] = [
   {
+    version: "0.31.0",
+    items: ["savedForwards", "dataFields", "oneEnvironment"],
+    extensions: [],
+  },
+  {
     version: "0.30.11",
     items: ["oidcRefresh"],
     extensions: [],
