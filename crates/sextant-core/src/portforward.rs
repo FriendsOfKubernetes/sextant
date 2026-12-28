@@ -23,6 +23,9 @@ use crate::node_shell;
 /// How often a forward checks that its pod is still there.
 const HEALTH_INTERVAL: Duration = Duration::from_secs(2);
 
+/// How often a restored forward that could not start ([`PortForwarder::restore`]) tries again.
+const RESTORE_INTERVAL: Duration = Duration::from_secs(if cfg!(test) { 1 } else { 10 });
+
 /// Serialized with a `type` tag: `{ "type": "pod", "namespace": "…", "name": "…" }`.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "camelCase")]
@@ -100,14 +103,18 @@ struct Inner {
 
 struct Entry {
     info: ForwardInfo,
+    /// Holds the local port (a restored forward's own task until it starts, and after).
     listener: JoinHandle<()>,
-    monitor: JoinHandle<()>,
+    /// `None` for a restored forward: its one task listens and watches the pod.
+    monitor: Option<JoinHandle<()>>,
 }
 
 impl Entry {
     fn abort(&self) {
         self.listener.abort();
-        self.monitor.abort();
+        if let Some(monitor) = &self.monitor {
+            monitor.abort();
+        }
     }
 }
 
@@ -213,7 +220,75 @@ impl PortForwarder {
         self.inner.lock().push(Entry {
             info: info.clone(),
             listener,
-            monitor,
+            monitor: Some(monitor),
+        });
+        self.inner.publish();
+        Ok(info)
+    }
+
+    /// Starts a forward the user saved, on its own local port (#430). Unlike [`PortForwarder::start`], a target that
+    /// is not there yet or a taken local port does not refuse it: the forward is listed with that error and starts by
+    /// itself once it can, tried every [`RESTORE_INTERVAL`] until it is stopped or its cluster disconnects. The user's
+    /// own forward of the same target and ports that is already listed is returned as it is.
+    pub async fn restore(
+        &self,
+        mgr: &ClusterManager,
+        cluster: &ClusterId,
+        target: ForwardTarget,
+        remote_port: u16,
+        local_port: u16,
+    ) -> CoreResult<ForwardInfo> {
+        let listed = self.list().into_iter().find(|f| {
+            f.source == ForwardSource::User
+                && &f.cluster == cluster
+                && f.target == target
+                && f.remote_port == remote_port
+                && f.local_port == local_port
+        });
+        if let Some(listed) = listed {
+            return Ok(listed);
+        }
+        let pods = PodFilter::Any;
+        let error = match self
+            .start(
+                mgr,
+                cluster,
+                target.clone(),
+                remote_port,
+                Some(local_port),
+                pods,
+            )
+            .await
+        {
+            Ok(info) => return Ok(info),
+            Err(error) => error,
+        };
+        // A cluster disconnected meanwhile has nothing to wait for.
+        let client = mgr.client(cluster)?;
+        self.watch_clusters(mgr);
+        let id = format!("pf-{}", self.inner.next_id.fetch_add(1, Ordering::Relaxed));
+        let info = ForwardInfo {
+            id: id.clone(),
+            cluster: cluster.clone(),
+            target: target.clone(),
+            remote_port,
+            local_port,
+            status: ForwardStatus::Error(error),
+            source: ForwardSource::User,
+        };
+        let task = tokio::spawn(start_when_possible(
+            Arc::clone(&self.inner),
+            id,
+            client,
+            target,
+            remote_port,
+            local_port,
+            pods,
+        ));
+        self.inner.lock().push(Entry {
+            info: info.clone(),
+            listener: task,
+            monitor: None,
         });
         self.inner.publish();
         Ok(info)
@@ -239,7 +314,9 @@ impl PortForwarder {
         entry.abort();
         // Wait until the listener is really dropped, so the port can be bound again right away.
         let _ = entry.listener.await;
-        let _ = entry.monitor.await;
+        if let Some(monitor) = entry.monitor {
+            let _ = monitor.await;
+        }
         self.inner.publish();
         Ok(())
     }
@@ -542,6 +619,37 @@ async fn accept_loop(listener: TcpListener, client: kube::Client, current: Arc<M
         }
         while connections.try_join_next().is_some() {}
     }
+}
+
+/// The task of a restored forward that could not start: tries until the local port is free and the target is found,
+/// then listens and watches the pod like any forward.
+async fn start_when_possible(
+    inner: Arc<Inner>,
+    id: String,
+    client: kube::Client,
+    target: ForwardTarget,
+    remote_port: u16,
+    local_port: u16,
+    pods: PodFilter,
+) {
+    let (listener, resolved) = loop {
+        tokio::time::sleep(RESTORE_INTERVAL).await;
+        let started = async {
+            let listener = bind_local(local_port).await?;
+            let resolved = resolve(&client, &target, remote_port, pods).await?;
+            CoreResult::Ok((listener, resolved))
+        };
+        match started.await {
+            Ok(started) => break started,
+            Err(error) => inner.set_status(&id, ForwardStatus::Error(error)),
+        }
+    };
+    inner.set_status(&id, ForwardStatus::Active);
+    let current = Arc::new(Mutex::new(resolved));
+    tokio::join!(
+        accept_loop(listener, client.clone(), Arc::clone(&current)),
+        monitor(inner, id, client, target, remote_port, pods, current),
+    );
 }
 
 /// Aborts the Kubernetes side of a connection when the connection is over.
@@ -865,5 +973,102 @@ mod tests {
                 .unwrap();
         }
         assert_eq!(forwarder.list().len(), 2);
+    }
+
+    /// Waits until the only listed forward satisfies `done`.
+    async fn listed(forwarder: &PortForwarder, done: impl Fn(&ForwardInfo) -> bool) -> ForwardInfo {
+        for _ in 0..200 {
+            if let [only] = &forwarder.list()[..]
+                && done(only)
+            {
+                return only.clone();
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        panic!("the forward did not get there: {:?}", forwarder.list());
+    }
+
+    #[tokio::test]
+    async fn a_restored_forward_starts_on_its_port_and_a_second_restore_finds_it() {
+        let api = server().await;
+        let (_tmp, mgr, id) = connected_to(api.url()).await;
+        let forwarder = PortForwarder::new();
+        let port = free_port().await;
+        let info = forwarder
+            .restore(&mgr, &id, service("web"), 80, port)
+            .await
+            .unwrap();
+        assert_eq!(
+            (info.local_port, &info.status),
+            (port, &ForwardStatus::Active)
+        );
+        assert_eq!(info.source, ForwardSource::User);
+        let again = forwarder
+            .restore(&mgr, &id, service("web"), 80, port)
+            .await
+            .unwrap();
+        assert_eq!(again.id, info.id);
+        assert_eq!(forwarder.list().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn a_restored_forward_waits_for_its_port() {
+        let api = server().await;
+        let (_tmp, mgr, id) = connected_to(api.url()).await;
+        let forwarder = PortForwarder::new();
+        let taken = bind_local(0).await.unwrap();
+        let port = taken.local_addr().unwrap().port();
+        let info = forwarder
+            .restore(&mgr, &id, service("web"), 80, port)
+            .await
+            .unwrap();
+        assert!(
+            matches!(&info.status, ForwardStatus::Error(e) if e.code == ErrorCode::PortInUse),
+            "{info:?}"
+        );
+        drop(taken);
+        let live = listed(&forwarder, |f| f.status == ForwardStatus::Active).await;
+        assert_eq!(live.id, info.id);
+        assert_eq!(pod_reached(&api, &live).await, "a-shell");
+        // Stopping it frees the port like any forward's.
+        forwarder.stop(&live.id).await.unwrap();
+        bind_local(port).await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn a_restored_forward_waits_for_its_target_without_holding_the_port_and_can_be_stopped() {
+        let api = server().await;
+        let (_tmp, mgr, id) = connected_to(api.url()).await;
+        let forwarder = PortForwarder::new();
+        let port = free_port().await;
+        let info = forwarder
+            .restore(&mgr, &id, pod_target("ns", "gone"), 80, port)
+            .await
+            .unwrap();
+        assert!(
+            matches!(&info.status, ForwardStatus::Error(e) if e.code == ErrorCode::NotFound),
+            "{info:?}"
+        );
+        bind_local(port).await.unwrap();
+        forwarder.stop(&info.id).await.unwrap();
+        assert!(forwarder.list().is_empty());
+    }
+
+    #[tokio::test]
+    async fn nothing_is_restored_on_a_cluster_that_is_not_connected() {
+        let api = server().await;
+        let (_tmp, mgr, id) = connected_to(api.url()).await;
+        let forwarder = PortForwarder::new();
+        mgr.disconnect(&id).await;
+        let err = forwarder
+            .restore(&mgr, &id, service("web"), 80, free_port().await)
+            .await
+            .unwrap_err();
+        assert_eq!(err.code, ErrorCode::NotFound);
+        assert!(forwarder.list().is_empty());
+    }
+
+    async fn free_port() -> u16 {
+        bind_local(0).await.unwrap().local_addr().unwrap().port()
     }
 }

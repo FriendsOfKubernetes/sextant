@@ -193,15 +193,53 @@
   color: var(--color-text-muted);
 }
 
-/* A long value must not squeeze the key column down to a letter: `anywhere` (set on cells) counts in min-content. */
-.dt-secret-key {
-  overflow-wrap: break-word;
+/* A ConfigMap's or Secret's data as fields (dataFields.tsx): the key and its buttons, the value below. */
+.dt-data {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.dt-secret-value {
+.dt-data__field {
+  min-width: 0;
+}
+
+.dt-data__head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dt-data__key {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.dt-data__tools {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.dt-data__value {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 8px;
+  max-height: 20rem;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .dt-yaml .cm-editor {
@@ -289,33 +327,56 @@
   height: 12px;
 }
 
+/* A variable from a Secret (env.tsx): the value (dots until shown) and the eye beside it. */
 .dt-env-secret {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 6px;
 }
 
-.dt-env-secret__ref {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+/* `anywhere` on cells counts in min-content: a long value would squeeze the name and break "ConfigMap" in two. */
+.dt-env th:first-child,
+.dt-env td:first-child {
+  min-width: 9rem;
+}
+
+.dt-env th:nth-child(4),
+.dt-env td:nth-child(4) {
+  min-width: 11rem;
+}
+
+/* A link is a button, whose wrapped text would be centered. */
+.dt-env td:nth-child(4) button {
+  text-align: start;
+}
+
+.dt-env th:nth-child(3),
+.dt-env td:nth-child(3),
+.dt-env__overridden .dt-tag {
+  white-space: nowrap;
+}
+
+.dt-env__overridden {
+  color: var(--color-text-muted);
+}
+
+.dt-env__note {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
 }
 
 /* A ConfigMap's or Secret's data as a form (`DataEditor`). */
 .dt-data-edit__list {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .dt-data-edit__row {
-  display: grid;
-  grid-template-columns: minmax(120px, 30%) minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: start;
+  min-width: 0;
 }
 
 .dt-data-edit__row--removed .dt-data-edit__key {
@@ -325,11 +386,13 @@
 
 .dt-data-edit__key {
   display: grid;
+  flex: 1;
+  min-width: 0;
   gap: 4px;
-  padding-top: 4px;
   overflow-wrap: anywhere;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .dt-data-edit__key-input {
@@ -345,13 +408,6 @@
 
 .dt-data-edit__value {
   min-width: 0;
-}
-
-/* Text alone in the value cell sits on the key's line; a text field or the "Change value" button starts at the top,
-   level with the row's remove button. */
-.dt-data-edit__value > .dt-muted {
-  display: inline-block;
-  padding-top: 4px;
 }
 
 .dt-data-edit__text {

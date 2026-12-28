@@ -3,8 +3,9 @@ import { useTranslation } from "react-i18next";
 import { toApiError, type ApiError, type ForwardInfo } from "../../api";
 import { ConfirmDialog } from "../../components";
 import { formatNumber } from "../../i18n/format";
-import { getPortForwards, stopForward } from "./hooks";
+import { getPortForwards } from "./hooks";
 import { isInternal, targetName } from "./model";
+import { stopByUser } from "./saved";
 
 /** A confirmed snapshot of targets; events can remove entries while earlier commands are still in flight. */
 export function useBulkStop() {
@@ -20,7 +21,7 @@ export function useBulkStop() {
     for (const row of rows) {
       const current = getPortForwards();
       if (current.pending.has(row.id) || !current.forwards.some(f => f.id === row.id && !isInternal(f))) continue;
-      try { await stopForward(row.id, true); }
+      try { await stopByUser(row, { allowMissing: true }); }
       catch (err) { failure = toApiError(err); }
     }
     setError(failure);

@@ -8,6 +8,7 @@
     "target": "Ressource",
     "ports": "Local → distant",
     "status": "État",
+    "restore": "Restaurer",
     "namespace": "Namespace",
     "source": "Origine",
     "details": "Détails"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Active",
-    "error": "Erreur"
+    "error": "Erreur",
+    "stopped": "Arrêtée"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Ouvrir dans le navigateur",
+    "start": "Démarrer",
     "stop": "Arrêter",
     "copy": "Copier l’adresse",
     "retry": "Réessayer",
@@ -56,7 +59,12 @@
     "close": "Fermer",
     "existing": "Redirections existantes pour ce port",
     "stopped": "Cette redirection de port est arrêtée.",
-    "startAnother": "En démarrer une autre"
+    "startAnother": "En démarrer une autre",
+    "save": "Restaurer à la connexion à ce cluster",
+    "saveHint": "Sextant la redémarre sur le même port local, y compris après un redémarrage.",
+    "savePodHint": "Sextant la redémarre sur le même port local, y compris après un redémarrage. Un pod d'un Deployment change de nom quand il est remplacé : redirigez plutôt son Service.",
+    "saved": "Elle sera restaurée à la connexion à ce cluster.",
+    "notSaved": "La redirection fonctionne, mais elle n'a pas pu être enregistrée."
   },
   "search": "Namespace, ressource ou port…",
   "searchLabel": "Rechercher des redirections de ports",
@@ -84,5 +92,13 @@
     "many": "Arrêter les redirections sélectionnées ({{value}}) ?",
     "vcluster": "Cette redirection connecte un cluster virtuel. Son arrêt déconnectera ce cluster.",
     "internal": "Cette redirection sert à une connexion interne. Son arrêt peut interrompre cette connexion."
+  },
+  "restoreHint": "Redémarrée à la connexion à ce cluster",
+  "restoreForward": "Restaurer {{target}} sur le port {{port}} à la connexion à ce cluster",
+  "disconnect": {
+    "title": "Se déconnecter de {{name}} ?",
+    "confirm": "Se déconnecter",
+    "lost": "Ces redirections de port seront fermées et ne seront pas restaurées :",
+    "restored": "Ces redirections de port seront fermées et redémarreront à la prochaine connexion :"
   }
 }

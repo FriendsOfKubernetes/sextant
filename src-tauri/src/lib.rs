@@ -83,6 +83,7 @@ pub fn with_commands<R: Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R
         resources::resource_dry_run,
         resources::resource_delete,
         secrets::secret_value,
+        secrets::secret_copy,
         secrets::resource_get_full,
         commands::tls::tls_certificate_info,
         commands::tls::tls_expiry_scan,
@@ -111,6 +112,7 @@ pub fn with_commands<R: Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R
         terminal::term_stop,
         terminal::term_ack,
         portforward::portforward_start,
+        portforward::portforward_restore,
         portforward::portforward_list,
         portforward::portforward_stop,
         metrics::metrics_pods,
@@ -454,7 +456,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
-        // Used from Rust only (`kubeconfig_copy`); the window has no clipboard permission.
+        // Used from Rust only (`kubeconfig_copy`, `secret_copy`); the window has no clipboard permission.
         .plugin(tauri_plugin_clipboard_manager::init());
     // macOS shows Tauri's default app menu unless one is set; its Cmd+W closed the window (`app_menu`).
     #[cfg(target_os = "macos")]

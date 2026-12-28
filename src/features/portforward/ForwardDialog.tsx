@@ -1,13 +1,15 @@
 // The dialog that starts a forward: which port, which local port (own or a free one picked by the backend).
-// A taken local port is reported with the offer to take a free one instead.
+// A taken local port is reported with the offer to take a free one instead. "Restore when this cluster connects" saves the
+// forward with its local port (`saved.ts`).
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toApiError, type ApiError, type ClusterId, type ForwardInfo, type ForwardTarget } from "../../api";
 import { useAppStore } from "../../app/store";
-import { Button, Dialog, ErrorState, Radio } from "../../components";
+import { Button, Checkbox, Dialog, ErrorState, Radio } from "../../components";
 import { parseLocalPort, targetName, sameTarget, PORT_FORWARD_PAGE } from "./model";
 import { ForwardButtons, useForwardControls } from "./ForwardButtons";
 import { restartForward, startForward } from "./hooks";
+import { forgetForward, isRestored, saveForward, savedEntryOf, useCanSave, useSavedForwards, type ForwardPorts } from "./saved";
 import "./portforward.css";
 
 export interface ForwardDialogProps {
@@ -18,10 +20,19 @@ export interface ForwardDialogProps {
   initialPort?: number;
   initialLocalPort?: number;
   initialError?: ApiError;
+  /** Whether "Restore when this cluster connects" starts ticked (it does by default). */
+  initialSave?: boolean;
+  /** The saved forward the new one takes the place of. */
+  replaces?: ForwardPorts;
   close: () => void;
 }
 
-function useForwardForm({ clusterId, target, ports, initialPort, initialLocalPort, initialError }: ForwardDialogProps) {
+function useForwardForm(props: ForwardDialogProps) {
+  const { clusterId, target, ports, initialPort, initialLocalPort, initialError, initialSave = true } = props;
+  const canSave = useCanSave(clusterId);
+  const [save, setSave] = useState(initialSave);
+  const [replaces, setReplaces] = useState(props.replaces);
+  const [saveError, setSaveError] = useState<ApiError | null>(null);
   const [remotePort, setRemotePort] = useState(initialPort ?? ports[0] ?? 0);
   const [custom, setCustom] = useState(initialLocalPort !== undefined);
   const [localText, setLocalText] = useState(initialLocalPort?.toString() ?? "");
@@ -30,10 +41,13 @@ function useForwardForm({ clusterId, target, ports, initialPort, initialLocalPor
   const [taken, setTaken] = useState<number | null>(null);
   const [started, setStarted] = useState<ForwardInfo | null>(null);
   const retry = async (forward: ForwardInfo) => {
+    const saved = isRestored(clusterId, forward);
     setBusy(true);
     setError(null);
     try { setStarted(await restartForward(forward)); }
     catch (err) {
+      setSave(saved);
+      setReplaces(saved ? forward : undefined);
       setStarted(null);
       setCustom(true);
       setLocalText(String(forward.localPort));
@@ -49,8 +63,14 @@ function useForwardForm({ clusterId, target, ports, initialPort, initialLocalPor
     setBusy(true);
     setError(null);
     setTaken(null);
+    setSaveError(null);
     try {
-      setStarted(await startForward(clusterId, target, remotePort, local));
+      const info = await startForward(clusterId, target, remotePort, local);
+      setStarted(info);
+      // The forward runs whether or not the settings could be written; the dialog tells when they could not.
+      const kept = canSave && save ? saveForward(clusterId, info, replaces) : replaces ? forgetForward(clusterId, replaces) : null;
+      setReplaces(undefined);
+      await kept?.catch((err: unknown) => setSaveError(toApiError(err)));
     } catch (err) {
       const apiError = toApiError(err);
       if (apiError.code === "portInUse" && local !== null) setTaken(local);
@@ -61,7 +81,7 @@ function useForwardForm({ clusterId, target, ports, initialPort, initialLocalPor
   };
 
   return { remotePort, setRemotePort, custom, setCustom, localText, setLocalText, busy, error, taken, started,
-    localPort, valid, start, retry, again: () => { setStarted(null); setError(null); } };
+    canSave, save, setSave, saveError, localPort, valid, start, retry, again: () => { setStarted(null); setError(null); } };
 }
 
 export function ForwardDialog(props: ForwardDialogProps) {
@@ -69,7 +89,7 @@ export function ForwardDialog(props: ForwardDialogProps) {
   const { t } = useTranslation();
   const remoteId = useId();
   const { remotePort, setRemotePort, custom, setCustom, localText, setLocalText, busy, error, taken, started,
-    localPort, valid, start, retry, again } = useForwardForm(props);
+    canSave, save, setSave, saveError, localPort, valid, start, retry, again } = useForwardForm(props);
   const controls = useForwardControls();
   const { forwards, pending, error: listError, requestStop, actionError, confirmation } = controls;
   const existing = forwards.filter(f => f.cluster === clusterId && sameTarget(f.target, target) && f.remotePort === remotePort);
@@ -81,7 +101,7 @@ export function ForwardDialog(props: ForwardDialogProps) {
 
   const title = t("portforward:dialog.title", { target: targetName(target) });
 
-  if (started) return <ForwardResult started={started} title={title} controls={controls} busy={busy} close={close}
+  if (started) return <ForwardResult started={started} title={title} controls={controls} busy={busy} saveError={saveError} close={close}
     onManager={openManager} onRetry={retry} onAnother={again} />;
 
   return (
@@ -125,6 +145,15 @@ export function ForwardDialog(props: ForwardDialogProps) {
           </div>)}
         </div>}
         <LocalPortChoice custom={custom} localText={localText} onMode={setCustom} onText={setLocalText} />
+        {canSave && <div className="pf-dialog__save">
+          <label>
+            <Checkbox checked={save} onChange={(e) => setSave(e.target.checked)} />
+            {t("portforward:dialog.save")}
+          </label>
+          {save && <span className="pf-dialog__hint">
+            {t(target.type === "pod" ? "portforward:dialog.savePodHint" : "portforward:dialog.saveHint")}
+          </span>}
+        </div>}
         {taken !== null && (
           <div className="pf-dialog__taken" role="alert">
             <span>{t("portforward:dialog.inUse", { port: taken })}</span>
@@ -142,12 +171,13 @@ export function ForwardDialog(props: ForwardDialogProps) {
   );
 }
 
-function ForwardResult({ started, title, controls, busy, close, onManager, onRetry, onAnother }: {
-  started: ForwardInfo; title: string; controls: ReturnType<typeof useForwardControls>; busy: boolean;
+function ForwardResult({ started, title, controls, busy, saveError, close, onManager, onRetry, onAnother }: {
+  started: ForwardInfo; title: string; controls: ReturnType<typeof useForwardControls>; busy: boolean; saveError: ApiError | null;
   close: () => void; onManager: () => void; onRetry: (forward: ForwardInfo) => Promise<void>; onAnother: () => void;
 }) {
   const { t } = useTranslation();
     const live = controls.forwards.find(f => f.id === started.id);
+    const saved = savedEntryOf(useSavedForwards(started.cluster), started);
     return (
       <>
       <Dialog
@@ -168,6 +198,8 @@ function ForwardResult({ started, title, controls, busy, close, onManager, onRet
         <p className={live?.status.state === "active" ? "pf-dialog__result" : "pf-muted"}>
           {live ? t("portforward:dialog.started", { local: live.localPort, remote: live.remotePort }) : t("portforward:dialog.stopped")}
         </p>
+        {live && saved && !saved.paused && <p className="pf-muted">{t("portforward:dialog.saved")}</p>}
+        {saveError && <ErrorState error={saveError} title={t("portforward:dialog.notSaved")} />}
         {live?.status.state === "error" && <ErrorState error={live.status} />}{controls.actionError && <ErrorState error={controls.actionError} />}
       </Dialog>
       {controls.confirmation}

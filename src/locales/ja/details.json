@@ -116,7 +116,6 @@
     "type": "タイプ",
     "source": "ソース",
     "value": "値",
-    "prefix": "プレフィックス",
     "path": "パス",
     "volume": "ボリューム",
     "access": "アクセス",
@@ -159,7 +158,6 @@
     "restartCount_other": "再起動 {{count}} 回",
     "volumes": "ボリューム",
     "env": "環境変数",
-    "envFrom": "環境変数の取得元",
     "mounts": "マウント",
     "readOnly": "読み取り専用",
     "readWrite": "読み書き",
@@ -167,13 +165,15 @@
     "exitCode": "終了コード {{code}}"
   },
   "env": {
-    "secretKey": "Secret {{name}} / {{key}}",
-    "configMapKey": "ConfigMap {{name}} / {{key}}",
     "field": "フィールド {{path}}",
     "resource": "リソース {{resource}}",
     "prefix": "プレフィックス {{prefix}}",
-    "allOfConfigMap": "ConfigMap のすべてのキー",
-    "allOfSecret": "Secret のすべてのキー"
+    "overridden": "上書き済み",
+    "overriddenHint": "同じ名前の別の変数が優先されるため、コンテナーはこの値を受け取りません",
+    "missing": "見つかりません",
+    "missingKey": "キー {{key}} がありません",
+    "allKeys": "すべてのキー",
+    "currentValues": "ConfigMap と Secret の値は現在のものです。実行中のコンテナーは起動時の値を保持します。"
   },
   "workload": {
     "replicas": "目標 {{desired}}、更新済み {{updated}}、合計 {{current}}、準備完了 {{ready}}、利用可能 {{available}}",
@@ -209,6 +209,12 @@
     "unreadable": "表示できません: {{message}}",
     "reloadBeforeSave": "このテキストは値を隠した状態で表示された Secret のものです。保存すると値が消去されます。保存する前にエディターで Secret を再読み込みしてください。",
     "annotationHidden": "非表示 (秘密のデータを含む可能性があります)"
+  },
+  "dataView": {
+    "copy": "{{key}} の値をコピー",
+    "copied": "{{key}} の値をコピーしました",
+    "notCopied": "{{key}} をコピーできませんでした: {{message}}",
+    "empty": "空"
   },
   "dataEdit": {
     "label": "データを編集中",

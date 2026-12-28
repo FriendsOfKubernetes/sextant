@@ -32,12 +32,12 @@ import { ExecProblemBadge } from "./ExecPlugin";
 import { colorOf, displayNameOf } from "./clusterSettings";
 import {
   connectCluster,
-  disconnectCluster,
   openClusterSettings,
   refreshClusters,
   selectCluster,
   useClustersStore,
 } from "./clustersStore";
+import { requestDisconnect } from "../portforward/disconnect";
 import { InstallMenuItems } from "../gitops-install/InstallMenuItems";
 import { useClusterMenuItems } from "./menuItems";
 import { useClusters } from "./hooks";
@@ -398,7 +398,7 @@ function ClusterMenu({
       </li>
       {connected && (
         <li role="none">
-          <button type="button" role="menuitem" onClick={run(() => disconnectCluster(id))}>
+          <button type="button" role="menuitem" onClick={run(() => requestDisconnect(id))}>
             {t("clusters:menu.disconnect")}
           </button>
         </li>

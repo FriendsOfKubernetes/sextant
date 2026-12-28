@@ -116,7 +116,6 @@
     "type": "类型",
     "source": "来源",
     "value": "值",
-    "prefix": "前缀",
     "path": "路径",
     "volume": "卷",
     "access": "访问",
@@ -159,7 +158,6 @@
     "restartCount_other": "重启 {{count}} 次",
     "volumes": "卷",
     "env": "环境变量",
-    "envFrom": "环境变量来源",
     "mounts": "挂载",
     "readOnly": "只读",
     "readWrite": "读写",
@@ -167,13 +165,15 @@
     "exitCode": "退出码 {{code}}"
   },
   "env": {
-    "secretKey": "Secret {{name}} / {{key}}",
-    "configMapKey": "ConfigMap {{name}} / {{key}}",
     "field": "字段 {{path}}",
     "resource": "资源 {{resource}}",
     "prefix": "前缀 {{prefix}}",
-    "allOfConfigMap": "ConfigMap 的所有键",
-    "allOfSecret": "Secret 的所有键"
+    "overridden": "已被覆盖",
+    "overriddenHint": "另一个同名变量优先，容器不会得到此值",
+    "missing": "未找到",
+    "missingKey": "没有键 {{key}}",
+    "allKeys": "所有键",
+    "currentValues": "ConfigMap 和 Secret 的值为当前值；运行中的容器保留其启动时的值。"
   },
   "workload": {
     "replicas": "期望 {{desired}}，已更新 {{updated}}，总计 {{current}}，就绪 {{ready}}，可用 {{available}}",
@@ -209,6 +209,12 @@
     "unreadable": "无法显示：{{message}}",
     "reloadBeforeSave": "此文本来自一个不含值的 Secret；保存它会清除这些值。请先在编辑器中重新加载该 Secret，再进行保存。",
     "annotationHidden": "已隐藏（可能包含机密数据）"
+  },
+  "dataView": {
+    "copy": "复制 {{key}} 的值",
+    "copied": "已复制 {{key}} 的值",
+    "notCopied": "无法复制 {{key}}：{{message}}",
+    "empty": "空"
   },
   "dataEdit": {
     "label": "正在编辑数据",

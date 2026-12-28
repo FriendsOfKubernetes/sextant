@@ -8,6 +8,7 @@
     "target": "Kaynak",
     "ports": "Yerel → uzak",
     "status": "Durum",
+    "restore": "Geri yükle",
     "namespace": "Namespace",
     "source": "Kaynak türü",
     "details": "Ayrıntılar"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Etkin",
-    "error": "Hata"
+    "error": "Hata",
+    "stopped": "Durduruldu"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Tarayıcıda aç",
+    "start": "Başlat",
     "stop": "Durdur",
     "copy": "Adresi kopyala",
     "retry": "Yeniden dene",
@@ -56,7 +59,12 @@
     "close": "Kapat",
     "existing": "Bu port için mevcut yönlendirmeler",
     "stopped": "Bu port yönlendirmesi durduruldu.",
-    "startAnother": "Başka bir tane başlat"
+    "startAnother": "Başka bir tane başlat",
+    "save": "Bu kümeye bağlanınca geri yükle",
+    "saveHint": "Sextant onu aynı yerel bağlantı noktasında yeniden başlatır, uygulama yeniden açıldığında da.",
+    "savePodHint": "Sextant onu aynı yerel bağlantı noktasında yeniden başlatır, uygulama yeniden açıldığında da. Bir Deployment pod'u değiştirildiğinde yeni bir ad alır: bunun yerine Service'ini yönlendirin.",
+    "saved": "Bu kümeye bağlanınca geri yüklenecek.",
+    "notSaved": "Yönlendirme çalışıyor ancak kaydedilemedi."
   },
   "search": "Namespace, kaynak veya port…",
   "searchLabel": "Port yönlendirmelerinde ara",
@@ -84,5 +92,13 @@
     "many": "Seçilen port yönlendirmeleri ({{value}}) durdurulsun mu?",
     "vcluster": "Bu yönlendirme bir sanal kümeye bağlanır. Durdurulması bu kümenin bağlantısını keser.",
     "internal": "Bu yönlendirme dahili bir bağlantı tarafından kullanılıyor. Durdurulması bu bağlantıyı kesintiye uğratabilir."
+  },
+  "restoreHint": "Bu kümeye bağlanınca yeniden başlatılır",
+  "restoreForward": "Bu kümeye bağlanınca {{target}} yönlendirmesini {{port}} bağlantı noktasında geri yükle",
+  "disconnect": {
+    "title": "{{name}} bağlantısı kesilsin mi?",
+    "confirm": "Bağlantıyı kes",
+    "lost": "Bu bağlantı noktası yönlendirmeleri kapanacak ve geri yüklenmeyecek:",
+    "restored": "Bu bağlantı noktası yönlendirmeleri kapanacak ve bir sonraki bağlantıda yeniden başlayacak:"
   }
 }

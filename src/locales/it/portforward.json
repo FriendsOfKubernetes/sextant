@@ -8,6 +8,7 @@
     "target": "Risorsa",
     "ports": "Locale → remoto",
     "status": "Stato",
+    "restore": "Ripristina",
     "namespace": "Namespace",
     "source": "Origine",
     "details": "Dettagli"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Attivo",
-    "error": "Errore"
+    "error": "Errore",
+    "stopped": "Arrestato"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Apri nel browser",
+    "start": "Avvia",
     "stop": "Arresta",
     "copy": "Copia indirizzo",
     "retry": "Riprova",
@@ -56,7 +59,12 @@
     "close": "Chiudi",
     "existing": "Inoltri esistenti per questa porta",
     "stopped": "Questo inoltro di porta è stato arrestato.",
-    "startAnother": "Avviane un altro"
+    "startAnother": "Avviane un altro",
+    "save": "Ripristina alla connessione a questo cluster",
+    "saveHint": "Sextant lo riavvia sulla stessa porta locale, anche dopo un riavvio.",
+    "savePodHint": "Sextant lo riavvia sulla stessa porta locale, anche dopo un riavvio. Un pod di un Deployment cambia nome quando viene sostituito: meglio inoltrare il suo Service.",
+    "saved": "Verrà ripristinato alla connessione a questo cluster.",
+    "notSaved": "L'inoltro funziona, ma non è stato possibile salvarlo."
   },
   "search": "Namespace, risorsa o porta…",
   "searchLabel": "Cerca inoltri di porte",
@@ -84,5 +92,13 @@
     "many": "Arrestare gli inoltri selezionati ({{value}})?",
     "vcluster": "Questo inoltro connette un cluster virtuale. Arrestarlo disconnetterà quel cluster.",
     "internal": "Questo inoltro è usato da una connessione interna. Arrestarlo potrebbe interrompere la connessione."
+  },
+  "restoreHint": "Riavviato alla connessione a questo cluster",
+  "restoreForward": "Ripristina {{target}} sulla porta {{port}} alla connessione a questo cluster",
+  "disconnect": {
+    "title": "Disconnettersi da {{name}}?",
+    "confirm": "Disconnetti",
+    "lost": "Questi inoltri di porta verranno chiusi e non saranno ripristinati:",
+    "restored": "Questi inoltri di porta verranno chiusi e riavviati alla prossima connessione:"
   }
 }

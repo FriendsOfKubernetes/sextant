@@ -44,7 +44,7 @@ describe("port-forward management", () => {
     await waitFor(() => expect(write).toHaveBeenCalledWith("http://localhost:8080"));
     fireEvent.click(dialog.getByRole("button", { name: "Stop" }));
     await waitFor(() => expect(dialog.getByText("This port forward has stopped.")).toBeInTheDocument());
-    expect(screen.getByText("No active port forwards.")).toBeInTheDocument();
+    expect(within(document.querySelector('[data-forward^="saved:"]') as HTMLElement).getByText("Stopped")).toBeInTheDocument();
     expect(backend.calls.filter(c => c.cmd === "portforward_list")).toHaveLength(1);
   });
 
@@ -76,7 +76,7 @@ describe("port-forward management", () => {
     expect(document.querySelector('[data-forward="web"]')).toBeNull();
     expect(document.querySelector('[data-forward="failed"]')).toBeInTheDocument();
     expect(document.querySelector('[data-forward="internal"]')).toBeInTheDocument();
-    expect(within(document.querySelector('[data-forward="failed"]') as HTMLElement).getByRole("checkbox")).toBeChecked();
+    expect(within(document.querySelector('[data-forward="failed"]') as HTMLElement).getByRole("checkbox", { name: "Select web on port 8081" })).toBeChecked();
   });
 
   it("retries a failed listener and keeps its parameters editable if starting fails", async () => {

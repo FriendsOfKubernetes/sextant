@@ -116,7 +116,6 @@
     "type": "Тип",
     "source": "Джерело",
     "value": "Значення",
-    "prefix": "Префікс",
     "path": "Шлях",
     "volume": "Том",
     "access": "Доступ",
@@ -162,7 +161,6 @@
     "restartCount_other": "{{count}} перезапуску",
     "volumes": "Томи",
     "env": "Змінні оточення",
-    "envFrom": "Оточення з",
     "mounts": "Точки монтування",
     "readOnly": "лише читання",
     "readWrite": "читання й запис",
@@ -170,13 +168,15 @@
     "exitCode": "код виходу {{code}}"
   },
   "env": {
-    "secretKey": "Secret {{name}} / {{key}}",
-    "configMapKey": "ConfigMap {{name}} / {{key}}",
     "field": "поле {{path}}",
     "resource": "ресурс {{resource}}",
     "prefix": "префікс {{prefix}}",
-    "allOfConfigMap": "усі ключі ConfigMap",
-    "allOfSecret": "усі ключі Secret"
+    "overridden": "перевизначено",
+    "overriddenHint": "Перемагає інша змінна з тим самим ім'ям: контейнер не отримує це значення",
+    "missing": "не знайдено",
+    "missingKey": "немає ключа {{key}}",
+    "allKeys": "усі ключі",
+    "currentValues": "Значення з ConfigMap і Secret показано поточні; запущений контейнер зберігає ті, з якими стартував."
   },
   "workload": {
     "replicas": "потрібно: {{desired}}, оновлено: {{updated}}, усього: {{current}}, готово: {{ready}}, доступно: {{available}}",
@@ -215,6 +215,12 @@
     "unreadable": "Не вдається показати: {{message}}",
     "reloadBeforeSave": "Цей текст узято з Secret, показаного без значень; під час збереження значення буде стерто. Перед збереженням перезавантажте Secret у редакторі.",
     "annotationHidden": "приховано (може містити секретні дані)"
+  },
+  "dataView": {
+    "copy": "Копіювати значення {{key}}",
+    "copied": "Скопійовано значення {{key}}",
+    "notCopied": "Не вдалося скопіювати {{key}}: {{message}}",
+    "empty": "порожньо"
   },
   "dataEdit": {
     "label": "Редагування даних",

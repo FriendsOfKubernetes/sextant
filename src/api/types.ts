@@ -101,6 +101,7 @@ export type { ExecProblem } from "./generated/ExecProblem";
 export type { ForwardInfo } from "./generated/ForwardInfo";
 export type { ForwardStatus } from "./generated/ForwardStatus";
 export type { ForwardTarget } from "./generated/ForwardTarget";
+export type { SavedForward } from "./generated/SavedForward";
 export type { HelmRelease } from "./generated/HelmRelease";
 export type { HelmReleaseDetail } from "./generated/HelmReleaseDetail";
 export type { HelmManifestDiff } from "./generated/HelmManifestDiff";

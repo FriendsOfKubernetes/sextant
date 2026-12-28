@@ -116,7 +116,6 @@
     "type": "Typ",
     "source": "Źródło",
     "value": "Wartość",
-    "prefix": "Prefiks",
     "path": "Ścieżka",
     "volume": "Wolumin",
     "access": "Dostęp",
@@ -162,7 +161,6 @@
     "restartCount_other": "{{count}} restartu",
     "volumes": "Woluminy",
     "env": "Środowisko",
-    "envFrom": "Środowisko z",
     "mounts": "Punkty montowania",
     "readOnly": "tylko odczyt",
     "readWrite": "odczyt i zapis",
@@ -170,13 +168,15 @@
     "exitCode": "kod wyjścia {{code}}"
   },
   "env": {
-    "secretKey": "Secret {{name}} / {{key}}",
-    "configMapKey": "ConfigMap {{name}} / {{key}}",
     "field": "pole {{path}}",
     "resource": "zasób {{resource}}",
     "prefix": "prefiks {{prefix}}",
-    "allOfConfigMap": "wszystkie klucze ConfigMap",
-    "allOfSecret": "wszystkie klucze Secret"
+    "overridden": "nadpisana",
+    "overriddenHint": "Wygrywa inna zmienna o tej samej nazwie, więc kontener nie dostaje tej wartości",
+    "missing": "nie znaleziono",
+    "missingKey": "brak klucza {{key}}",
+    "allKeys": "wszystkie klucze",
+    "currentValues": "Wartości z ConfigMap i Secretów są bieżące; działający kontener zachowuje te, z którymi wystartował."
   },
   "workload": {
     "replicas": "żądane: {{desired}}, zaktualizowane: {{updated}}, łącznie: {{current}}, gotowe: {{ready}}, dostępne: {{available}}",
@@ -215,6 +215,12 @@
     "unreadable": "Nie można pokazać: {{message}}",
     "reloadBeforeSave": "Ten tekst pochodzi z obiektu Secret wyświetlonego bez wartości; zapisanie go usunęłoby je. Przed zapisaniem wczytaj ponownie Secret w edytorze.",
     "annotationHidden": "ukryte (może zawierać dane poufne)"
+  },
+  "dataView": {
+    "copy": "Kopiuj wartość {{key}}",
+    "copied": "Skopiowano wartość {{key}}",
+    "notCopied": "Nie udało się skopiować {{key}}: {{message}}",
+    "empty": "puste"
   },
   "dataEdit": {
     "label": "Edycja danych",

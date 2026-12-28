@@ -31,7 +31,8 @@ lets you inspect, edit and operate them in one window. Linux, macOS and Windows.
   conditions per cluster and table, and **Set image…** with a preview and a patch of the image fields only.
 - **Logs, shells and port forwarding** — container logs with search, logs of several pods at once, a shell in any
   container, debug containers, copying files to and from containers, a shell on a node (a temporary privileged pod,
-  removed when you close it), a local terminal already pointed at the cluster.
+  removed when you close it), a local terminal already pointed at the cluster, port forwards that are saved with the
+  cluster and start again when it connects.
 - **Problems and notifications** — everything wrong in a cluster on one page, and desktop notifications for new
   problems that you can turn off globally, per kind of problem, per cluster or for an hour.
 - **Command palette** (Ctrl+K) to jump to any object or page; **rollout history** with a diff and rollback.

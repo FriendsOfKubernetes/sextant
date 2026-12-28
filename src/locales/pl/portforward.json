@@ -8,6 +8,7 @@
     "target": "Zasób",
     "ports": "Lokalny → zdalny",
     "status": "Stan",
+    "restore": "Przywracaj",
     "namespace": "Namespace",
     "source": "Źródło",
     "details": "Szczegóły"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Aktywne",
-    "error": "Błąd"
+    "error": "Błąd",
+    "stopped": "Zatrzymane"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Otwórz w przeglądarce",
+    "start": "Uruchom",
     "stop": "Zatrzymaj",
     "copy": "Kopiuj adres",
     "retry": "Ponów",
@@ -56,7 +59,12 @@
     "close": "Zamknij",
     "existing": "Istniejące przekierowania tego portu",
     "stopped": "To przekierowanie portu zostało zatrzymane.",
-    "startAnother": "Uruchom kolejne"
+    "startAnother": "Uruchom kolejne",
+    "save": "Przywracaj po połączeniu z tym klastrem",
+    "saveHint": "Sextant uruchomi je ponownie na tym samym porcie lokalnym, także po restarcie.",
+    "savePodHint": "Sextant uruchomi je ponownie na tym samym porcie lokalnym, także po restarcie. Pod z Deploymentu po wymianie dostaje nową nazwę: lepiej przekieruj port jego Service.",
+    "saved": "Zostanie przywrócone po połączeniu z tym klastrem.",
+    "notSaved": "Przekierowanie działa, ale nie udało się go zapisać."
   },
   "search": "Namespace, zasób lub port…",
   "searchLabel": "Szukaj przekierowań portów",
@@ -84,5 +92,13 @@
     "many": "Zatrzymać wybrane przekierowania ({{value}})?",
     "vcluster": "To przekierowanie łączy z klastrem wirtualnym. Zatrzymanie go rozłączy ten klaster.",
     "internal": "To przekierowanie służy połączeniu wewnętrznemu. Zatrzymanie go może przerwać to połączenie."
+  },
+  "restoreHint": "Uruchamiane ponownie po połączeniu z tym klastrem",
+  "restoreForward": "Przywracaj {{target}} na porcie {{port}} po połączeniu z tym klastrem",
+  "disconnect": {
+    "title": "Rozłączyć z {{name}}?",
+    "confirm": "Rozłącz",
+    "lost": "Te przekierowania portów zostaną zamknięte i nie zostaną przywrócone:",
+    "restored": "Te przekierowania portów zostaną zamknięte i uruchomią się ponownie przy następnym połączeniu:"
   }
 }

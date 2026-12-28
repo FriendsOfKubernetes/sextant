@@ -38,11 +38,13 @@ pub mod observability;
 pub use observability::ObservabilityLinks;
 pub mod practices;
 pub mod rail;
+pub mod saved_forwards;
 pub use appearance::{
     AppearanceSettings, DetailsSort, DetailsSorts, FontChoice, FontKind, ReduceMotion,
 };
 pub use custom_columns::{ColumnSource, CustomColumn, CustomColumnSpec};
 pub use practices::PracticesSettings;
+pub use saved_forwards::SavedForward;
 pub mod filters;
 pub use filters::{
     ColumnFilter, FilterCondition, FilterExpression, FilterGroupOperator, FilterMode,
@@ -125,6 +127,12 @@ pub struct ClusterSettings {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub agent_access_reviews: Option<bool>,
+    /// The user's port forwards started again when the cluster connects (#430, ADR-0176), and the ones stopped by hand
+    /// (`paused`). Owned by the frontend, read leniently ([`saved_forwards::read`]); left out of the file when there
+    /// are none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional = nullable)]
+    pub saved_forwards: Option<Vec<SavedForward>>,
     /// Filters per resource view (`kind:<group>/<Kind>`), owned by the frontend. Invalid entries are ignored
     /// independently; an empty map is omitted for compatibility with older settings.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
@@ -154,6 +162,7 @@ struct StoredClusterSettings {
     observability_links: Option<serde_json::Value>,
     known_namespaces: Option<serde_json::Value>,
     agent_access_reviews: Option<serde_json::Value>,
+    saved_forwards: Option<serde_json::Value>,
     table_filters: Option<serde_json::Value>,
     details_sections: Option<serde_json::Value>,
 }
@@ -202,6 +211,10 @@ impl<'de> Deserialize<'de> for ClusterSettings {
                 .agent_access_reviews
                 .filter(|v| v.as_bool() == Some(true))
                 .map(|_| true),
+            saved_forwards: stored
+                .saved_forwards
+                .as_ref()
+                .and_then(saved_forwards::read),
             table_filters: filters::read_cluster(stored.table_filters),
             details_sections: appearance::read_details_sections(stored.details_sections.as_ref()),
         })

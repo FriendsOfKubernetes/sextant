@@ -10,6 +10,9 @@
 .pf-dialog__field input, .pf-dialog__field select { width: 120px; }
 .pf-dialog__choice { display: flex; flex-direction: column; gap: 4px; }
 .pf-dialog__choice label { display: inline-flex; align-items: center; gap: 6px; }
+.pf-dialog__save { display: flex; flex-direction: column; gap: 4px; }
+.pf-dialog__save label { display: inline-flex; align-items: center; gap: 6px; }
+.pf-dialog__save .pf-dialog__hint { padding-left: 22px; }
 .pf-dialog__hint { color: var(--color-text-muted); font-size: .75rem; }
 .pf-dialog__taken { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--color-warning); }
 .pf-dialog__result { color: var(--color-success); }
@@ -26,21 +29,25 @@
 .pf-muted { color: var(--color-text-muted); }
 .pf-internal { color: var(--color-warning); }
 .pf-table-scroll { overflow: auto; min-height: 0; }
-.pf-table { width: 100%; min-width: 64rem; table-layout: fixed; border-collapse: collapse; font-size: .8125rem; }
+.pf-table { width: 100%; min-width: 67.5rem; table-layout: fixed; border-collapse: collapse; font-size: .8125rem; }
 .pf-table tr, .pf-table th, .pf-table td { height: var(--table-row-height); }
 .pf-table th, .pf-table td { padding: 0 8px; vertical-align: middle; text-align: left; border-bottom: 1px solid var(--color-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf-table th { color: var(--color-text-muted); font-weight: 600; position: sticky; top: 0; z-index: 1; background: var(--color-main); }
-.pf-actions-heading { z-index: 2; }
+/* The actions stay in sight when the table is wider than the page. */
+.pf-table td:last-child { position: sticky; right: 0; background: var(--color-main); }
+.pf-table th.pf-actions-heading { right: 0; z-index: 2; }
 .pf-table__row:hover { background: var(--color-hover); }
+.pf-table__row:hover td:last-child { background: linear-gradient(var(--color-hover), var(--color-hover)), var(--color-main); }
 .pf-table__selected { background: var(--color-selected); }
+.pf-table__selected td:last-child { background: linear-gradient(var(--color-selected), var(--color-selected)), var(--color-main); }
 .pf-table .pf-check { width: 2rem; padding: 0; text-align: center; }
-.pf-table th[data-col="target"] { width: 9rem; }
+.pf-table th[data-col="target"] { width: 8rem; }
 .pf-table th[data-col="namespace"] { width: 6rem; }
 .pf-table th[data-col="ports"] { width: 11rem; }
-.pf-table th[data-col="status"] { width: 5rem; }
-.pf-table th[data-col="source"] { width: 9rem; }
-.pf-table th[data-col="details"] { width: 11rem; }
-.pf-table th[data-col="actions"] { width: 13rem; }
+.pf-table th[data-col="status"] { width: 6.5rem; }
+.pf-table th[data-col="restore"] { width: 7.5rem; }
+.pf-table th[data-col="source"] { width: 6rem; }
+.pf-table th[data-col="actions"] { width: 11.5rem; }
 .pf-actions { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; white-space: nowrap; }
 .pf-route { font-family: var(--font-mono); font-size: .75rem; }
 .pf-confirm-targets { padding-left: 20px; overflow-wrap: anywhere; }

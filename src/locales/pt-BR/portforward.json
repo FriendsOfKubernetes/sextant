@@ -8,6 +8,7 @@
     "target": "Recurso",
     "ports": "Local → remoto",
     "status": "Status",
+    "restore": "Restaurar",
     "namespace": "Namespace",
     "source": "Origem",
     "details": "Detalhes"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Ativo",
-    "error": "Erro"
+    "error": "Erro",
+    "stopped": "Parado"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Abrir no navegador",
+    "start": "Iniciar",
     "stop": "Parar",
     "copy": "Copiar endereço",
     "retry": "Tentar novamente",
@@ -56,7 +59,12 @@
     "close": "Fechar",
     "existing": "Encaminhamentos existentes para esta porta",
     "stopped": "Este encaminhamento de porta foi interrompido.",
-    "startAnother": "Iniciar outro"
+    "startAnother": "Iniciar outro",
+    "save": "Restaurar ao conectar a este cluster",
+    "saveHint": "O Sextant o inicia novamente na mesma porta local, inclusive após reiniciar.",
+    "savePodHint": "O Sextant o inicia novamente na mesma porta local, inclusive após reiniciar. Um pod de um Deployment muda de nome ao ser substituído: prefira encaminhar o Service dele.",
+    "saved": "Será restaurado ao conectar a este cluster.",
+    "notSaved": "O encaminhamento funciona, mas não foi possível salvá-lo."
   },
   "search": "Namespace, recurso ou porta…",
   "searchLabel": "Pesquisar encaminhamentos de portas",
@@ -84,5 +92,13 @@
     "many": "Parar os encaminhamentos selecionados ({{value}})?",
     "vcluster": "Este encaminhamento conecta um cluster virtual. Pará-lo desconectará esse cluster.",
     "internal": "Este encaminhamento é usado por uma conexão interna. Pará-lo pode interromper essa conexão."
+  },
+  "restoreHint": "Iniciado novamente ao conectar a este cluster",
+  "restoreForward": "Restaurar {{target}} na porta {{port}} ao conectar a este cluster",
+  "disconnect": {
+    "title": "Desconectar de {{name}}?",
+    "confirm": "Desconectar",
+    "lost": "Estes encaminhamentos de porta serão fechados e não serão restaurados:",
+    "restored": "Estes encaminhamentos de porta serão fechados e iniciados novamente na próxima conexão:"
   }
 }

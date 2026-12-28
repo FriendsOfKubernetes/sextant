@@ -1,122 +1,147 @@
-// A container's "Environment": each variable with its value or where the value comes from, sortable by either column
-// (`SortableTable`, the sort kept as `container.env`). A variable from a Secret key links to the Secret and shows its
-// value on "Show" (`useSecretReveal`: one `secret_value` read, never before the click); one from a ConfigMap key links
-// to the ConfigMap.
+// A container's "Environment" (#432): one table of every variable, from its `env` and from the whole ConfigMaps and
+// Secrets of its `envFrom` — name, value, type (ConfigMap, Secret or none) and the object it comes from, a link —,
+// sortable by any column (`SortableTable`, the sort kept as `container.env`). A ConfigMap's values are shown; a Secret's
+// only on "Show" (`useSecretReveal`: one `secret_value` read, never before the click). A variable another one overrides
+// is marked.
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { ClusterId } from "../../../api";
 import { Button } from "../../../components";
-import { status } from "../../../resources";
 import { SortableTable } from "../sortTable";
 import { KINDS, link, muted, pre } from "../ui";
+import { variablesOf, type EnvValue, type EnvVariable, type SourceRef } from "./envModel";
+import { useEnvSources } from "./envSources";
 import { useSecretReveal } from "./secretReveal";
 
-const { arr, get, str } = status;
+const NO_SOURCE = "—";
 
-/** The "Environment" table of a container's `env`; `null` without variables. */
+/** The "Environment" table of a container. */
 export function EnvTable({
-  env,
+  container,
   clusterId,
   namespace,
 }: {
-  env: unknown;
-  /** Without a cluster (or a namespace) a Secret's value cannot be read: no "Show". */
+  container: unknown;
+  /** Without a cluster (or a namespace) ConfigMaps and Secrets cannot be read: their keys and values are not shown. */
   clusterId?: ClusterId;
   namespace: string | null;
 }) {
   const { t } = useTranslation();
-  const rows = arr(env).map((e, index) => {
-    const name = str(get(e, "name")) ?? "";
+  const states = useEnvSources(container, clusterId, namespace);
+  const variables = variablesOf(container, states);
+  const rows = variables.map((v) => {
+    const type = v.source ? KINDS[v.source.kind].kind : NO_SOURCE;
     return {
-      key: index,
-      cells: [name, <EnvValue key="value" env={e} variable={name} clusterId={clusterId} namespace={namespace} t={t} />],
-      values: [name, envText(e, t)],
+      key: v.id,
+      cells: [
+        <VariableName key="name" variable={v} />,
+        <VariableValue key="value" variable={v} clusterId={clusterId} namespace={namespace} />,
+        v.source ? type : muted(type),
+        v.source ? <SourceName key="source" source={v.source} sourceKey={v.key} namespace={namespace} /> : muted(NO_SOURCE),
+      ],
+      values: [v.name ?? "", valueText(v.value, t), v.source ? type : "", v.source ? [v.source.name, v.key ?? ""].join("/") : ""],
     };
   });
   const columns = [
     { id: "name", header: t("details:columns.name") },
     { id: "value", header: t("details:columns.value") },
+    { id: "type", header: t("details:columns.type") },
+    { id: "source", header: t("details:columns.source") },
   ];
-  return <SortableTable tableId="container.env" columns={columns} rows={rows} />;
+  const referenced = states !== null && variables.some((v) => v.source !== null);
+  return (
+    <div className="dt-env">
+      <SortableTable tableId="container.env" columns={columns} rows={rows} />
+      {referenced && <p className="dt-env__note">{t("details:env.currentValues")}</p>}
+    </div>
+  );
 }
 
-/** What the value column shows, as text: the value, or where it comes from. */
-function envText(env: unknown, t: TFunction): string {
-  const value = get(env, "value");
-  if (typeof value === "string") return value;
-  const from = get(env, "valueFrom");
-  const ref = (field: string) => ({ name: str(get(from, field, "name")), key: str(get(from, field, "key")) });
-  if (get(from, "secretKeyRef")) return t("details:env.secretKey", ref("secretKeyRef"));
-  if (get(from, "configMapKeyRef")) return t("details:env.configMapKey", ref("configMapKeyRef"));
-  if (get(from, "fieldRef")) return t("details:env.field", { path: str(get(from, "fieldRef", "fieldPath")) });
-  if (get(from, "resourceFieldRef"))
-    return t("details:env.resource", { resource: str(get(from, "resourceFieldRef", "resource")) });
-  return "";
+function VariableName({ variable }: { variable: EnvVariable }) {
+  const { t } = useTranslation();
+  if (variable.name === null) return muted(variable.prefix ? t("details:env.prefix", { prefix: variable.prefix }) : NO_SOURCE);
+  if (!variable.overridden) return variable.name;
+  return (
+    <span className="dt-env__overridden" title={t("details:env.overriddenHint")}>
+      <s>{variable.name}</s> <span className="dt-tag">{t("details:env.overridden")}</span>
+    </span>
+  );
 }
 
-function EnvValue({
-  env,
+/** The ConfigMap or Secret, a link; the key too when the variable is named otherwise. */
+function SourceName({ source, sourceKey, namespace }: { source: SourceRef; sourceKey: string | null; namespace: string | null }) {
+  const target = link(KINDS[source.kind], source.name, namespace);
+  if (!sourceKey) return target;
+  const key = `/ ${sourceKey}`;
+  return (
+    <>
+      {target} <span className="dt-muted">{key}</span>
+    </>
+  );
+}
+
+/** What the value column shows, as text; a Secret's value is never part of it. */
+function valueText(value: EnvValue, t: TFunction): string {
+  switch (value.type) {
+    case "text":
+      return value.text;
+    case "field":
+      return t("details:env.field", { path: value.path });
+    case "resource":
+      return t("details:env.resource", { resource: value.resource });
+    case "secret":
+      return t("details:secret.hidden");
+    case "loading":
+      return t("details:secret.loading");
+    case "missing":
+      return t("details:env.missing");
+    case "missingKey":
+      return t("details:env.missingKey", { key: value.key });
+    case "unreadable":
+      return t("details:secret.unreadable", { message: value.message });
+    case "noKeys":
+      return t("details:dataEdit.empty");
+    case "allKeys":
+      return t("details:env.allKeys");
+    case "none":
+      return "";
+  }
+}
+
+function VariableValue({
   variable,
   clusterId,
   namespace,
-  t,
 }: {
-  env: unknown;
-  variable: string;
+  variable: EnvVariable;
   clusterId?: ClusterId;
   namespace: string | null;
-  t: TFunction;
 }): ReactNode {
-  const value = get(env, "value");
-  if (typeof value === "string") return pre(value);
-  const from = get(env, "valueFrom");
-  const ref = (field: string) => ({
-    name: str(get(from, field, "name")),
-    key: str(get(from, field, "key")),
-  });
-  if (get(from, "secretKeyRef")) {
-    const { name, key } = ref("secretKeyRef");
-    const label = t("details:env.secretKey", { name, key });
-    const target = link(KINDS.secret, name, namespace, label) ?? label;
-    if (!clusterId || !namespace || !name || !key) return target;
+  const { t } = useTranslation();
+  const { value, source, name } = variable;
+  if (value.type === "text") return pre(value.text);
+  if (value.type === "secret" && clusterId && namespace && source?.name && value.key)
     return (
       <SecretKeyValue
-        target={target}
         clusterId={clusterId}
         namespace={namespace}
-        name={name}
-        secretKey={key}
-        variable={variable}
+        name={source.name}
+        secretKey={value.key}
+        variable={name ?? value.key}
       />
     );
-  }
-  if (get(from, "configMapKeyRef")) {
-    const { name, key } = ref("configMapKeyRef");
-    const label = t("details:env.configMapKey", { name, key });
-    return link(KINDS.configMap, name, namespace, label) ?? label;
-  }
-  if (get(from, "fieldRef"))
-    return t("details:env.field", {
-      path: str(get(from, "fieldRef", "fieldPath")),
-    });
-  if (get(from, "resourceFieldRef"))
-    return t("details:env.resource", {
-      resource: str(get(from, "resourceFieldRef", "resource")),
-    });
-  return null;
+  return muted(valueText(value, t));
 }
 
-/** "secret <name> / <key>" (a link to the Secret) with "Show": the value read only on the click. */
+/** A Secret key's value, hidden until "Show" reads it. */
 function SecretKeyValue({
-  target,
   clusterId,
   namespace,
   name,
   secretKey,
   variable,
 }: {
-  target: ReactNode;
   clusterId: ClusterId;
   namespace: string;
   name: string;
@@ -126,25 +151,16 @@ function SecretKeyValue({
   const { t } = useTranslation();
   const { state, toggle } = useSecretReveal(clusterId, namespace, name, secretKey);
   const open = state.phase !== "hidden";
-  let content: ReactNode = null;
-  if (state.phase === "loading") content = muted(t("details:secret.loading"));
+  let content: ReactNode;
+  if (state.phase === "hidden") content = muted(t("details:secret.hidden"));
+  else if (state.phase === "loading") content = muted(t("details:secret.loading"));
   else if (state.phase === "shown") content = pre(state.value);
-  else if (state.phase === "failed") content = muted(t("details:secret.unreadable", { message: state.error.message }));
+  else content = muted(t("details:secret.unreadable", { message: state.error.message }));
   const label = t(open ? "details:secret.hideKey" : "details:secret.showKey", { key: variable });
   return (
     <div className="dt-env-secret">
-      <span className="dt-env-secret__ref">
-        {target}
-        <Button
-          iconOnly
-          size="compact"
-          icon={open ? "eyeOff" : "eye"}
-          label={label}
-          aria-pressed={open}
-          onClick={toggle}
-        />
-      </span>
       {content}
+      <Button iconOnly size="compact" icon={open ? "eyeOff" : "eye"} label={label} aria-pressed={open} onClick={toggle} />
     </div>
   );
 }

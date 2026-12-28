@@ -8,6 +8,7 @@
     "target": "资源",
     "ports": "本地 → 远程",
     "status": "状态",
+    "restore": "恢复",
     "namespace": "Namespace",
     "source": "来源",
     "details": "详情"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "活动",
-    "error": "错误"
+    "error": "错误",
+    "stopped": "已停止"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "在浏览器中打开",
+    "start": "启动",
     "stop": "停止",
     "copy": "复制地址",
     "retry": "重试",
@@ -56,7 +59,12 @@
     "close": "关闭",
     "existing": "此端口已有的转发",
     "stopped": "此端口转发已停止。",
-    "startAnother": "再创建一个"
+    "startAnother": "再创建一个",
+    "save": "连接到此集群时恢复",
+    "saveHint": "Sextant 会在同一本地端口上重新启动它，重启应用后也是如此。",
+    "savePodHint": "Sextant 会在同一本地端口上重新启动它，重启应用后也是如此。Deployment 的 Pod 被替换后名称会改变：建议改为转发其 Service。",
+    "saved": "连接到此集群时将恢复。",
+    "notSaved": "转发正在运行，但未能保存。"
   },
   "search": "Namespace、资源或端口…",
   "searchLabel": "搜索端口转发",
@@ -84,5 +92,13 @@
     "many": "停止所选的端口转发（{{value}}）？",
     "vcluster": "此转发用于连接虚拟集群。停止后将断开该集群的连接。",
     "internal": "此转发用于内部连接。停止后可能会中断该连接。"
+  },
+  "restoreHint": "连接到此集群时重新启动",
+  "restoreForward": "连接到此集群时恢复 {{target}}（端口 {{port}}）",
+  "disconnect": {
+    "title": "断开与 {{name}} 的连接？",
+    "confirm": "断开连接",
+    "lost": "以下端口转发将关闭且不会恢复：",
+    "restored": "以下端口转发将关闭，并在下次连接时重新启动："
   }
 }

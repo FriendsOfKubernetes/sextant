@@ -5,6 +5,7 @@ import { resetAppStore, useAppStore } from "../../app/store";
 import { DetailsPanel } from "../../layout/details/DetailsPanel";
 import { status } from "../../resources";
 import { registerAction, resetActions } from "../actions/registry";
+import { useToast } from "../copy-name/toast";
 import deploymentJson from "./fixtures/deployment.json";
 import nodeJson from "./fixtures/node.json";
 import podJson from "./fixtures/pod.json";
@@ -72,7 +73,7 @@ describe("details of a pod", () => {
     expect(within(fields).getByText("hello")).toBeInTheDocument();
     expect(within(fields).getByText("DB_PASSWORD")).toBeInTheDocument();
     // A reference to a secret key is shown as a reference, never as a value.
-    expect(within(fields).getByText("secret demo-secret / password")).toBeInTheDocument();
+    expect(within(fields).getByRole("button", { name: "Open Secret demo-secret" }).closest("tr")).toHaveTextContent("DB_PASSWORD••••••Secretdemo-secret / password");
     expect(within(fields).getByText("/var/run/secrets/kubernetes.io/serviceaccount")).toBeInTheDocument();
     expect(within(fields).getAllByText("running").length).toBeGreaterThan(0);
     expect(within(fields).getByText("Restarts")).toBeInTheDocument();
@@ -155,7 +156,7 @@ describe("details of a pod", () => {
     await openDetails(obj, POD_REF);
     const fields = within(section("fields"));
     const valueCalls = () => wb.backend.calls.filter((c) => c.cmd === "secret_value").map((c) => c.args);
-    expect(fields.getByText("secret demo-secret / password")).toBeInTheDocument();
+    expect(fields.getByRole("button", { name: "Open Secret demo-secret" })).toBeInTheDocument();
     expect(document.querySelector(".details")!.textContent).not.toContain("not-a-real-password");
     expect(valueCalls()).toEqual([]);
 
@@ -184,6 +185,65 @@ describe("details of a pod", () => {
       namespace: "sextant-demo",
       name: "demo-config",
     });
+  });
+
+  it("lists the variables of whole ConfigMaps and Secrets in the one Environment table, with type and source", async () => {
+    const objects: Record<string, unknown> = {
+      "ConfigMap/shared": { data: { LEVEL: "info", MODE: "prod" }, binaryData: { logo: "AAEC" } },
+      "Secret/creds": { data: { TOKEN: "", LEVEL: "" } },
+      "ConfigMap/demo-config": { data: { mode: "test" } },
+    };
+    const read: string[] = [];
+    wb.backend.on("resource_get", (args) => {
+      const ref = args.ref as ObjectRef;
+      const id = `${ref.kind.kind}/${ref.name}`;
+      read.push(id);
+      if (!objects[id]) throw { code: "notFound", message: `${id} not found` };
+      return objects[id];
+    });
+    wb.backend.on("secret_value", () => "not-a-real-token");
+    const obj = copy(pod);
+    const container = (obj.spec as { containers: Record<string, unknown>[] }).containers[0]!;
+    container.env = [
+      { name: "GREETING", value: "hello" },
+      { name: "MODE", valueFrom: { configMapKeyRef: { name: "demo-config", key: "mode" } } },
+      { name: "GONE", valueFrom: { configMapKeyRef: { name: "demo-config", key: "nope" } } },
+      { name: "NODE", valueFrom: { fieldRef: { fieldPath: "spec.nodeName" } } },
+    ];
+    container.envFrom = [
+      { configMapRef: { name: "shared" } },
+      { prefix: "DB_", secretRef: { name: "creds" } },
+      { configMapRef: { name: "absent" } },
+    ];
+    await openDetails(obj, POD_REF);
+    const env = within(section("fields")).getByRole("heading", { name: "Environment" }).closest(".dt-block") as HTMLElement;
+    const rows = () => within(env).getAllByRole("row").slice(1).map((row) => [...row.querySelectorAll("td")].map((c) => c.textContent));
+    await waitFor(() =>
+      expect(rows()).toEqual([
+        ["GREETING", "hello", "—", "—"],
+        ["MODE", "test", "ConfigMap", "demo-config / mode"],
+        ["GONE", "no key nope", "ConfigMap", "demo-config / nope"],
+        ["NODE", "field spec.nodeName", "—", "—"],
+        ["LEVEL", "info", "ConfigMap", "shared"],
+        ["MODE overridden", "prod", "ConfigMap", "shared"],
+        ["DB_TOKEN", "••••••", "Secret", "creds / TOKEN"],
+        ["DB_LEVEL", "••••••", "Secret", "creds / LEVEL"],
+        ["—", "not found", "ConfigMap", "absent"],
+      ]),
+    );
+    expect(within(section("fields")).queryByRole("heading", { name: "Environment from" })).toBeNull();
+    expect(within(env).getByText(/Values from ConfigMaps and Secrets are the current ones/)).toBeInTheDocument();
+    // Each object is read once, and no Secret value before "Show".
+    expect(read.sort()).toEqual(["ConfigMap/absent", "ConfigMap/demo-config", "ConfigMap/shared", "Secret/creds"]);
+    expect(wb.backend.calls.some((c) => c.cmd === "secret_value")).toBe(false);
+
+    fireEvent.click(within(env).getByRole("button", { name: "Show value of DB_TOKEN" }));
+    expect(await within(env).findByText("not-a-real-token")).toBeInTheDocument();
+    expect(wb.backend.calls.find((c) => c.cmd === "secret_value")?.args).toEqual({ clusterId: "c1", namespace: "sextant-demo", name: "creds", key: "TOKEN" });
+    fireEvent.click(within(env).getByRole("button", { name: "Type" }));
+    await waitFor(() => expect(rows().map((r) => r[2])).toEqual(["—", "—", "ConfigMap", "ConfigMap", "ConfigMap", "ConfigMap", "ConfigMap", "Secret", "Secret"]));
+    fireEvent.click(within(env).getAllByRole("button", { name: "Open ConfigMap shared" })[0]!);
+    expect(useAppStore.getState().details).toMatchObject({ kind: { kind: "ConfigMap" }, name: "shared" });
   });
 
   it("shows each probe's check and timing, defaults muted, and the time failing checks take", async () => {
@@ -669,6 +729,20 @@ describe("secrets", () => {
     expect(screen.getByRole("button", { name: "Show value of username" })).toBeInTheDocument();
   });
 
+  it("has the backend copy a whole value: the window neither reads nor shows it", async () => {
+    wb.backend.on("secret_copy", (args) => {
+      if (args.key === "username") throw { code: "invalid", message: "binary value, 3 bytes" };
+    });
+    await openDetails(secret, SECRET_REF);
+    fireEvent.click(screen.getByRole("button", { name: "Copy the value of password" }));
+    await waitFor(() => expect(useToast.getState().message?.text).toBe("Copied the value of password"));
+    expect(wb.backend.calls.filter((c) => c.cmd.startsWith("secret_"))).toEqual([
+      { cmd: "secret_copy", args: { clusterId: "c1", namespace: "sextant-demo", name: "demo-secret", key: "password" } },
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Copy the value of username" }));
+    await waitFor(() => expect(useToast.getState().message).toMatchObject({ text: "Could not copy username: binary value, 3 bytes", tone: "error" }));
+  });
+
   it("does not list the hidden-values marker among the annotations", async () => {
     await openDetails(secret, SECRET_REF);
     expect(document.querySelector(".details")!.textContent).not.toContain("sextant.dev/values-hidden");
@@ -763,6 +837,23 @@ describe("editing data", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(patches()).toHaveLength(1));
     expect(patches()[0]!.patch).toEqual({ metadata: { resourceVersion: "900" }, data: { "app.conf": "port=9090\nmode=prod" } });
+  });
+
+  it("shows each ConfigMap key as a field and copies its value exactly, also from the form", async () => {
+    const written: string[] = [];
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void written.push(text) }, configurable: true });
+    const obj = { ...configMap, data: { "app.conf": "  port=8080\nmode=prod\n\n", NONE: "" } } as KubeObject;
+    await openDetails(obj, CONFIG_MAP_REF);
+    expect(fields().getByRole("group", { name: "Value of app.conf" }).textContent).toBe("  port=8080\nmode=prod\n\n");
+    expect(fields().getByText("empty")).toBeInTheDocument();
+    fireEvent.click(fields().getByRole("button", { name: "Copy the value of app.conf" }));
+    await waitFor(() => expect(written).toEqual(["  port=8080\nmode=prod\n\n"]));
+    expect(await axeViolations(section("fields"))).toEqual([]);
+
+    fireEvent.click(fields().getByRole("button", { name: "Edit data" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Value of app.conf" }), { target: { value: "port=1" } });
+    fireEvent.click(fields().getByRole("button", { name: "Copy the value of app.conf" }));
+    await waitFor(() => expect(written.at(-1)).toBe("port=1"));
   });
 
   it("tells a conflict apart and keeps the form", async () => {

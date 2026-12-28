@@ -116,7 +116,6 @@
     "type": "類型",
     "source": "來源",
     "value": "值",
-    "prefix": "前置詞",
     "path": "路徑",
     "volume": "磁碟區",
     "access": "存取",
@@ -159,7 +158,6 @@
     "restartCount_other": "重新啟動 {{count}} 次",
     "volumes": "磁碟區",
     "env": "環境變數",
-    "envFrom": "環境變數來源",
     "mounts": "掛接",
     "readOnly": "唯讀",
     "readWrite": "讀寫",
@@ -167,13 +165,15 @@
     "exitCode": "結束代碼 {{code}}"
   },
   "env": {
-    "secretKey": "Secret {{name}} / {{key}}",
-    "configMapKey": "ConfigMap {{name}} / {{key}}",
     "field": "欄位 {{path}}",
     "resource": "資源 {{resource}}",
     "prefix": "前置詞 {{prefix}}",
-    "allOfConfigMap": "ConfigMap 的所有索引鍵",
-    "allOfSecret": "Secret 的所有索引鍵"
+    "overridden": "已被覆寫",
+    "overriddenHint": "另一個同名變數優先，容器不會取得此值",
+    "missing": "找不到",
+    "missingKey": "沒有索引鍵 {{key}}",
+    "allKeys": "所有索引鍵",
+    "currentValues": "ConfigMap 與 Secret 的值為目前的值；執行中的容器會保留啟動時的值。"
   },
   "workload": {
     "replicas": "預期 {{desired}}、已更新 {{updated}}、總計 {{current}}、就緒 {{ready}}、可用 {{available}}",
@@ -209,6 +209,12 @@
     "unreadable": "無法顯示：{{message}}",
     "reloadBeforeSave": "此文字來自不含值的 Secret；儲存它會清除這些值。請先在編輯器中重新載入該 Secret，再進行儲存。",
     "annotationHidden": "已隱藏（可能包含機密資料）"
+  },
+  "dataView": {
+    "copy": "複製 {{key}} 的值",
+    "copied": "已複製 {{key}} 的值",
+    "notCopied": "無法複製 {{key}}：{{message}}",
+    "empty": "空白"
   },
   "dataEdit": {
     "label": "正在編輯資料",

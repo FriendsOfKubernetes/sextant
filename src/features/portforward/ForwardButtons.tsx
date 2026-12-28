@@ -3,9 +3,10 @@ import { useTranslation } from "react-i18next";
 import { toApiError, type ApiError, type ForwardInfo } from "../../api";
 import { Button, ConfirmDialog } from "../../components";
 import { copyText } from "../copy-name/clipboard";
-import { stopForward, usePortForwards } from "./hooks";
+import { usePortForwards } from "./hooks";
 import { isInternal, urlOf } from "./model";
 import { openInBrowser } from "./openInBrowser";
+import { stopByUser } from "./saved";
 
 /** Command feedback belongs to the surface, so removing a row cannot hide its failure. */
 export function useForwardControls() {
@@ -15,7 +16,7 @@ export function useForwardControls() {
   const [confirm, setConfirm] = useState<ForwardInfo | null>(null);
   const stop = async (forward: ForwardInfo) => {
     setActionError(null);
-    try { await stopForward(forward.id); }
+    try { await stopByUser(forward, { remove: forward.status.state === "error" }); }
     catch (err) { setActionError(toApiError(err)); }
   };
   return {

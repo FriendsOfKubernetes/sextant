@@ -1,15 +1,14 @@
-// ConfigMap (every key with its value) and Secret (keys only: the backend sends no values; "Show" reads one). "Edit"
-// on the Data block turns it into a form of keys and values (`DataEditor`), not offered on an immutable object.
+// ConfigMap (every key with its value) and Secret (keys only: the backend sends no values; "Show" reads one), each key a
+// field with "Copy" (`dataFields.tsx`). "Edit" on the Data block turns it into a form of keys and values (`DataEditor`), not offered on an immutable object.
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { ClusterId } from "../../../api";
 import { Button } from "../../../components";
 import { status } from "../../../resources";
-import { Block, Fields, KINDS, link, muted, nsOf, pre, table, type FieldRow } from "../ui";
+import { Block, Fields, KINDS, link, muted, nsOf, table, type FieldRow } from "../ui";
 import { DataEditor } from "./dataEditor";
 import type { DataKind } from "./dataEdit";
+import { ConfigMapFields, SecretFields } from "./dataFields";
 import type { KindViewProps } from "./index";
-import { useSecretReveal } from "./secretReveal";
 
 const { get, record, str } = status;
 
@@ -18,11 +17,8 @@ const SECRET: DataKind = "secret";
 
 export function ConfigMapDetails({ obj, clusterId, objectRef }: KindViewProps) {
   const { t } = useTranslation();
-  const data = table(
-    "configMap.data",
-    [t("details:columns.key"), t("details:columns.value")],
-    Object.entries(record(get(obj, "data"))).map(([key, value]) => [key, pre(String(value))]),
-  );
+  const entries = Object.entries(record(get(obj, "data"))).map(([key, value]) => [key, String(value)] as const);
+  const data = entries.length > 0 ? <ConfigMapFields data={entries} /> : null;
   const binary = table(
     "configMap.binaryData",
     [t("details:columns.key"), t("details:columns.size")],
@@ -40,7 +36,6 @@ export function ConfigMapDetails({ obj, clusterId, objectRef }: KindViewProps) {
 }
 
 export function SecretDetails({ obj, clusterId, objectRef }: KindViewProps) {
-  const { t } = useTranslation();
   const annotations = record(obj.metadata?.annotations);
   const namespace = obj.metadata?.namespace ?? "";
   const name = obj.metadata?.name ?? "";
@@ -49,16 +44,8 @@ export function SecretDetails({ obj, clusterId, objectRef }: KindViewProps) {
     ["serviceAccount", link(KINDS.serviceAccount, str(annotations["kubernetes.io/service-account.name"]), nsOf(obj))],
   ];
   // The backend sends the keys with empty values; each value is read on its own when asked for.
-  const data = table(
-    "secret.data",
-    [t("details:columns.key"), t("details:columns.value")],
-    Object.keys(record(get(obj, "data"))).map((field) => [
-      <span key="key" className="dt-secret-key">
-        {field}
-      </span>,
-      <SecretValue key={field} clusterId={clusterId} namespace={namespace} name={name} field={field} />,
-    ]),
-  );
+  const keys = Object.keys(record(get(obj, "data")));
+  const data = keys.length > 0 ? <SecretFields clusterId={clusterId} namespace={namespace} name={name} fields={keys} /> : null;
   return (
     <>
       <Fields rows={rows} />
@@ -99,32 +86,5 @@ function DataBlock({ kind, obj, clusterId, objectRef, view }: KindViewProps & { 
     <Block id={id} title={title} actions={actions}>
       {body}
     </Block>
-  );
-}
-
-interface SecretValueProps {
-  clusterId: ClusterId;
-  namespace: string;
-  name: string;
-  field: string;
-}
-
-/** Hidden until "Show" (`useSecretReveal`): one value of this Secret. */
-function SecretValue({ clusterId, namespace, name, field }: SecretValueProps) {
-  const { t } = useTranslation();
-  const { state, toggle } = useSecretReveal(clusterId, namespace, name, field);
-
-  let content;
-  if (state.phase === "hidden") content = muted(t("details:secret.hidden"));
-  else if (state.phase === "loading") content = muted(t("details:secret.loading"));
-  else if (state.phase === "shown") content = pre(state.value);
-  else content = muted(t("details:secret.unreadable", { message: state.error.message }));
-  const open = state.phase !== "hidden";
-  const label = t(open ? "details:secret.hideKey" : "details:secret.showKey", { key: field });
-  return (
-    <span className="dt-secret-value">
-      {content}
-      <Button iconOnly icon={open ? "eyeOff" : "eye"} label={label} aria-pressed={open} onClick={toggle} />
-    </span>
   );
 }

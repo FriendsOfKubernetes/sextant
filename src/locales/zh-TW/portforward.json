@@ -8,6 +8,7 @@
     "target": "資源",
     "ports": "本機 → 遠端",
     "status": "狀態",
+    "restore": "還原",
     "namespace": "Namespace",
     "source": "來源",
     "details": "詳細資訊"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "使用中",
-    "error": "錯誤"
+    "error": "錯誤",
+    "stopped": "已停止"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "在瀏覽器中開啟",
+    "start": "啟動",
     "stop": "停止",
     "copy": "複製位址",
     "retry": "重試",
@@ -56,7 +59,12 @@
     "close": "關閉",
     "existing": "此連接埠現有的轉發",
     "stopped": "此連接埠轉發已停止。",
-    "startAnother": "再建立一個"
+    "startAnother": "再建立一個",
+    "save": "連線到此叢集時還原",
+    "saveHint": "Sextant 會在同一個本機連接埠重新啟動它，重新啟動應用程式後也是如此。",
+    "savePodHint": "Sextant 會在同一個本機連接埠重新啟動它，重新啟動應用程式後也是如此。Deployment 的 Pod 被取代後名稱會改變：建議改為轉送其 Service。",
+    "saved": "連線到此叢集時將會還原。",
+    "notSaved": "轉送正在執行，但無法儲存。"
   },
   "search": "Namespace、資源或連接埠…",
   "searchLabel": "搜尋連接埠轉發",
@@ -84,5 +92,13 @@
     "many": "停止所選的連接埠轉發（{{value}}）？",
     "vcluster": "此轉發用於連線至虛擬叢集。停止後將中斷該叢集的連線。",
     "internal": "此轉發用於內部連線。停止後可能會中斷該連線。"
+  },
+  "restoreHint": "連線到此叢集時重新啟動",
+  "restoreForward": "連線到此叢集時還原 {{target}}（連接埠 {{port}}）",
+  "disconnect": {
+    "title": "要中斷與 {{name}} 的連線嗎？",
+    "confirm": "中斷連線",
+    "lost": "下列連接埠轉送將會關閉且不會還原：",
+    "restored": "下列連接埠轉送將會關閉，並在下次連線時重新啟動："
   }
 }

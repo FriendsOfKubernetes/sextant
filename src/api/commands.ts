@@ -230,6 +230,9 @@ export const resources = {
   /** One value of a Secret, decoded as text. */
   secretValue: (clusterId: ClusterId, namespace: string, name: string, key: string) =>
     call<string>("secret_value", { clusterId, namespace, name, key }),
+  /** Puts one value of a Secret on the clipboard from the backend: the value never reaches the window. */
+  copySecretValue: (clusterId: ClusterId, namespace: string, name: string, key: string) =>
+    call<void>("secret_copy", { clusterId, namespace, name, key }),
   replace: (clusterId: ClusterId, yaml: string) => call<KubeObject>("resource_replace", { clusterId, yaml }),
   apply: (clusterId: ClusterId, yaml: string) => call<ObjectRef[]>("resource_apply", { clusterId, yaml }),
   /**
@@ -352,6 +355,12 @@ export const terminal = {
 export const portForward = {
   start: (clusterId: ClusterId, target: ForwardTarget, remotePort: number, localPort: number | null = null) =>
     call<ForwardInfo>("portforward_start", { clusterId, target, remotePort, localPort }),
+  /**
+   * Starts a saved forward on its own local port: one that cannot start yet (no target, a taken port) is listed with its
+   * error and starts by itself once it can. One already listed is answered as it is.
+   */
+  restore: (clusterId: ClusterId, target: ForwardTarget, remotePort: number, localPort: number) =>
+    call<ForwardInfo>("portforward_restore", { clusterId, target, remotePort, localPort }),
   list: () => call<ForwardInfo[]>("portforward_list"),
   stop: (id: string) => call<void>("portforward_stop", { id }),
 };

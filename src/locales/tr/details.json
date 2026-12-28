@@ -116,7 +116,6 @@
     "type": "Tür",
     "source": "Kaynak",
     "value": "Değer",
-    "prefix": "Önek",
     "path": "Yol",
     "volume": "Birim",
     "access": "Erişim",
@@ -160,7 +159,6 @@
     "restartCount_other": "{{count}} yeniden başlatma",
     "volumes": "Birimler",
     "env": "Ortam",
-    "envFrom": "Ortam kaynağı",
     "mounts": "Bağlamalar",
     "readOnly": "salt okunur",
     "readWrite": "okuma-yazma",
@@ -168,13 +166,15 @@
     "exitCode": "çıkış kodu {{code}}"
   },
   "env": {
-    "secretKey": "Secret {{name}} / {{key}}",
-    "configMapKey": "ConfigMap {{name}} / {{key}}",
     "field": "alan {{path}}",
     "resource": "kaynak {{resource}}",
     "prefix": "önek {{prefix}}",
-    "allOfConfigMap": "ConfigMap'in tüm anahtarları",
-    "allOfSecret": "Secret'ın tüm anahtarları"
+    "overridden": "geçersiz kılındı",
+    "overriddenHint": "Aynı adlı başka bir değişken geçerli: kapsayıcı bu değeri almaz",
+    "missing": "bulunamadı",
+    "missingKey": "{{key}} anahtarı yok",
+    "allKeys": "tüm anahtarlar",
+    "currentValues": "ConfigMap ve Secret değerleri günceldir; çalışan bir kapsayıcı başladığı andaki değerleri korur."
   },
   "workload": {
     "replicas": "{{desired}} istenen, {{updated}} güncel, {{current}} toplam, {{ready}} hazır, {{available}} kullanılabilir",
@@ -211,6 +211,12 @@
     "unreadable": "Gösterilemiyor: {{message}}",
     "reloadBeforeSave": "Bu metin değerleri olmadan gösterilen bir Secret'tan geliyor; kaydetmek değerleri siler. Kaydetmeden önce Secret'ı düzenleyicide yeniden yükleyin.",
     "annotationHidden": "gizli (gizli veri içerebilir)"
+  },
+  "dataView": {
+    "copy": "{{key}} değerini kopyala",
+    "copied": "{{key}} değeri kopyalandı",
+    "notCopied": "{{key}} kopyalanamadı: {{message}}",
+    "empty": "boş"
   },
   "dataEdit": {
     "label": "Veri düzenleme",

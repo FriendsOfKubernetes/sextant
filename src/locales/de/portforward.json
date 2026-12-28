@@ -8,6 +8,7 @@
     "target": "Ressource",
     "ports": "Lokal → entfernt",
     "status": "Status",
+    "restore": "Wiederherstellen",
     "namespace": "Namespace",
     "source": "Quelle",
     "details": "Details"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Aktiv",
-    "error": "Fehler"
+    "error": "Fehler",
+    "stopped": "Beendet"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Im Browser öffnen",
+    "start": "Starten",
     "stop": "Beenden",
     "copy": "Adresse kopieren",
     "retry": "Erneut versuchen",
@@ -56,7 +59,12 @@
     "close": "Schließen",
     "existing": "Bestehende Weiterleitungen für diesen Port",
     "stopped": "Diese Portweiterleitung wurde gestoppt.",
-    "startAnother": "Weitere starten"
+    "startAnother": "Weitere starten",
+    "save": "Beim Verbinden mit diesem Cluster wiederherstellen",
+    "saveHint": "Sextant startet sie wieder auf demselben lokalen Port, auch nach einem Neustart.",
+    "savePodHint": "Sextant startet sie wieder auf demselben lokalen Port, auch nach einem Neustart. Ein Pod eines Deployments bekommt beim Ersetzen einen neuen Namen: Leiten Sie besser an seinen Service weiter.",
+    "saved": "Sie wird beim Verbinden mit diesem Cluster wiederhergestellt.",
+    "notSaved": "Die Weiterleitung läuft, konnte aber nicht gespeichert werden."
   },
   "search": "Namespace, Ressource oder Port…",
   "searchLabel": "Portweiterleitungen suchen",
@@ -84,5 +92,13 @@
     "many": "Ausgewählte Portweiterleitungen ({{value}}) stoppen?",
     "vcluster": "Diese Weiterleitung verbindet einen virtuellen Cluster. Beim Stoppen wird dieser Cluster getrennt.",
     "internal": "Diese Weiterleitung wird von einer internen Verbindung verwendet. Beim Stoppen kann diese Verbindung unterbrochen werden."
+  },
+  "restoreHint": "Wird beim Verbinden mit diesem Cluster wieder gestartet",
+  "restoreForward": "{{target}} auf Port {{port}} beim Verbinden mit diesem Cluster wiederherstellen",
+  "disconnect": {
+    "title": "Von {{name}} trennen?",
+    "confirm": "Trennen",
+    "lost": "Diese Portweiterleitungen werden geschlossen und nicht wiederhergestellt:",
+    "restored": "Diese Portweiterleitungen werden geschlossen und bei der nächsten Verbindung wieder gestartet:"
   }
 }

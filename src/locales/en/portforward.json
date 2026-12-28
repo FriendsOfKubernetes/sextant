@@ -8,6 +8,7 @@
     "target": "Resource",
     "ports": "Local → remote",
     "status": "Status",
+    "restore": "Restore",
     "namespace": "Namespace",
     "source": "Source",
     "details": "Details"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Active",
-    "error": "Error"
+    "error": "Error",
+    "stopped": "Stopped"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Open in browser",
+    "start": "Start",
     "stop": "Stop",
     "copy": "Copy address",
     "retry": "Retry",
@@ -56,7 +59,12 @@
     "close": "Close",
     "existing": "Existing forwards for this port",
     "stopped": "This port forward has stopped.",
-    "startAnother": "Start another"
+    "startAnother": "Start another",
+    "save": "Restore when this cluster connects",
+    "saveHint": "Sextant starts it again on the same local port, also after a restart.",
+    "savePodHint": "Sextant starts it again on the same local port, also after a restart. A pod of a Deployment gets a new name when it is replaced: forward its Service instead.",
+    "saved": "It will be restored when this cluster connects.",
+    "notSaved": "The forward runs, but it could not be saved."
   },
   "search": "Namespace, resource or port…",
   "searchLabel": "Search port forwards",
@@ -84,5 +92,13 @@
     "many": "Stop the selected port forwards ({{value}})?",
     "vcluster": "This forward connects a virtual cluster. Stopping it will disconnect that cluster.",
     "internal": "This forward is used by an internal connection. Stopping it may interrupt that connection."
+  },
+  "restoreHint": "Started again when this cluster connects",
+  "restoreForward": "Restore {{target}} on port {{port}} when this cluster connects",
+  "disconnect": {
+    "title": "Disconnect from {{name}}?",
+    "confirm": "Disconnect",
+    "lost": "These port forwards will close and will not be restored:",
+    "restored": "These port forwards will close and start again on the next connection:"
   }
 }

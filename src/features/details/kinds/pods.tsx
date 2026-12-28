@@ -187,7 +187,7 @@ export function ContainerList({
   initStatuses?: unknown;
   /** The pod's (or the template's) annotations: `kubectl.kubernetes.io/default-container` names the main container. */
   annotations?: unknown;
-  /** Where a variable's Secret value is read from ("Show" in the environment). */
+  /** Where the ConfigMaps and Secrets of the environment are read from. */
   clusterId?: ClusterId;
   namespace: string | null;
   /** Buttons in each container's header (a pod's containers; not a template's). */
@@ -367,22 +367,8 @@ function Container({
     ["limits", chips(resources("limits"))],
   ];
 
-  const envVars = get(container, "env");
-  const env = arr(envVars).length > 0 ? <EnvTable env={envVars} clusterId={clusterId} namespace={namespace} /> : null;
-  const envFrom = table(
-    "container.envFrom",
-    [t("details:columns.prefix"), t("details:columns.type"), t("details:columns.source")],
-    arr(get(container, "envFrom")).map((e) => {
-      const prefix = str(get(e, "prefix"));
-      const cm = str(get(e, "configMapRef", "name"));
-      const secret = str(get(e, "secretRef", "name"));
-      return [
-        prefix ? t("details:env.prefix", { prefix }) : "",
-        cm ? t("details:env.allOfConfigMap") : t("details:env.allOfSecret"),
-        cm ? link(KINDS.configMap, cm, namespace) : link(KINDS.secret, secret, namespace),
-      ];
-    }),
-  );
+  const hasEnv = arr(get(container, "env")).length + arr(get(container, "envFrom")).length > 0;
+  const env = hasEnv ? <EnvTable container={container} clusterId={clusterId} namespace={namespace} /> : null;
   const mounts = table(
     "container.mounts",
     [t("details:columns.path"), t("details:columns.volume"), t("details:columns.access")],
@@ -409,7 +395,6 @@ function Container({
       <Fields rows={rows} />
       {probes && <Probes container={container} />}
       {env && <Block id="details:pod.env" title={t("details:pod.env")}>{env}</Block>}
-      {envFrom && <Block id="details:pod.envFrom" title={t("details:pod.envFrom")}>{envFrom}</Block>}
       {mounts && <Block id="details:pod.mounts" title={t("details:pod.mounts")}>{mounts}</Block>}
     </div>
   );

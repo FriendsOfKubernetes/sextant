@@ -55,6 +55,7 @@ _Avoid_: console, bottom panel, terminal
 
 **Port forward**:
 A local port on this machine connected to a pod or service port in the cluster. Bound to 127.0.0.1 only. Forwards started by an agent are listed with the user's own and closed with the cluster or the app.
+A **saved** port forward is the user's own, kept in the cluster's settings and started again on the same local port when the cluster connects; one the user stopped stays in the list as stopped and is not started.
 _Avoid_: tunnel, proxy
 
 **Current values source**:

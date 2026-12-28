@@ -52,6 +52,7 @@ const COMMANDS: &[(&str, Option<&str>)] = &[
     ("resource_dry_run", Some("clusterId")),
     ("resource_delete", Some("clusterId")),
     ("secret_value", Some("clusterId")),
+    ("secret_copy", Some("clusterId")),
     ("resource_get_full", Some("clusterId")),
     ("workload_scale", Some("clusterId")),
     ("workload_restart", Some("clusterId")),
@@ -73,6 +74,7 @@ const COMMANDS: &[(&str, Option<&str>)] = &[
     ("term_stop", Some("sessionId")),
     ("term_ack", Some("sessionId")),
     ("portforward_start", Some("clusterId")),
+    ("portforward_restore", Some("clusterId")),
     ("portforward_list", None),
     ("portforward_stop", Some("id")),
     ("metrics_pods", Some("clusterId")),
@@ -1268,6 +1270,11 @@ fn later_argument_names_match_the_frontend() {
             "remotePort",
         ),
         (
+            "portforward_restore",
+            json!({ "clusterId": "c", "target": { "type": "pod", "namespace": "n", "name": "p" }, "remotePort": 80 }),
+            "localPort",
+        ),
+        (
             "metrics_charts",
             json!({ "clusterId": "c", "chart": { "type": "cluster" } }),
             "rangeSecs",
@@ -1399,6 +1406,12 @@ fn later_argument_names_match_the_frontend() {
         ("secret_value", json!({ "clusterId": "c" }), "namespace"),
         (
             "secret_value",
+            json!({ "clusterId": "c", "namespace": "n", "name": "s" }),
+            "key",
+        ),
+        ("secret_copy", json!({ "clusterId": "c" }), "namespace"),
+        (
+            "secret_copy",
             json!({ "clusterId": "c", "namespace": "n", "name": "s" }),
             "key",
         ),

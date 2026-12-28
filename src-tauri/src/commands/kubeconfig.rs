@@ -399,7 +399,7 @@ async fn copy_text(
     .await
 }
 
-fn clipboard_failed() -> CoreError {
+pub(super) fn clipboard_failed() -> CoreError {
     CoreError::other("the clipboard cannot be written")
 }
 

@@ -7,6 +7,7 @@ import { api, toApiError, type ApiError, type ClusterId, type KubeObject, type O
 import { Button, ConfirmDialog, ErrorState } from "../../../components";
 import { formatList } from "../../../i18n";
 import { muted } from "../ui";
+import { CopyValueButton } from "./dataFields";
 import {
   binaryKeys,
   changesOf,
@@ -194,9 +195,13 @@ function EntryRow({
   if (entry.removed) {
     return (
       <li className="dt-data-edit__row dt-data-edit__row--removed">
-        <span className="dt-data-edit__key">{name}</span>
+        <div className="dt-data__head">
+          <span className="dt-data-edit__key">{name}</span>
+          <span className="dt-data__tools">
+            <Button iconOnly icon="reset" size="compact" label={t("details:dataEdit.restore", { key: name })} onClick={onRestore} disabled={disabled} />
+          </span>
+        </div>
         <span className="dt-data-edit__value">{muted(t("details:dataEdit.willRemove"))}</span>
-        <Button iconOnly icon="reset" size="compact" label={t("details:dataEdit.restore", { key: name })} onClick={onRestore} disabled={disabled} />
       </li>
     );
   }
@@ -208,7 +213,7 @@ function EntryRow({
       <textarea
         className="dt-data-edit__text"
         aria-label={t("details:dataEdit.valueOf", { key: name || t("details:dataEdit.newKey") })}
-        rows={Math.min(12, Math.max(2, lines + 1))}
+        rows={Math.min(16, Math.max(2, lines + 1))}
         spellCheck={false}
         value={entry.value}
         disabled={disabled}
@@ -227,40 +232,46 @@ function EntryRow({
       </span>
     );
 
+  const text = entry.value;
   return (
     <li className="dt-data-edit__row">
-      {isNew ? (
-        <span className="dt-data-edit__key">
-          <input
-            type="text"
-            className="dt-data-edit__key-input"
-            aria-label={t("details:dataEdit.keyName")}
-            aria-invalid={problem !== undefined}
-            aria-describedby={problem ? problemId : undefined}
-            placeholder={t("details:dataEdit.keyPlaceholder")}
-            spellCheck={false}
-            value={entry.key}
+      <div className="dt-data__head">
+        {isNew ? (
+          <span className="dt-data-edit__key">
+            <input
+              type="text"
+              className="dt-data-edit__key-input"
+              aria-label={t("details:dataEdit.keyName")}
+              aria-invalid={problem !== undefined}
+              aria-describedby={problem ? problemId : undefined}
+              placeholder={t("details:dataEdit.keyPlaceholder")}
+              spellCheck={false}
+              value={entry.key}
+              disabled={disabled}
+              onChange={(e) => onKey(e.target.value)}
+            />
+            {problem && (
+              <span id={problemId} className="dt-data-edit__problem">
+                {t(`details:dataEdit.keyProblem.${problem}`)}
+              </span>
+            )}
+          </span>
+        ) : (
+          <span className="dt-data-edit__key">{name}</span>
+        )}
+        <span className="dt-data__tools">
+          {text !== undefined && <CopyValueButton name={name || t("details:dataEdit.newKey")} value={text} />}
+          <Button
+            iconOnly
+            icon="delete"
+            size="compact"
+            label={t("details:dataEdit.remove", { key: name || t("details:dataEdit.newKey") })}
+            onClick={onRemove}
             disabled={disabled}
-            onChange={(e) => onKey(e.target.value)}
           />
-          {problem && (
-            <span id={problemId} className="dt-data-edit__problem">
-              {t(`details:dataEdit.keyProblem.${problem}`)}
-            </span>
-          )}
         </span>
-      ) : (
-        <span className="dt-data-edit__key">{name}</span>
-      )}
+      </div>
       <span className="dt-data-edit__value">{value}</span>
-      <Button
-        iconOnly
-        icon="delete"
-        size="compact"
-        label={t("details:dataEdit.remove", { key: name || t("details:dataEdit.newKey") })}
-        onClick={onRemove}
-        disabled={disabled}
-      />
     </li>
   );
 }

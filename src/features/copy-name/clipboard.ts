@@ -21,6 +21,11 @@ export async function copyText(text: string): Promise<void> {
   if (await writeClipboard(text)) showToast(i18n.t("copyname:copied", { name: shownName(text) }));
 }
 
+/** Puts a value on the clipboard and confirms with `message`: the value itself (a Secret's) is never shown. */
+export async function copyValue(value: string, message: string): Promise<void> {
+  if (await writeClipboard(value)) showToast(message);
+}
+
 async function writeClipboard(text: string): Promise<boolean> {
   try {
     if (!navigator.clipboard) throw new Error("the clipboard is not available");

@@ -116,7 +116,6 @@
     "type": "Type",
     "source": "Source",
     "value": "Value",
-    "prefix": "Prefix",
     "path": "Path",
     "volume": "Volume",
     "access": "Access",
@@ -160,7 +159,6 @@
     "restartCount_other": "{{count}} restarts",
     "volumes": "Volumes",
     "env": "Environment",
-    "envFrom": "Environment from",
     "mounts": "Mounts",
     "readOnly": "read-only",
     "readWrite": "read-write",
@@ -168,13 +166,15 @@
     "exitCode": "exit code {{code}}"
   },
   "env": {
-    "secretKey": "secret {{name}} / {{key}}",
-    "configMapKey": "config map {{name}} / {{key}}",
     "field": "field {{path}}",
     "resource": "resource {{resource}}",
     "prefix": "prefix {{prefix}}",
-    "allOfConfigMap": "all keys of config map",
-    "allOfSecret": "all keys of secret"
+    "overridden": "overridden",
+    "overriddenHint": "Another variable with the same name wins, so the container does not get this value",
+    "missing": "not found",
+    "missingKey": "no key {{key}}",
+    "allKeys": "all keys",
+    "currentValues": "Values from ConfigMaps and Secrets are the current ones; a running container keeps those it started with."
   },
   "workload": {
     "replicas": "{{desired}} desired, {{updated}} updated, {{current}} total, {{ready}} ready, {{available}} available",
@@ -211,6 +211,12 @@
     "unreadable": "Cannot show: {{message}}",
     "reloadBeforeSave": "This text comes from a Secret shown without its values; saving it would erase them. Reload the secret in the editor before saving.",
     "annotationHidden": "hidden (may contain secret data)"
+  },
+  "dataView": {
+    "copy": "Copy the value of {{key}}",
+    "copied": "Copied the value of {{key}}",
+    "notCopied": "Could not copy {{key}}: {{message}}",
+    "empty": "empty"
   },
   "dataEdit": {
     "label": "Editing data",

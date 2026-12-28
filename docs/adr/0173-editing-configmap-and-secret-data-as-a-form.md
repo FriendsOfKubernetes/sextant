@@ -34,6 +34,9 @@ only: no command, MCP tool or extension method is added; the save goes through t
 The safe-apply preview (ADR-0074) is not used: the form's confirmation already names every key that changes, and a
 dry run of a Secret could only say the same by key names.
 
+*Amended in 0.31.0 (#431, ADR-0177)*: a row of the form is the key with its buttons and the value below across the whole
+width, and "Copy" takes the value as it is in the form.
+
 ## Consequences
 
 - A ConfigMap or Secret is changed without its other keys passing through the window; for a Secret, only the values

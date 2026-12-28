@@ -5,6 +5,7 @@ import type { ClusterIcon } from "./ClusterIcon";
 import type { LokiSettings } from "./LokiSettings";
 import type { ObservabilityLinks } from "./ObservabilityLinks";
 import type { PrometheusMode } from "./PrometheusMode";
+import type { SavedForward } from "./SavedForward";
 import type { TableFilters } from "./TableFilters";
 import type { UsageSource } from "./UsageSource";
 import type { JsonValue } from "./serde_json/JsonValue";
@@ -74,6 +75,12 @@ knownNamespaces?: Array<string> | null,
  * Owned by the frontend, like `agent_access`; never exported; left out of the file while off.
  */
 agentAccessReviews?: boolean | null, 
+/**
+ * The user's port forwards started again when the cluster connects (#430, ADR-0176), and the ones stopped by hand
+ * (`paused`). Owned by the frontend, read leniently ([`saved_forwards::read`]); left out of the file when there
+ * are none.
+ */
+savedForwards?: Array<SavedForward> | null, 
 /**
  * Filters per resource view (`kind:<group>/<Kind>`), owned by the frontend. Invalid entries are ignored
  * independently; an empty map is omitted for compatibility with older settings.

@@ -116,7 +116,6 @@
     "type": "Tipo",
     "source": "Origine",
     "value": "Valore",
-    "prefix": "Prefisso",
     "path": "Percorso",
     "volume": "Volume",
     "access": "Accesso",
@@ -161,7 +160,6 @@
     "restartCount_other": "{{count}} riavvii",
     "volumes": "Volumi",
     "env": "Ambiente",
-    "envFrom": "Ambiente da",
     "mounts": "Punti di montaggio",
     "readOnly": "sola lettura",
     "readWrite": "lettura-scrittura",
@@ -169,13 +167,15 @@
     "exitCode": "codice di uscita {{code}}"
   },
   "env": {
-    "secretKey": "secret {{name}} / {{key}}",
-    "configMapKey": "config map {{name}} / {{key}}",
     "field": "campo {{path}}",
     "resource": "risorsa {{resource}}",
     "prefix": "prefisso {{prefix}}",
-    "allOfConfigMap": "tutte le chiavi della config map",
-    "allOfSecret": "tutte le chiavi del secret"
+    "overridden": "sostituita",
+    "overriddenHint": "Prevale un'altra variabile con lo stesso nome: il container non riceve questo valore",
+    "missing": "non trovato",
+    "missingKey": "nessuna chiave {{key}}",
+    "allKeys": "tutte le chiavi",
+    "currentValues": "I valori di ConfigMap e Secret sono quelli attuali; un container in esecuzione mantiene quelli con cui è stato avviato."
   },
   "workload": {
     "replicas": "{{desired}} desiderate, {{updated}} aggiornate, {{current}} totali, {{ready}} pronte, {{available}} disponibili",
@@ -213,6 +213,12 @@
     "unreadable": "Impossibile mostrare: {{message}}",
     "reloadBeforeSave": "Questo testo proviene da un Secret mostrato senza i suoi valori; salvarlo li cancellerebbe. Ricarica il secret nell'editor prima di salvare.",
     "annotationHidden": "nascosta (potrebbe contenere dati segreti)"
+  },
+  "dataView": {
+    "copy": "Copia il valore di {{key}}",
+    "copied": "Valore di {{key}} copiato",
+    "notCopied": "Impossibile copiare {{key}}: {{message}}",
+    "empty": "vuoto"
   },
   "dataEdit": {
     "label": "Modifica dei dati",

@@ -29,6 +29,29 @@ pub async fn portforward_start(
         .await
 }
 
+/// Starts a saved forward when its cluster connects (#430), on its own local port: a target that is not there yet or a
+/// taken port does not refuse it, the forward is listed with the error and starts once it can. One already listed is
+/// returned as it is.
+#[tauri::command]
+pub async fn portforward_restore(
+    state: State<'_, AppState>,
+    cluster_id: ClusterId,
+    target: ForwardTarget,
+    remote_port: u16,
+    local_port: u16,
+) -> Result<ForwardInfo, CoreError> {
+    state
+        .forwarder
+        .restore(
+            &state.clusters,
+            &cluster_id,
+            target,
+            remote_port,
+            local_port,
+        )
+        .await
+}
+
 #[tauri::command]
 pub async fn portforward_list(state: State<'_, AppState>) -> Result<Vec<ForwardInfo>, CoreError> {
     Ok(state.forwarder.list())

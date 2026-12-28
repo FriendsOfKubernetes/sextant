@@ -8,6 +8,7 @@
     "target": "リソース",
     "ports": "ローカル → リモート",
     "status": "状態",
+    "restore": "復元",
     "namespace": "Namespace",
     "source": "作成元",
     "details": "詳細"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "有効",
-    "error": "エラー"
+    "error": "エラー",
+    "stopped": "停止"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "ブラウザーで開く",
+    "start": "開始",
     "stop": "停止",
     "copy": "アドレスをコピー",
     "retry": "再試行",
@@ -56,7 +59,12 @@
     "close": "閉じる",
     "existing": "このポートの既存の転送",
     "stopped": "このポート転送は停止しました。",
-    "startAnother": "別の転送を開始"
+    "startAnother": "別の転送を開始",
+    "save": "このクラスターへの接続時に復元",
+    "saveHint": "Sextant の再起動後も、同じローカルポートで再開します。",
+    "savePodHint": "Sextant の再起動後も、同じローカルポートで再開します。Deployment の Pod は置き換えられると名前が変わるため、代わりに Service を転送してください。",
+    "saved": "このクラスターへの接続時に復元されます。",
+    "notSaved": "転送は動作していますが、保存できませんでした。"
   },
   "search": "Namespace、リソース、ポート…",
   "searchLabel": "ポート転送を検索",
@@ -84,5 +92,13 @@
     "many": "選択したポート転送（{{value}}）を停止しますか？",
     "vcluster": "この転送は仮想クラスターへの接続に使用されています。停止すると、そのクラスターが切断されます。",
     "internal": "この転送は内部接続に使用されています。停止すると、その接続が中断される可能性があります。"
+  },
+  "restoreHint": "このクラスターへの接続時に再開します",
+  "restoreForward": "このクラスターへの接続時に {{target}}（ポート {{port}}）を復元",
+  "disconnect": {
+    "title": "{{name}} から切断しますか?",
+    "confirm": "切断",
+    "lost": "次のポートフォワードは閉じられ、復元されません:",
+    "restored": "次のポートフォワードは閉じられ、次回の接続時に再開します:"
   }
 }

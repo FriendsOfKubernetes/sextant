@@ -8,6 +8,7 @@
     "target": "Recurso",
     "ports": "Local → remoto",
     "status": "Estado",
+    "restore": "Restaurar",
     "namespace": "Namespace",
     "source": "Origen",
     "details": "Detalles"
@@ -18,11 +19,13 @@
   },
   "status": {
     "active": "Activo",
-    "error": "Error"
+    "error": "Error",
+    "stopped": "Detenido"
   },
   "ports": "localhost:{{local}} → {{remote}}",
   "actions": {
     "open": "Abrir en el navegador",
+    "start": "Iniciar",
     "stop": "Detener",
     "copy": "Copiar dirección",
     "retry": "Reintentar",
@@ -56,7 +59,12 @@
     "close": "Cerrar",
     "existing": "Reenvíos existentes para este puerto",
     "stopped": "Este reenvío de puerto se ha detenido.",
-    "startAnother": "Iniciar otro"
+    "startAnother": "Iniciar otro",
+    "save": "Restaurar al conectar con este clúster",
+    "saveHint": "Sextant lo inicia de nuevo en el mismo puerto local, también tras un reinicio.",
+    "savePodHint": "Sextant lo inicia de nuevo en el mismo puerto local, también tras un reinicio. Un Pod de un Deployment cambia de nombre al ser sustituido: es mejor reenviar su Service.",
+    "saved": "Se restaurará al conectar con este clúster.",
+    "notSaved": "El reenvío funciona, pero no se pudo guardar."
   },
   "search": "Namespace, recurso o puerto…",
   "searchLabel": "Buscar reenvíos de puertos",
@@ -84,5 +92,13 @@
     "many": "¿Detener los reenvíos seleccionados ({{value}})?",
     "vcluster": "Este reenvío conecta un clúster virtual. Al detenerlo se desconectará ese clúster.",
     "internal": "Este reenvío se usa para una conexión interna. Al detenerlo se puede interrumpir esa conexión."
+  },
+  "restoreHint": "Se inicia de nuevo al conectar con este clúster",
+  "restoreForward": "Restaurar {{target}} en el puerto {{port}} al conectar con este clúster",
+  "disconnect": {
+    "title": "¿Desconectar de {{name}}?",
+    "confirm": "Desconectar",
+    "lost": "Estos reenvíos de puertos se cerrarán y no se restaurarán:",
+    "restored": "Estos reenvíos de puertos se cerrarán y se iniciarán de nuevo en la próxima conexión:"
   }
 }
